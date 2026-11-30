@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DestructibleProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/destructible_profile.gd" id="1_dp"]
+
+[resource]
+script = ExtResource("1_dp")
+id = &"wood_crate"
+material_type = 0
+max_hp = 35.0
+fracture_threshold = 9.0
+crush_damage_multiplier = 1.6
+burnable = true
+freezeable = true
+intact_mesh_path = "res://world/destruction/wood_crate_prop.tscn"
+fractured_scene_path = "res://world/destruction/wood_crate_prop.tscn"
+shard_count = 8
+debris_lifetime_sec = 5.5
+radial_impulse_scale = 1.15

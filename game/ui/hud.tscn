@@ -1,0 +1,258 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.12, 0.06, 0.09, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.88, 0.22, 0.28, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mp_fill"]
+bg_color = Color(0.22, 0.68, 0.98, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.09, 0.08, 0.17, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.58, 0.25, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 340.0
+offset_bottom = 130.0
+
+[node name="TopLeftVBox" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/TopLeftVBox"]
+layout_mode = 2
+text = "Archmage Apprentice • Lv 1"
+
+[node name="HPBar" type="ProgressBar" parent="MarginContainer/TopLeftVBox"]
+custom_minimum_size = Vector2(280, 24)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HPText" type="Label" parent="MarginContainer/TopLeftVBox/HPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "120 / 120 HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ManaBar" type="ProgressBar" parent="MarginContainer/TopLeftVBox"]
+custom_minimum_size = Vector2(280, 22)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="ManaText" type="Label" parent="MarginContainer/TopLeftVBox/ManaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "100 / 100 Mana"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 125.0
+grow_horizontal = 0
+text = "WASD Move | Shift Sprint | Space Jump | Q Dash
+RMB Aim | LMB Cast | E Variant | R Cycle | Tab Lock-On
+1-4 Select School | F3 Perf Debug"
+horizontal_alignment = 2
+
+[node name="ComboBanner" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 86.0
+offset_right = 220.0
+offset_bottom = 122.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "COMBO: SHATTER SHOCK"
+horizontal_alignment = 1
+
+[node name="LockReticle" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 26
+text = "◈"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crosshair" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 10.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 136.0
+offset_right = 320.0
+offset_bottom = 220.0
+text = "FPS: 60"
+
+[node name="BottomBar" type="CenterContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -98.0
+offset_right = 380.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HotbarHBox" type="HBoxContainer" parent="BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Slot0" type="PanelContainer" parent="BottomBar/HotbarHBox"]
+custom_minimum_size = Vector2(175, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="VBox" type="VBoxContainer" parent="BottomBar/HotbarHBox/Slot0"]
+layout_mode = 2
+
+[node name="SpellName" type="Label" parent="BottomBar/HotbarHBox/Slot0/VBox"]
+layout_mode = 2
+text = "[1] Ember Bolt"
+horizontal_alignment = 1
+
+[node name="SchoolTag" type="Label" parent="BottomBar/HotbarHBox/Slot0/VBox"]
+layout_mode = 2
+text = "Pyre • 14 MP"
+horizontal_alignment = 1
+
+[node name="CooldownLabel" type="Label" parent="BottomBar/HotbarHBox/Slot0/VBox"]
+layout_mode = 2
+text = "READY"
+horizontal_alignment = 1
+
+[node name="Slot1" type="PanelContainer" parent="BottomBar/HotbarHBox"]
+custom_minimum_size = Vector2(175, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="VBox" type="VBoxContainer" parent="BottomBar/HotbarHBox/Slot1"]
+layout_mode = 2
+
+[node name="SpellName" type="Label" parent="BottomBar/HotbarHBox/Slot1/VBox"]
+layout_mode = 2
+text = "[2] Glacier Lance"
+horizontal_alignment = 1
+
+[node name="SchoolTag" type="Label" parent="BottomBar/HotbarHBox/Slot1/VBox"]
+layout_mode = 2
+text = "Frost • 16 MP"
+horizontal_alignment = 1
+
+[node name="CooldownLabel" type="Label" parent="BottomBar/HotbarHBox/Slot1/VBox"]
+layout_mode = 2
+text = "READY"
+horizontal_alignment = 1
+
+[node name="Slot2" type="PanelContainer" parent="BottomBar/HotbarHBox"]
+custom_minimum_size = Vector2(175, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="VBox" type="VBoxContainer" parent="BottomBar/HotbarHBox/Slot2"]
+layout_mode = 2
+
+[node name="SpellName" type="Label" parent="BottomBar/HotbarHBox/Slot2/VBox"]
+layout_mode = 2
+text = "[3] Arc Beam"
+horizontal_alignment = 1
+
+[node name="SchoolTag" type="Label" parent="BottomBar/HotbarHBox/Slot2/VBox"]
+layout_mode = 2
+text = "Tempest • 18 MP"
+horizontal_alignment = 1
+
+[node name="CooldownLabel" type="Label" parent="BottomBar/HotbarHBox/Slot2/VBox"]
+layout_mode = 2
+text = "READY"
+horizontal_alignment = 1
+
+[node name="Slot3" type="PanelContainer" parent="BottomBar/HotbarHBox"]
+custom_minimum_size = Vector2(175, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="VBox" type="VBoxContainer" parent="BottomBar/HotbarHBox/Slot3"]
+layout_mode = 2
+
+[node name="SpellName" type="Label" parent="BottomBar/HotbarHBox/Slot3/VBox"]
+layout_mode = 2
+text = "[4] Star Orb"
+horizontal_alignment = 1
+
+[node name="SchoolTag" type="Label" parent="BottomBar/HotbarHBox/Slot3/VBox"]
+layout_mode = 2
+text = "Astral • 15 MP"
+horizontal_alignment = 1
+
+[node name="CooldownLabel" type="Label" parent="BottomBar/HotbarHBox/Slot3/VBox"]
+layout_mode = 2
+text = "READY"
+horizontal_alignment = 1

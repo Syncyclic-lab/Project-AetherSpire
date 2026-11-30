@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"apprentice_traveler_hat"
+display_name = "Apprentice's Weathered Hat"
+slot = 0
+rarity = 0
+level_req = 1
+spell_power = 3.0
+max_health_bonus = 10.0
+max_mana_bonus = 10.0
+mana_regen_bonus = 0.5
+crit_chance = 0.01
+gold_value = 25
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.55, 0.45, 0.36, 1)
+accent_color = Color(0.92, 0.62, 0.2, 1)
+description = "Sun-faded felt hat issued to first-year Sunspire Academy initiates."

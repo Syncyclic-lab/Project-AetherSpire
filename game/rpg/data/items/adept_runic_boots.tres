@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"adept_runic_boots"
+display_name = "Adept's Stride Boots"
+slot = 3
+rarity = 2
+level_req = 10
+spell_power = 12.0
+max_health_bonus = 30.0
+max_mana_bonus = 20.0
+mana_regen_bonus = 1.5
+crit_chance = 0.04
+gold_value = 210
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.32, 0.16, 0.42, 1)
+accent_color = Color(0.95, 0.76, 0.28, 1)
+description = "Reinforced leather boots inlaid with arcane dash sigils."

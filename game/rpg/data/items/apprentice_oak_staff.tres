@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"apprentice_oak_staff"
+display_name = "Gnarled Amber-Focus Staff"
+slot = 2
+rarity = 1
+level_req = 1
+spell_power = 8.0
+max_health_bonus = 0.0
+max_mana_bonus = 12.0
+mana_regen_bonus = 1.2
+crit_chance = 0.03
+gold_value = 45
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.4, 0.25, 0.14, 1)
+accent_color = Color(1.0, 0.68, 0.22, 1)
+description = "Carved ashwood staff crowned with twin raw conduit shards."

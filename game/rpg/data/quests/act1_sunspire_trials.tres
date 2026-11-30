@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act1_sunspire_trials"
+title = "The Trials of Sunspire Courtyard"
+act = 0
+district_id = &"sunspire_academy"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"fracture_courtyard_archway", &"trigger_shatter_shock_combo", &"defeat_training_golems"])
+completion_flag = &"act1_sunspire_trials_complete"
+reward_xp = 150
+reward_gold = 75
+reward_item_ids = Array[StringName]([&"apprentice_oak_staff"])
+summary = "Demonstrate spellcasting mastery and elemental combos in Sunspire Academy's courtyard."

@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://spells/vfx/spell_nova.gd" id="1_nova"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_nova"]
+inner_radius = 0.85
+outer_radius = 1.05
+rings = 20
+ring_segments = 8
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nova"]
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 4.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -4, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nova_spark"]
+radius = 0.09
+height = 0.18
+
+[node name="SpellNova" type="Node3D"]
+script = ExtResource("1_nova")
+
+[node name="NovaRing" type="MeshInstance3D" parent="."]
+mesh = SubResource("TorusMesh_nova")
+
+[node name="BurstParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 64
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_nova")
+draw_pass_1 = SubResource("SphereMesh_nova_spark")
+
+[node name="NovaLight" type="OmniLight3D" parent="."]
+light_energy = 3.4
+omni_range = 9.0

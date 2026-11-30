@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://spells/vfx/spell_beam.gd" id="1_beam"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+top_radius = 0.14
+bottom_radius = 0.18
+height = 1.0
+radial_segments = 10
+
+[node name="SpellBeam" type="Node3D"]
+script = ExtResource("1_beam")
+
+[node name="BeamMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_beam")
+
+[node name="BeamLight" type="OmniLight3D" parent="."]
+light_energy = 3.0
+omni_range = 7.0

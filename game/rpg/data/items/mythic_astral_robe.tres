@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"mythic_astral_robe"
+display_name = "Archmage's Celestial Star-Robe"
+slot = 1
+rarity = 4
+level_req = 35
+spell_power = 72.0
+max_health_bonus = 180.0
+max_mana_bonus = 140.0
+mana_regen_bonus = 6.5
+crit_chance = 0.14
+gold_value = 3400
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.22, 0.14, 0.48, 1)
+accent_color = Color(1.0, 0.74, 0.25, 1)
+description = "Woven from observatory nebula silk, orbiting with golden celestial runes."

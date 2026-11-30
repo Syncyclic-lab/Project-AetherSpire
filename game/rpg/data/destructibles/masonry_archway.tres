@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DestructibleProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/destructible_profile.gd" id="1_dp"]
+
+[resource]
+script = ExtResource("1_dp")
+id = &"masonry_archway"
+material_type = 1
+max_hp = 90.0
+fracture_threshold = 18.0
+crush_damage_multiplier = 2.8
+burnable = false
+freezeable = true
+intact_mesh_path = "res://world/destruction/masonry_archway_prop.tscn"
+fractured_scene_path = "res://world/destruction/masonry_archway_prop.tscn"
+shard_count = 14
+debris_lifetime_sec = 7.0
+radial_impulse_scale = 1.3

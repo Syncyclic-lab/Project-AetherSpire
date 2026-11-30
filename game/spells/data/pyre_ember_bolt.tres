@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"pyre_ember_bolt"
+display_name = "Ember Bolt"
+school = 0
+delivery = 0
+rank = 1
+mana_cost = 14.0
+cast_time_sec = 0.35
+cooldown_sec = 0.8
+base_damage = 28.0
+destruction_force = 11.0
+applies_status = &"ignited"
+combo_triggers = {
+&"chilled": &"thermal_shatter",
+&"shocked": &"arc_overload"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_projectile.tscn"
+description = "Hurls a blazing bolt of Sunspire fire that ignites foes and timber."

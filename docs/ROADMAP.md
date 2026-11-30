@@ -5,23 +5,23 @@
 ---
 
 ## Phase 0 — Repository, Toolchain & Antigravity Control Plane Bootstrap
-- [ ] Git + Git LFS initialization, MIT `LICENSE`, `README.md`, `docs/concept_art/`
-- [ ] GitHub repository `Syncyclic-lab/Project-AetherSpire`
-- [ ] Antigravity Control Plane (`AGENTS.md`, 5 `.agents/rules/*.md`, 4 `.agents/skills/*`)
-- [ ] GitHub Actions CI (`.github/workflows/ci.yml`)
-- [ ] Local OSS toolchain installation (Godot 4.7.2, Blender 5.2 LTS, GUT v9.6.1, Terrain3D v1.1.0-stable)
+- [x] Git + Git LFS initialization, MIT `LICENSE`, `README.md`, `docs/concept_art/`
+- [x] GitHub repository `Syncyclic-lab/Project-AetherSpire`
+- [x] Antigravity Control Plane (`AGENTS.md`, 5 `.agents/rules/*.md`, 4 `.agents/skills/*`)
+- [x] GitHub Actions CI (`.github/workflows/ci.yml`)
+- [x] Local OSS toolchain installation (Godot 4.7.2, Blender 5.2.3 LTS, GUT v9.6.1, Terrain3D v1.1.0-stable)
 
 ## Milestone 1 — Core Contracts & Vertical Slice (*Sunspire Courtyard*)
-- [ ] `game/project.godot` with Forward+, JoltPhysics3D (`max_bodies=16384`), Layers 1–8, Autoloads, InputMap
-- [ ] Strongly typed `Resource` contracts (`SpellData`, `ItemData`, `QuestData`, `DestructibleProfile`)
-- [ ] `EventBus` & `GameState` singletons (Level 1–40 XP curve, 5-slot equipment, JSON save/load)
-- [ ] `StatusComponent` & elemental combos (`shatter_shock`, `astral_supernova`, `thermal_shatter`, `arc_overload`)
-- [ ] `WizardController` (third-person camera, aim zoom, soft lock-on, dash, mantle) + 5-slot visual rig + `SpellCaster`
-- [ ] Stylized *Wizard101* shaders (`stylized_pbr.gdshader`, `spell_sigil.gdshader`, `rune_bridge.gdshader`)
-- [ ] Jolt `DestructibleProp` + `DebrisPoolManager` (`MAX_ACTIVE_DEBRIS = 160`) + 3 destructible prop archetypes
-- [ ] 8 starter `SpellData` `.tres` (Pyre, Frost, Tempest, Astral) + starter gear sets + VFX scenes
-- [ ] Playable *Sunspire Courtyard* vertical slice arena + stylized HUD + 8 `VisualCheckpoint_*` cameras
-- [ ] Blender 5.2 `bpy` fracture/LOD generator + Python catalog validator & Level 1–40 balance simulator + GUT unit tests
+- [x] `game/project.godot` with Forward+, JoltPhysics3D (`max_bodies=16384`), Layers 1–8, Autoloads, InputMap
+- [x] Strongly typed `Resource` contracts (`SpellData`, `ItemData`, `QuestData`, `DestructibleProfile`)
+- [x] `EventBus` & `GameState` singletons (Level 1–40 XP curve, 5-slot equipment, JSON save/load)
+- [x] `StatusComponent` & elemental combos (`shatter_shock`, `astral_supernova`, `thermal_shatter`, `arc_overload`)
+- [x] `WizardController` (third-person camera, aim zoom, soft lock-on, dash, mantle) + 5-slot visual rig + `SpellCaster`
+- [x] Stylized *Wizard101* shaders (`stylized_pbr.gdshader`, `spell_sigil.gdshader`, `rune_bridge.gdshader`)
+- [x] Jolt `DestructibleProp` + `DebrisPoolManager` (`MAX_ACTIVE_DEBRIS = 160`) + 3 destructible prop archetypes
+- [x] 8 starter `SpellData` `.tres` (Pyre, Frost, Tempest, Astral) + starter gear sets + VFX scenes
+- [x] Playable *Sunspire Courtyard* vertical slice arena + stylized HUD + 8 `VisualCheckpoint_*` cameras
+- [x] Blender 5.2 `bpy` fracture/LOD generator + exported `.glb` pairs + Python catalog validator & Level 1–40 balance simulator + GUT unit tests (8/8 passing)
 
 ## Milestone 2 — Full Magic Grimoire, Combat Polish & Adaptive Audio
 - [ ] 40+ spells across all 4 schools and 4 ranks (`Apprentice` → `Mythic`)

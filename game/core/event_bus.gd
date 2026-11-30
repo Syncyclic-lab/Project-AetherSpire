@@ -1,0 +1,27 @@
+extends Node
+
+signal spell_cast_started(caster: Node3D, spell: SpellData, origin: Vector3)
+signal spell_cast_completed(caster: Node3D, spell: SpellData, target_point: Vector3)
+signal elemental_combo_triggered(
+	target: Node3D,
+	combo_id: StringName,
+	source_status: StringName,
+	trigger_school: SpellData.School,
+	bonus_damage: float
+)
+signal entity_damaged(target: Node3D, amount: float, school: SpellData.School, is_crit: bool)
+signal status_applied(target: Node3D, status_id: StringName, duration_sec: float)
+signal prop_fractured(prop_id: StringName, world_pos: Vector3, shard_count: int, material_type: int)
+signal equipment_changed(slot: int, item: ItemData)
+signal player_stats_changed(
+	level: int,
+	current_hp: float,
+	max_hp: float,
+	current_mana: float,
+	max_mana: float
+)
+signal target_lock_changed(locked_target: Node3D)
+signal quest_updated(quest_id: StringName, flag: StringName, completed: bool)
+signal district_entered(district_id: StringName)
+signal active_spell_slot_changed(slot_index: int, spell: SpellData)
+signal spell_cooldown_updated(slot_index: int, remaining_sec: float, total_sec: float)

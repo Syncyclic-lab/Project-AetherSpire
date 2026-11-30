@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://spells/vfx/spell_ground_zone.gd" id="1_zone"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_zone"]
+size = Vector2(8.0, 8.0)
+
+[node name="SpellGroundZone" type="Node3D"]
+script = ExtResource("1_zone")
+
+[node name="ZoneSigil" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_zone")

@@ -1,0 +1,279 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://world/districts/sunspire_courtyard.gd" id="1_court"]
+[ext_resource type="PackedScene" path="res://player/wizard_player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://combat/arcane_golem.tscn" id="4_golem"]
+[ext_resource type="PackedScene" path="res://world/destruction/wood_crate_prop.tscn" id="5_crate"]
+[ext_resource type="PackedScene" path="res://world/destruction/masonry_archway_prop.tscn" id="6_arch"]
+[ext_resource type="PackedScene" path="res://world/destruction/arcane_crystal_seal.tscn" id="7_crystal"]
+[ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="8_pbr"]
+[ext_resource type="Shader" path="res://shaders/rune_bridge.gdshader" id="9_bridge"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_twilight"]
+sky_top_color = Color(0.18, 0.16, 0.42, 1)
+sky_horizon_color = Color(0.76, 0.56, 0.72, 1)
+ground_bottom_color = Color(0.09, 0.08, 0.19, 1)
+ground_horizon_color = Color(0.32, 0.28, 0.52, 1)
+
+[sub_resource type="Sky" id="Sky_twilight"]
+sky_material = SubResource("ProceduralSkyMaterial_twilight")
+
+[sub_resource type="Environment" id="Environment_sunspire"]
+background_mode = 2
+sky = SubResource("Sky_twilight")
+ambient_light_source = 3
+ambient_light_color = Color(0.42, 0.44, 0.72, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.9
+glow_strength = 0.95
+glow_bloom = 0.22
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(44, 1, 44)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cobble"]
+shader = ExtResource("8_pbr")
+shader_parameter/albedo_color = Color(0.38, 0.36, 0.48, 1)
+shader_parameter/shadow_tint = Color(0.16, 0.15, 0.34, 1)
+shader_parameter/rim_color = Color(0.55, 0.68, 0.98, 1)
+shader_parameter/emission_color = Color(0, 0, 0, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/roughness_val = 0.78
+shader_parameter/rim_power = 4.0
+shader_parameter/rim_strength = 0.3
+shader_parameter/brush_scale = 12.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("ShaderMaterial_cobble")
+size = Vector3(44, 1, 44)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tower_wall"]
+shader = ExtResource("8_pbr")
+shader_parameter/albedo_color = Color(0.68, 0.62, 0.58, 1)
+shader_parameter/shadow_tint = Color(0.24, 0.2, 0.42, 1)
+shader_parameter/rim_color = Color(0.86, 0.76, 1, 1)
+shader_parameter/emission_color = Color(0, 0, 0, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/roughness_val = 0.65
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_strength = 0.55
+shader_parameter/brush_scale = 5.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spire_purple"]
+shader = ExtResource("8_pbr")
+shader_parameter/albedo_color = Color(0.46, 0.24, 0.62, 1)
+shader_parameter/shadow_tint = Color(0.18, 0.12, 0.38, 1)
+shader_parameter/rim_color = Color(0.95, 0.65, 1, 1)
+shader_parameter/emission_color = Color(0.25, 0.1, 0.4, 1)
+shader_parameter/emission_strength = 0.35
+shader_parameter/roughness_val = 0.45
+shader_parameter/rim_power = 2.6
+shader_parameter/rim_strength = 0.85
+shader_parameter/brush_scale = 6.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spire_teal"]
+shader = ExtResource("8_pbr")
+shader_parameter/albedo_color = Color(0.18, 0.56, 0.62, 1)
+shader_parameter/shadow_tint = Color(0.12, 0.18, 0.38, 1)
+shader_parameter/rim_color = Color(0.45, 0.96, 1, 1)
+shader_parameter/emission_color = Color(0.1, 0.35, 0.45, 1)
+shader_parameter/emission_strength = 0.3
+shader_parameter/roughness_val = 0.45
+shader_parameter/rim_power = 2.6
+shader_parameter/rim_strength = 0.85
+shader_parameter/brush_scale = 6.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tower"]
+material = SubResource("ShaderMaterial_tower_wall")
+top_radius = 2.2
+bottom_radius = 2.7
+height = 11.0
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="ConeMesh_spire_purple"]
+material = SubResource("ShaderMaterial_spire_purple")
+top_radius = 0.08
+bottom_radius = 2.9
+height = 5.8
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="ConeMesh_spire_teal"]
+material = SubResource("ShaderMaterial_spire_teal")
+top_radius = 0.08
+bottom_radius = 2.7
+height = 5.4
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bridge"]
+size = Vector3(4.2, 0.3, 14.0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bridge"]
+shader = ExtResource("9_bridge")
+shader_parameter/scroll_speed = 0.7
+shader_parameter/hdr_boost = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_bridge"]
+material = SubResource("ShaderMaterial_bridge")
+size = Vector3(4.2, 0.18, 14.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_island"]
+size = Vector3(14, 1.4, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_island"]
+material = SubResource("ShaderMaterial_cobble")
+size = Vector3(14, 1.4, 14)
+
+[node name="SunspireCourtyard" type="Node3D"]
+script = ExtResource("1_court")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sunspire")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 12, 18, 14)
+light_color = Color(1, 0.87, 0.68, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="CourtyardFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 129
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CourtyardFloor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="CourtyardFloor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="RuneBridge" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0.6, -28)
+collision_layer = 129
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RuneBridge"]
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="BridgeMesh" type="MeshInstance3D" parent="RuneBridge"]
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="FloatingObservatoryIsland" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -41)
+collision_layer = 129
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloatingObservatoryIsland"]
+shape = SubResource("BoxShape3D_island")
+
+[node name="IslandMesh" type="MeshInstance3D" parent="FloatingObservatoryIsland"]
+mesh = SubResource("BoxMesh_island")
+
+[node name="ObservatorySpire" type="Node3D" parent="FloatingObservatoryIsland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -2)
+
+[node name="TowerBody" type="MeshInstance3D" parent="FloatingObservatoryIsland/ObservatorySpire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("CylinderMesh_tower")
+
+[node name="SpireRoof" type="MeshInstance3D" parent="FloatingObservatoryIsland/ObservatorySpire"]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, 0, 13.6, 0)
+mesh = SubResource("ConeMesh_spire_purple")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="WestCrookedTower" type="Node3D" parent="Architecture"]
+transform = Transform3D(0.996195, -0.0697565, 0.052336, 0.0697565, 0.997564, 0, -0.052336, 0.003651, 0.998629, -15, 0, -14)
+
+[node name="Body" type="MeshInstance3D" parent="Architecture/WestCrookedTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("CylinderMesh_tower")
+
+[node name="Spire" type="MeshInstance3D" parent="Architecture/WestCrookedTower"]
+transform = Transform3D(0.992546, 0.121869, 0, -0.121869, 0.992546, 0, 0, 0, 1, 0, 13.5, 0)
+mesh = SubResource("ConeMesh_spire_purple")
+
+[node name="EastTealTower" type="Node3D" parent="Architecture"]
+transform = Transform3D(0.996195, 0.0697565, -0.052336, -0.0697565, 0.997564, 0, 0.052336, 0.003651, 0.998629, 15, 0, -14)
+
+[node name="Body" type="MeshInstance3D" parent="Architecture/EastTealTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("CylinderMesh_tower")
+
+[node name="Spire" type="MeshInstance3D" parent="Architecture/EastTealTower"]
+transform = Transform3D(0.992546, -0.121869, 0, 0.121869, 0.992546, 0, 0, 0, 1, 0, 13.5, 0)
+mesh = SubResource("ConeMesh_spire_teal")
+
+[node name="Destructibles" type="Node3D" parent="."]
+
+[node name="CenterArchway" parent="Destructibles" instance=ExtResource("6_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+
+[node name="CrateCluster_1" parent="Destructibles" instance=ExtResource("5_crate")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -4.5, 0, -6.5)
+
+[node name="CrateCluster_2" parent="Destructibles" instance=ExtResource("5_crate")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -3.3, 0, -7.2)
+
+[node name="CrateCluster_3" parent="Destructibles" instance=ExtResource("5_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -6.8)
+
+[node name="CrateCluster_4" parent="Destructibles" instance=ExtResource("5_crate")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 4.0, 1.12, -6.8)
+
+[node name="CrystalSeal_West" parent="Destructibles" instance=ExtResource("7_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -11.5)
+
+[node name="CrystalSeal_East" parent="Destructibles" instance=ExtResource("7_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -11.5)
+
+[node name="TrainingEnemies" type="Node3D" parent="."]
+
+[node name="Golem_Center" parent="TrainingEnemies" instance=ExtResource("4_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.5)
+display_name = "Archway Sentinel"
+
+[node name="Golem_West" parent="TrainingEnemies" instance=ExtResource("4_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -8.5)
+display_name = "Frost-Ward Construct"
+
+[node name="Golem_East" parent="TrainingEnemies" instance=ExtResource("4_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -8.5)
+display_name = "Storm-Ward Construct"
+
+[node name="WizardPlayer" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="VisualCheckpoints" type="Node3D" parent="."]
+
+[node name="VisualCheckpoint_1" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(0.965926, -0.0669873, 0.25, 0, 0.965926, 0.258819, -0.258819, -0.25, 0.933013, 3.6, 3.2, 9.2)
+
+[node name="VisualCheckpoint_2" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(0.866025, -0.17101, 0.469846, 0, 0.939693, 0.34202, -0.5, -0.296198, 0.813798, 7.2, 4.5, 2.0)
+
+[node name="VisualCheckpoint_3" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 5.2, -1.5)
+
+[node name="VisualCheckpoint_4" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(0.984808, -0.0449435, -0.167731, 0, 0.965926, -0.258819, 0.173648, 0.254887, 0.951251, -4.5, 2.4, -14.5)
+
+[node name="VisualCheckpoint_5" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(0.939693, -0.116978, 0.321394, 0, 0.939693, 0.34202, -0.34202, -0.321394, 0.883022, 12.0, 9.0, 10.0)
+
+[node name="VisualCheckpoint_6" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(0.707107, -0.183013, -0.683013, 0, 0.965926, -0.258819, 0.707107, 0.183013, 0.683013, -8.5, 2.2, -3.5)
+
+[node name="VisualCheckpoint_7" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(0.984808, 0.06, -0.163176, 0, 0.939693, 0.34202, 0.173648, -0.336824, 0.925417, -6.0, 8.5, -16.0)
+
+[node name="VisualCheckpoint_8" type="Camera3D" parent="VisualCheckpoints"]
+transform = Transform3D(-0.965926, 0.0669873, -0.25, 0, 0.965926, 0.258819, 0.258819, 0.25, -0.933013, -1.8, 2.1, 1.4)

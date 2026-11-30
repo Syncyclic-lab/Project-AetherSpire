@@ -1,0 +1,143 @@
+extends CanvasLayer
+
+var _show_debug: bool = false
+var _combo_timer: float = 0.0
+var _locked_target: Node3D = null
+
+@onready var _level_label: Label = $MarginContainer/TopLeftVBox/LevelLabel
+@onready var _hp_bar: ProgressBar = $MarginContainer/TopLeftVBox/HPBar
+@onready var _hp_text: Label = $MarginContainer/TopLeftVBox/HPBar/HPText
+@onready var _mana_bar: ProgressBar = $MarginContainer/TopLeftVBox/ManaBar
+@onready var _mana_text: Label = $MarginContainer/TopLeftVBox/ManaBar/ManaText
+@onready var _combo_banner: Label = $ComboBanner
+@onready var _lock_reticle: Label = $LockReticle
+@onready var _debug_label: Label = $DebugLabel
+@onready var _hotbar_boxes: Array[PanelContainer] = [
+	$BottomBar/HotbarHBox/Slot0,
+	$BottomBar/HotbarHBox/Slot1,
+	$BottomBar/HotbarHBox/Slot2,
+	$BottomBar/HotbarHBox/Slot3,
+]
+
+
+func _ready() -> void:
+	EventBus.player_stats_changed.connect(_on_stats_changed)
+	EventBus.active_spell_slot_changed.connect(_on_active_slot_changed)
+	EventBus.spell_cooldown_updated.connect(_on_cooldown_updated)
+	EventBus.elemental_combo_triggered.connect(_on_combo_triggered)
+	EventBus.target_lock_changed.connect(_on_target_lock_changed)
+
+	_combo_banner.visible = false
+	_lock_reticle.visible = false
+	_debug_label.visible = _show_debug
+	_on_stats_changed(
+		GameState.level,
+		GameState.current_hp,
+		GameState.get_max_hp(),
+		GameState.current_mana,
+		GameState.get_max_mana()
+	)
+	_refresh_hotbar_titles()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var key_ev: InputEventKey = event as InputEventKey
+		if key_ev.pressed and not key_ev.echo and key_ev.keycode == KEY_F3:
+			_show_debug = not _show_debug
+			_debug_label.visible = _show_debug
+
+
+func _process(delta: float) -> void:
+	if _combo_timer > 0.0:
+		_combo_timer -= delta
+		if _combo_timer <= 0.0:
+			_combo_banner.visible = false
+
+	if _locked_target != null and is_instance_valid(_locked_target):
+		var cam: Camera3D = get_viewport().get_camera_3d()
+		if cam != null:
+			var world_pos: Vector3 = _locked_target.global_position + Vector3(0.0, 1.25, 0.0)
+			if not cam.is_position_behind(world_pos):
+				_lock_reticle.visible = true
+				_lock_reticle.position = cam.unproject_position(world_pos) - Vector2(20.0, 20.0)
+			else:
+				_lock_reticle.visible = false
+	else:
+		_lock_reticle.visible = false
+
+	if _show_debug:
+		_debug_label.text = "FPS: %d\nActive Jolt Debris: %d / %d\nDistrict: %s" % [
+			Engine.get_frames_per_second(),
+			DebrisPool.get_active_count(),
+			DebrisPool.MAX_ACTIVE_DEBRIS,
+			String(GameState.current_district),
+		]
+
+
+func _on_stats_changed(
+	lvl: int,
+	cur_hp: float,
+	max_hp: float,
+	cur_mana: float,
+	max_mana: float
+) -> void:
+	_level_label.text = "Archmage Apprentice • Lv %d" % lvl
+	_hp_bar.max_value = max_hp
+	_hp_bar.value = cur_hp
+	_hp_text.text = "%d / %d HP" % [int(round(cur_hp)), int(round(max_hp))]
+	_mana_bar.max_value = max_mana
+	_mana_bar.value = cur_mana
+	_mana_text.text = "%d / %d Mana" % [int(round(cur_mana)), int(round(max_mana))]
+
+
+func _on_active_slot_changed(slot_index: int, _spell: SpellData) -> void:
+	_refresh_hotbar_titles()
+	for i: int in range(_hotbar_boxes.size()):
+		var box: PanelContainer = _hotbar_boxes[i]
+		box.modulate = Color(1.18, 1.15, 0.92, 1.0) if i == slot_index else Color(0.76, 0.78, 0.85, 0.9)
+
+
+func _on_cooldown_updated(slot_index: int, remaining_sec: float, _total_sec: float) -> void:
+	if slot_index < 0 or slot_index >= _hotbar_boxes.size():
+		return
+	var cd_lbl: Label = _hotbar_boxes[slot_index].get_node_or_null("VBox/CooldownLabel") as Label
+	if cd_lbl != null:
+		cd_lbl.text = "%.1fs" % remaining_sec if remaining_sec > 0.05 else "READY"
+
+
+func _on_combo_triggered(
+	_target: Node3D,
+	combo_id: StringName,
+	_source_status: StringName,
+	trigger_school: SpellData.School,
+	bonus_damage: float
+) -> void:
+	_combo_banner.text = "COMBO: %s (+%d DMG)" % [
+		String(combo_id).to_upper().replace("_", " "),
+		int(round(bonus_damage)),
+	]
+	_combo_banner.modulate = SpellData.get_school_color(trigger_school)
+	_combo_banner.visible = true
+	_combo_timer = 2.0
+
+
+func _on_target_lock_changed(locked_target: Node3D) -> void:
+	_locked_target = locked_target
+
+
+func _refresh_hotbar_titles() -> void:
+	var player: Node = get_tree().get_first_node_in_group(&"player")
+	if player == null:
+		return
+	var caster: SpellCaster = player.get_node_or_null("SpellCaster") as SpellCaster
+	if caster == null:
+		return
+	for i: int in range(mini(_hotbar_boxes.size(), caster.active_slot_spells.size())):
+		var spell: SpellData = caster.active_slot_spells[i]
+		var name_lbl: Label = _hotbar_boxes[i].get_node_or_null("VBox/SpellName") as Label
+		var school_lbl: Label = _hotbar_boxes[i].get_node_or_null("VBox/SchoolTag") as Label
+		if spell != null and name_lbl != null and school_lbl != null:
+			name_lbl.text = "[%d] %s" % [i + 1, spell.display_name]
+			school_lbl.text = "%s • %d MP" % [SpellData.get_school_name(spell.school), int(spell.mana_cost)]
+			school_lbl.modulate = SpellData.get_school_color(spell.school)

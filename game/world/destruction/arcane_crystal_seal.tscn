@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://world/destruction/destructible_prop.gd" id="1_prop"]
+[ext_resource type="Resource" path="res://rpg/data/destructibles/arcane_crystal_seal.tres" id="2_prof"]
+[ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="3_shd"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_crystal"]
+height = 2.4
+radius = 0.55
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crystal"]
+shader = ExtResource("3_shd")
+shader_parameter/albedo_color = Color(0.58, 0.25, 0.95, 1)
+shader_parameter/shadow_tint = Color(0.18, 0.12, 0.45, 1)
+shader_parameter/rim_color = Color(0.95, 0.62, 1, 1)
+shader_parameter/emission_color = Color(0.75, 0.35, 1, 1)
+shader_parameter/emission_strength = 2.1
+shader_parameter/roughness_val = 0.2
+shader_parameter/rim_power = 2.4
+shader_parameter/rim_strength = 1.2
+shader_parameter/brush_scale = 8.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="SphereMesh" id="OctahedronMesh_seal"]
+material = SubResource("ShaderMaterial_crystal")
+radius = 0.65
+height = 2.4
+radial_segments = 4
+rings = 1
+
+[node name="ArcaneCrystalSeal" type="StaticBody3D"]
+collision_layer = 16
+collision_mask = 15
+script = ExtResource("1_prop")
+profile = ExtResource("2_prof")
+shard_color = Color(0.68, 0.35, 1, 1)
+shard_size = Vector3(0.28, 0.52, 0.28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_crystal")
+
+[node name="IntactVisual" type="Node3D" parent="."]
+
+[node name="CrystalMesh" type="MeshInstance3D" parent="IntactVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("OctahedronMesh_seal")
+
+[node name="FractureOrigin" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://spells/vfx/ground_sigil.gd" id="1_sigil"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sigil"]
+size = Vector2(3.2, 3.2)
+
+[node name="GroundSigil" type="Node3D"]
+script = ExtResource("1_sigil")
+
+[node name="SigilMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_sigil")
+
+[node name="SigilLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+light_energy = 2.2
+omni_range = 5.5

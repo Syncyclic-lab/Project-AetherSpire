@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"tempest_storm_burst"
+display_name = "Storm Burst"
+school = 2
+delivery = 2
+rank = 2
+mana_cost = 25.0
+cast_time_sec = 0.4
+cooldown_sec = 3.2
+base_damage = 42.0
+destruction_force = 21.0
+applies_status = &"shocked"
+combo_triggers = {
+&"chilled": &"shatter_shock"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_nova.tscn"
+description = "Detonates a shockwave of storm lightning that cleaves masonry and combos with Frost."

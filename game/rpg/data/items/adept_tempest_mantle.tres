@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"adept_tempest_mantle"
+display_name = "Adept's Storm-Trim Mantle"
+slot = 4
+rarity = 2
+level_req = 10
+spell_power = 18.0
+max_health_bonus = 35.0
+max_mana_bonus = 30.0
+mana_regen_bonus = 2.0
+crit_chance = 0.05
+gold_value = 260
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.56, 0.18, 0.56, 1)
+accent_color = Color(0.24, 0.78, 0.98, 1)
+description = "Gold-embroidered magenta shoulder mantle crackling with storm resonance."
