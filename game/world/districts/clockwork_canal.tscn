@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://world/streaming/terrain_chunk_builder.gd" id="1_terr"]
+[ext_resource type="PackedScene" path="res://world/systems/waystone.tscn" id="2_ws"]
+[ext_resource type="PackedScene" path="res://world/systems/scheduled_npc.tscn" id="3_npc"]
+[ext_resource type="PackedScene" path="res://combat/arcane_golem.tscn" id="4_golem"]
+[ext_resource type="PackedScene" path="res://world/destruction/masonry_archway_prop.tscn" id="5_arch"]
+[ext_resource type="PackedScene" path="res://world/destruction/freezeable_canal.tscn" id="6_canal"]
+[ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="7_pbr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_brass"]
+shader = ExtResource("7_pbr")
+shader_parameter/albedo_color = Color(0.76, 0.58, 0.24, 1)
+shader_parameter/rim_color = Color(0.45, 0.92, 1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_gear"]
+material = SubResource("ShaderMaterial_brass")
+inner_radius = 1.6
+outer_radius = 2.4
+rings = 16
+ring_segments = 8
+
+[node name="ClockworkCanal" type="Node3D"]
+
+[node name="TerrainChunk" type="StaticBody3D" parent="."]
+script = ExtResource("1_terr")
+chunk_size = 72.0
+grid_resolution = 24
+height_scale = 4.2
+flat_center_radius = 18.0
+noise_seed = 303
+terrain_color = Color(0.28, 0.38, 0.48, 1)
+rim_color = Color(0.45, 0.88, 1, 1)
+
+[node name="Waystone" parent="." instance=ExtResource("2_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 6)
+district_id = &"clockwork_canal"
+waystone_name = "Clockwork Canal Waystone"
+
+[node name="EngineerCog" parent="." instance=ExtResource("3_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.1, 2)
+npc_id = &"engineer_cog"
+display_name = "Master Artificer Cog"
+robe_color = Color(0.68, 0.52, 0.2, 1)
+
+[node name="WaterwheelWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -11, 3.2, -8)
+mesh = SubResource("TorusMesh_gear")
+
+[node name="WaterwheelEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 11, 3.2, -8)
+mesh = SubResource("TorusMesh_gear")
+
+[node name="CanalCrossing_1" parent="." instance=ExtResource("6_canal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.08, -5.5)
+hazard_id = &"canal_crossing_west"
+
+[node name="CanalCrossing_2" parent="." instance=ExtResource("6_canal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.08, -5.5)
+hazard_id = &"canal_crossing_east"
+
+[node name="AqueductArch" parent="." instance=ExtResource("5_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
+
+[node name="CanalGolem" parent="." instance=ExtResource("4_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
+display_name = "Clockwork Automaton"
+max_hp = 320.0

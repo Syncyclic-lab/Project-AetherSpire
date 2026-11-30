@@ -20,6 +20,7 @@ var _locked_target: Node3D = null
 ]
 @onready var _spell_wheel: SpellWheelUI = get_node_or_null("SpellWheel") as SpellWheelUI
 @onready var _grimoire_ui: GrimoireUI = get_node_or_null("GrimoireUI") as GrimoireUI
+@onready var _waystone_map: WaystoneMapUI = get_node_or_null("WaystoneMapUI") as WaystoneMapUI
 
 
 func _ready() -> void:
@@ -57,9 +58,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventKey:
 		var key_ev: InputEventKey = event as InputEventKey
-		if key_ev.pressed and not key_ev.echo and key_ev.keycode == KEY_F3:
-			_show_debug = not _show_debug
-			_debug_label.visible = _show_debug
+		if key_ev.pressed and not key_ev.echo:
+			if key_ev.keycode == KEY_F3:
+				_show_debug = not _show_debug
+				_debug_label.visible = _show_debug
+			elif key_ev.keycode == KEY_M and _waystone_map != null:
+				if _spell_wheel != null and _spell_wheel.is_open:
+					_spell_wheel.close_wheel()
+				if _grimoire_ui != null and _grimoire_ui.is_open:
+					_grimoire_ui.close_grimoire()
+				_waystone_map.toggle_map()
 
 
 func _process(delta: float) -> void:

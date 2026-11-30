@@ -1,0 +1,80 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://world/systems/waystone.gd" id="1_ws"]
+[ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="2_pbr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_trig"]
+radius = 3.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plinth"]
+shader = ExtResource("2_pbr")
+shader_parameter/albedo_color = Color(0.42, 0.4, 0.54, 1)
+shader_parameter/shadow_tint = Color(0.18, 0.16, 0.36, 1)
+shader_parameter/rim_color = Color(0.65, 0.85, 1, 1)
+shader_parameter/emission_color = Color(0, 0, 0, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/roughness_val = 0.65
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_strength = 0.6
+shader_parameter/brush_scale = 6.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_plinth"]
+material = SubResource("ShaderMaterial_plinth")
+top_radius = 0.72
+bottom_radius = 0.92
+height = 0.6
+radial_segments = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crystal"]
+shader = ExtResource("2_pbr")
+shader_parameter/albedo_color = Color(0.32, 0.86, 1, 1)
+shader_parameter/shadow_tint = Color(0.12, 0.25, 0.52, 1)
+shader_parameter/rim_color = Color(0.82, 0.98, 1, 1)
+shader_parameter/emission_color = Color(0.32, 0.86, 1, 1)
+shader_parameter/emission_strength = 2.4
+shader_parameter/roughness_val = 0.15
+shader_parameter/rim_power = 2.2
+shader_parameter/rim_strength = 1.2
+shader_parameter/brush_scale = 8.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_crystal"]
+material = SubResource("ShaderMaterial_crystal")
+radius = 0.45
+height = 1.7
+radial_segments = 4
+rings = 1
+
+[node name="Waystone" type="Node3D"]
+script = ExtResource("1_ws")
+
+[node name="PlinthMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CylinderMesh_plinth")
+
+[node name="CrystalMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+mesh = SubResource("SphereMesh_crystal")
+
+[node name="WaystoneLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(0.38, 0.88, 1, 1)
+light_energy = 2.2
+omni_range = 7.0
+
+[node name="TriggerArea" type="Area3D" parent="."]
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("SphereShape3D_trig")
+
+[node name="PromptLabel3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+billboard = 1
+text = "Waystone
+[F] Fast Travel"
+font_size = 38
+outline_size = 8

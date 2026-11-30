@@ -1,0 +1,79 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://world/streaming/terrain_chunk_builder.gd" id="1_terr"]
+[ext_resource type="PackedScene" path="res://world/systems/waystone.tscn" id="2_ws"]
+[ext_resource type="PackedScene" path="res://world/systems/scheduled_npc.tscn" id="3_npc"]
+[ext_resource type="PackedScene" path="res://combat/arcane_golem.tscn" id="4_golem"]
+[ext_resource type="PackedScene" path="res://world/destruction/wood_crate_prop.tscn" id="5_crate"]
+[ext_resource type="PackedScene" path="res://world/destruction/burnable_vines.tscn" id="6_vines"]
+[ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="7_pbr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stall"]
+shader = ExtResource("7_pbr")
+shader_parameter/albedo_color = Color(0.64, 0.24, 0.34, 1)
+shader_parameter/rim_color = Color(1, 0.78, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stall_roof"]
+material = SubResource("ShaderMaterial_stall")
+size = Vector3(5.2, 0.6, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stall"]
+size = Vector3(5.2, 0.6, 3.2)
+
+[node name="BrambleMarket" type="Node3D"]
+
+[node name="TerrainChunk" type="StaticBody3D" parent="."]
+script = ExtResource("1_terr")
+chunk_size = 72.0
+grid_resolution = 24
+height_scale = 3.8
+flat_center_radius = 18.0
+noise_seed = 202
+terrain_color = Color(0.42, 0.38, 0.28, 1)
+rim_color = Color(1, 0.78, 0.45, 1)
+
+[node name="Waystone" parent="." instance=ExtResource("2_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 5)
+district_id = &"bramble_market"
+waystone_name = "Bramble Market Waystone"
+
+[node name="MerchantPip" parent="." instance=ExtResource("3_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -2)
+npc_id = &"merchant_pip"
+display_name = "Apothecary Pip"
+robe_color = Color(0.76, 0.32, 0.24, 1)
+
+[node name="MerchantTessa" parent="." instance=ExtResource("3_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -3)
+npc_id = &"merchant_tessa"
+display_name = "Wandwright Tessa"
+robe_color = Color(0.24, 0.62, 0.42, 1)
+
+[node name="MarketStallWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.8, -5)
+collision_layer = 129
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MarketStallWest"]
+shape = SubResource("BoxShape3D_stall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MarketStallWest"]
+mesh = SubResource("BoxMesh_stall_roof")
+
+[node name="Crate_1" parent="." instance=ExtResource("5_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -5)
+
+[node name="Crate_2" parent="." instance=ExtResource("5_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -5.2)
+
+[node name="Crate_3" parent="." instance=ExtResource("5_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6.0)
+
+[node name="BurnableAlleyVines" parent="." instance=ExtResource("6_vines")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.5)
+hazard_id = &"bramble_alley_vines"
+
+[node name="MarketGolem" parent="." instance=ExtResource("4_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.5)
+display_name = "Bramble Stalker Construct"
+max_hp = 240.0

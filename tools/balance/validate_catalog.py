@@ -18,6 +18,7 @@ def main() -> int:
     catalog_dirs = [
         game_dir / "spells" / "data",
         game_dir / "rpg" / "data",
+        game_dir / "world" / "data",
     ]
 
     seen_ids: dict[str, Path] = {}

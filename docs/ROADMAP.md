@@ -31,9 +31,9 @@
 - [x] Procedural adaptive audio stems (exploration/combat/boss) & velocity-scaled Jolt debris Foley
 
 ## Milestone 3 — Dense Open World (6 Districts & Streaming)
-- [ ] Terrain3D v1.1 + floating islands + async district streaming
-- [ ] 6 districts: *Sunspire Academy*, *Bramble Market*, *Clockwork Canal*, *Frostglass Terrace*, *Cinder Foundry*, *The Shattered Observatory*
-- [ ] Day/night lighting & weather cycle, NPC daily schedules, Waystone fast travel
+- [x] Pure Godot 4.7.2 `HeightMapShape3D` chunked terrain (zero runtime DLLs for single-EXE packaging) + floating islands + async `DistrictStreamer`
+- [x] 6 districts: *Sunspire Academy*, *Bramble Market*, *Clockwork Canal*, *Frostglass Terrace*, *Cinder Foundry*, *The Shattered Observatory*
+- [x] Day/night lighting & sky cycle, NPC daily schedules, Waystone fast-travel network & UI
 
 ## Milestone 4 — RPG Progression, 120+ Gear Items & Bestiary
 - [ ] 120+ gear items across 5 visible slots and 5 rarities (`Common` → `Mythic`)
@@ -45,7 +45,9 @@
 - [ ] Branching dialogue graphs & multiple endings + DAG/reachability CI validator
 - [ ] Full multi-slot save/load world state persistence
 
-## Milestone 6 — Visual QA, 60 FPS Optimization & Release
-- [ ] 8-viewpoint `visual-checkpoint` inspection against `docs/concept_art/`
-- [ ] 60 FPS Jolt/particle/streaming profiling & `@milestone-audit` pass
-- [ ] Tagged `v1.0.0` release & cross-platform export builds
+## Milestone 6 — Steam Compliance, Single-EXE Packaging, Visual QA & Release
+- [ ] Title Screen, Pause Menu (`Esc`), Settings Menu (`user://settings.cfg`), Credits/Licenses (`THIRD_PARTY_NOTICES.txt`), graceful exit
+- [ ] Atomic versioned `user://saves/slot_<N>.json` saves (Steam Auto-Cloud ready) + full Gamepad / Steam Deck support
+- [ ] `PlatformBridge` autoload (100% OSS standalone backend + optional `GodotSteam` Steamworks backend)
+- [ ] Dual Godot 4.7.2 export presets (`Windows Portable (Single EXE)` with `embed_pck=true` & zero DLLs + `Windows Steam Depot`) + Windows `.ico` + `.exe` smoke test
+- [ ] 8-viewpoint `visual-checkpoint` inspection against `docs/concept_art/`, 60 FPS profiling, `@milestone-audit`, and tagged `v1.0.0` release

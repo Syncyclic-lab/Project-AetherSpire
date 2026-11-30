@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DistrictData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/district_data.gd" id="1_dd"]
+
+[resource]
+script = ExtResource("1_dd")
+id = &"shattered_observatory"
+display_name = "The Shattered Observatory"
+scene_path = "res://world/districts/shattered_observatory.tscn"
+world_offset = Vector3(600, 0, 0)
+waystone_position = Vector3(0, 0.2, 5)
+recommended_level = 34
+sky_top_color = Color(0.08, 0.06, 0.24, 1)
+sky_horizon_color = Color(0.68, 0.36, 0.92, 1)
+music_intensity = &"boss"
+summary = "High-altitude floating astral ruins, starlight conduits, and the Fractured Conduit sanctum."

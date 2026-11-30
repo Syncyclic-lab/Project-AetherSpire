@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://world/aetherspire_world.gd" id="1_world"]
+[ext_resource type="Script" path="res://world/systems/day_night_cycle.gd" id="2_dnc"]
+[ext_resource type="Script" path="res://world/streaming/district_streamer.gd" id="3_stream"]
+[ext_resource type="PackedScene" path="res://player/wizard_player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="5_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_world"]
+sky_top_color = Color(0.18, 0.16, 0.42, 1)
+sky_horizon_color = Color(0.76, 0.56, 0.72, 1)
+ground_bottom_color = Color(0.09, 0.08, 0.19, 1)
+ground_horizon_color = Color(0.32, 0.28, 0.52, 1)
+
+[sub_resource type="Sky" id="Sky_world"]
+sky_material = SubResource("ProceduralSkyMaterial_world")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_world")
+ambient_light_source = 3
+ambient_light_color = Color(0.42, 0.44, 0.72, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.9
+glow_strength = 0.95
+glow_bloom = 0.22
+
+[node name="AetherSpireWorld" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 12, 18, 14)
+light_color = Color(1, 0.87, 0.68, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="DayNightCycle" type="Node" parent="."]
+script = ExtResource("2_dnc")
+
+[node name="DistrictStreamer" type="Node3D" parent="."]
+script = ExtResource("3_stream")
+
+[node name="WizardPlayer" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 4)
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]

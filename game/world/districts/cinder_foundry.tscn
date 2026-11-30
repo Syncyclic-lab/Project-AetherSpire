@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://world/streaming/terrain_chunk_builder.gd" id="1_terr"]
+[ext_resource type="PackedScene" path="res://world/systems/waystone.tscn" id="2_ws"]
+[ext_resource type="PackedScene" path="res://world/systems/scheduled_npc.tscn" id="3_npc"]
+[ext_resource type="PackedScene" path="res://combat/arcane_golem.tscn" id="4_golem"]
+[ext_resource type="PackedScene" path="res://world/destruction/masonry_archway_prop.tscn" id="5_arch"]
+[ext_resource type="PackedScene" path="res://world/destruction/burnable_vines.tscn" id="6_vines"]
+[ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="7_pbr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chimney"]
+shader = ExtResource("7_pbr")
+shader_parameter/albedo_color = Color(0.24, 0.2, 0.24, 1)
+shader_parameter/rim_color = Color(1, 0.45, 0.14, 1)
+shader_parameter/emission_color = Color(1, 0.35, 0.08, 1)
+shader_parameter/emission_strength = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_chimney"]
+material = SubResource("ShaderMaterial_chimney")
+top_radius = 1.4
+bottom_radius = 2.2
+height = 12.0
+radial_segments = 10
+
+[node name="CinderFoundry" type="Node3D"]
+
+[node name="TerrainChunk" type="StaticBody3D" parent="."]
+script = ExtResource("1_terr")
+chunk_size = 72.0
+grid_resolution = 24
+height_scale = 5.2
+flat_center_radius = 18.0
+noise_seed = 505
+terrain_color = Color(0.28, 0.2, 0.22, 1)
+shadow_tint = Color(0.18, 0.08, 0.16, 1)
+rim_color = Color(1, 0.48, 0.18, 1)
+
+[node name="Waystone" parent="." instance=ExtResource("2_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 5)
+district_id = &"cinder_foundry"
+waystone_name = "Cinder Foundry Waystone"
+
+[node name="ForgeSmith" parent="." instance=ExtResource("3_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, 2)
+npc_id = &"forgesmith_korr"
+display_name = "Runesmith Korr"
+robe_color = Color(0.84, 0.34, 0.14, 1)
+
+[node name="ChimneyWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6, -10)
+mesh = SubResource("CylinderMesh_chimney")
+
+[node name="ChimneyEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6, -10)
+mesh = SubResource("CylinderMesh_chimney")
+
+[node name="FoundryArch_1" parent="." instance=ExtResource("5_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -9)
+
+[node name="FoundryArch_2" parent="." instance=ExtResource("5_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -9)
+
+[node name="TimberBarricade" parent="." instance=ExtResource("6_vines")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.5)
+hazard_id = &"foundry_barricade"
+
+[node name="FoundryGolem" parent="." instance=ExtResource("4_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.5)
+display_name = "Cinder Kiln Warden"
+max_hp = 540.0

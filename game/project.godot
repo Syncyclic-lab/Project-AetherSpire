@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Project AetherSpire"
 config/description="Open-world third-person action-RPG wizard game built with Godot 4.7.2, JoltPhysics3D, and 100% free OSS tools."
-run/main_scene="res://world/districts/sunspire_courtyard.tscn"
+run/main_scene="res://world/aetherspire_world.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://world/streaming/terrain_chunk_builder.gd" id="1_terr"]
+[ext_resource type="PackedScene" path="res://world/systems/waystone.tscn" id="2_ws"]
+[ext_resource type="PackedScene" path="res://world/systems/scheduled_npc.tscn" id="3_npc"]
+[ext_resource type="PackedScene" path="res://combat/arcane_golem.tscn" id="4_golem"]
+[ext_resource type="PackedScene" path="res://world/destruction/arcane_crystal_seal.tscn" id="5_crystal"]
+[ext_resource type="PackedScene" path="res://world/destruction/masonry_archway_prop.tscn" id="6_arch"]
+[ext_resource type="Shader" path="res://shaders/rune_bridge.gdshader" id="7_bridge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bridge"]
+shader = ExtResource("7_bridge")
+shader_parameter/scroll_speed = 1.0
+shader_parameter/hdr_boost = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_bridge"]
+material = SubResource("ShaderMaterial_bridge")
+size = Vector3(5.0, 0.2, 18.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bridge"]
+size = Vector3(5.0, 0.3, 18.0)
+
+[node name="ShatteredObservatory" type="Node3D"]
+
+[node name="TerrainChunk" type="StaticBody3D" parent="."]
+script = ExtResource("1_terr")
+chunk_size = 72.0
+grid_resolution = 24
+height_scale = 6.0
+flat_center_radius = 18.0
+noise_seed = 606
+terrain_color = Color(0.22, 0.16, 0.42, 1)
+shadow_tint = Color(0.08, 0.06, 0.24, 1)
+rim_color = Color(0.92, 0.56, 1, 1)
+
+[node name="Waystone" parent="." instance=ExtResource("2_ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 5)
+district_id = &"shattered_observatory"
+waystone_name = "Shattered Observatory Waystone"
+
+[node name="AstronomerVael" parent="." instance=ExtResource("3_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.1, 2.5)
+npc_id = &"astronomer_vael"
+display_name = "High Astronomer Vael"
+robe_color = Color(0.38, 0.2, 0.72, 1)
+
+[node name="ConduitBridge" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -18)
+collision_layer = 129
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ConduitBridge"]
+shape = SubResource("BoxShape3D_bridge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ConduitBridge"]
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="SanctumArch" parent="." instance=ExtResource("6_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+
+[node name="ConduitSeal_1" parent="." instance=ExtResource("5_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -8)
+
+[node name="ConduitSeal_2" parent="." instance=ExtResource("5_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -8)
+
+[node name="ConduitSeal_3" parent="." instance=ExtResource("5_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="ObservatoryGuardian" parent="." instance=ExtResource("4_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.5)
+display_name = "Astral Conduit Warden"
+max_hp = 720.0

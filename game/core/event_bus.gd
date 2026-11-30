@@ -32,3 +32,8 @@ signal environmental_reaction_triggered(prop_id: StringName, reaction_id: String
 signal combat_intensity_changed(state: StringName)
 signal debris_impact_sound(material_type: int, impact_speed: float, world_pos: Vector3)
 signal ui_modal_toggled(modal_name: StringName, is_open: bool)
+signal time_of_day_changed(hour_24: float, phase_name: StringName)
+signal waystone_discovered(district_id: StringName, waystone_name: String)
+signal fast_travel_requested(district_id: StringName)
+signal district_stream_state_changed(district_id: StringName, state: StringName)
+signal npc_schedule_phase_changed(npc_id: StringName, activity: StringName)

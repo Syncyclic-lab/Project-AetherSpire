@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DistrictData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/district_data.gd" id="1_dd"]
+
+[resource]
+script = ExtResource("1_dd")
+id = &"frostglass_terrace"
+display_name = "Frostglass Terrace"
+scene_path = "res://world/districts/frostglass_terrace.tscn"
+world_offset = Vector3(360, 0, 0)
+waystone_position = Vector3(0, 0.2, 5)
+recommended_level = 18
+sky_top_color = Color(0.12, 0.3, 0.56, 1)
+sky_horizon_color = Color(0.58, 0.9, 0.98, 1)
+music_intensity = &"exploration"
+summary = "Floating crystalline islands linked by rainbow rune bridges and frost refraction seals."

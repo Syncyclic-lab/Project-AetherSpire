@@ -14,19 +14,7 @@ func reload_catalog() -> void:
 	_all_spells.clear()
 	_by_id.clear()
 
-	var dir: DirAccess = DirAccess.open(SPELL_DATA_DIR)
-	if dir == null:
-		push_warning("SpellRegistry: could not open " + SPELL_DATA_DIR)
-		return
-
-	var filenames: PackedStringArray = PackedStringArray()
-	dir.list_dir_begin()
-	var file_name: String = dir.get_next()
-	while file_name != "":
-		if not dir.current_is_dir() and file_name.ends_with(".tres"):
-			filenames.append(file_name)
-		file_name = dir.get_next()
-	dir.list_dir_end()
+	var filenames: PackedStringArray = _list_spell_files()
 	filenames.sort()
 
 	for fn: String in filenames:
@@ -37,6 +25,39 @@ func reload_catalog() -> void:
 			_by_id[spell.id] = spell
 
 	EventBus.spell_catalog_loaded.emit(_all_spells.size())
+
+
+func _list_spell_files() -> PackedStringArray:
+	var seen: Dictionary = {}
+	var out: PackedStringArray = PackedStringArray()
+
+	# ResourceLoader.list_directory works reliably inside exported embedded .pck/.exe builds
+	var listed: PackedStringArray = ResourceLoader.list_directory(SPELL_DATA_DIR)
+	for entry: String in listed:
+		var clean: String = entry.trim_suffix(".remap")
+		if clean.ends_with(".tres") and not seen.has(clean):
+			seen[clean] = true
+			out.append(clean)
+
+	if not out.is_empty():
+		return out
+
+	# Fallback for editor/headless filesystem scan
+	var dir: DirAccess = DirAccess.open(SPELL_DATA_DIR)
+	if dir == null:
+		push_warning("SpellRegistry: could not open " + SPELL_DATA_DIR)
+		return out
+	dir.list_dir_begin()
+	var file_name: String = dir.get_next()
+	while file_name != "":
+		if not dir.current_is_dir():
+			var clean: String = file_name.trim_suffix(".remap")
+			if clean.ends_with(".tres") and not seen.has(clean):
+				seen[clean] = true
+				out.append(clean)
+		file_name = dir.get_next()
+	dir.list_dir_end()
+	return out
 
 
 func get_all_spells() -> Array[SpellData]:

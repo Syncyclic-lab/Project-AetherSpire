@@ -16,6 +16,8 @@ var gold: int = 50
 var current_hp: float = BASE_HP
 var current_mana: float = BASE_MANA
 var current_district: StringName = &"sunspire_academy"
+var world_time_hour: float = 17.5
+var discovered_waystones: Array[StringName] = [&"sunspire_academy"]
 
 var equipped_items: Dictionary = {} # int (ItemData.Slot) -> ItemData
 var unlocked_spells: Array[StringName] = []
@@ -192,6 +194,21 @@ func unlock_spell(spell_id: StringName) -> void:
 		unlocked_spells.append(spell_id)
 
 
+func discover_waystone(district_id: StringName, display_name: String = "") -> bool:
+	if district_id == &"" or discovered_waystones.has(district_id):
+		return false
+	discovered_waystones.append(district_id)
+	EventBus.waystone_discovered.emit(
+		district_id,
+		display_name if display_name != "" else String(district_id)
+	)
+	return true
+
+
+func is_waystone_discovered(district_id: StringName) -> bool:
+	return discovered_waystones.has(district_id)
+
+
 func heal_player(amount: float) -> void:
 	if amount <= 0.0:
 		return
@@ -242,6 +259,9 @@ func to_save_dict() -> Dictionary:
 	var flag_dict: Dictionary = {}
 	for flag_key: Variant in quest_flags.keys():
 		flag_dict[String(flag_key)] = bool(quest_flags[flag_key])
+	var waystone_strs: Array[String] = []
+	for w_id: StringName in discovered_waystones:
+		waystone_strs.append(String(w_id))
 	return {
 		"level": level,
 		"xp": xp,
@@ -249,6 +269,8 @@ func to_save_dict() -> Dictionary:
 		"current_hp": current_hp,
 		"current_mana": current_mana,
 		"current_district": String(current_district),
+		"world_time_hour": world_time_hour,
+		"discovered_waystones": waystone_strs,
 		"equipped_item_ids": eq_ids,
 		"unlocked_spells": spell_strs,
 		"quest_flags": flag_dict,
@@ -260,6 +282,16 @@ func from_save_dict(data: Dictionary, item_lookup: Dictionary = {}) -> void:
 	xp = maxi(int(data.get("xp", 0)), 0)
 	gold = maxi(int(data.get("gold", 0)), 0)
 	current_district = StringName(str(data.get("current_district", "sunspire_academy")))
+	world_time_hour = fposmod(float(data.get("world_time_hour", 17.5)), 24.0)
+
+	discovered_waystones.clear()
+	var ws_arr: Array = data.get("discovered_waystones", ["sunspire_academy"])
+	for w_val: Variant in ws_arr:
+		var w_id: StringName = StringName(str(w_val))
+		if w_id != &"" and not discovered_waystones.has(w_id):
+			discovered_waystones.append(w_id)
+	if discovered_waystones.is_empty():
+		discovered_waystones.append(&"sunspire_academy")
 
 	equipped_items.clear()
 	var eq_ids: Dictionary = data.get("equipped_item_ids", {})

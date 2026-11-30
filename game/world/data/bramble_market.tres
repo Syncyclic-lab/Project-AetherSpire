@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DistrictData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/district_data.gd" id="1_dd"]
+
+[resource]
+script = ExtResource("1_dd")
+id = &"bramble_market"
+display_name = "Bramble Market"
+scene_path = "res://world/districts/bramble_market.tscn"
+world_offset = Vector3(120, 0, 0)
+waystone_position = Vector3(0, 0.2, 5)
+recommended_level = 6
+sky_top_color = Color(0.24, 0.22, 0.46, 1)
+sky_horizon_color = Color(0.92, 0.66, 0.48, 1)
+music_intensity = &"exploration"
+summary = "Bustling half-timbered wizard bazaar with crooked stalls, crate stacks, and vine-choked alleys."

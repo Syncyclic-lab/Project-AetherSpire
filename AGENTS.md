@@ -1,13 +1,13 @@
 # Project AetherSpire — Workspace Guide & Contracts
 
-**Engine:** Godot 4.7.2 (MIT) + JoltPhysics3D (`max_bodies >= 10000`) | **Terrain:** Terrain3D v1.1 | **3D:** Blender 5.2 LTS (`bpy`) | **Tests:** GUT v9.6.1
+**Engine:** Godot 4.7.2 (MIT) + JoltPhysics3D (`max_bodies >= 10000`) | **Terrain:** Built-In `HeightMapShape3D` Chunked Terrain (Zero Runtime DLLs) | **3D:** Blender 5.2 LTS (`bpy`) | **Tests:** GUT v9.6.1
 
 ---
 
 ## 1. Repository Map
 
 - `game/` — Godot 4.7.2 project root (`project.godot`)
-  - `game/addons/` — MIT plugins (`gut/`, `terrain_3d/`)
+  - `game/addons/` — MIT dev/test plugins (`gut/`, excluded from release exports)
   - `game/core/` — `EventBus`, `GameState`, typed `Resource` schemas (`resources/`)
   - `game/player/` — Third-person wizard controller, 5-slot rig, `SpellCaster`
   - `game/combat/` — `StatusComponent`, elemental combo resolver, `DamageableTarget`

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DistrictData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/district_data.gd" id="1_dd"]
+
+[resource]
+script = ExtResource("1_dd")
+id = &"cinder_foundry"
+display_name = "Cinder Foundry"
+scene_path = "res://world/districts/cinder_foundry.tscn"
+world_offset = Vector3(480, 0, 0)
+waystone_position = Vector3(0, 0.2, 5)
+recommended_level = 26
+sky_top_color = Color(0.28, 0.12, 0.22, 1)
+sky_horizon_color = Color(0.95, 0.44, 0.22, 1)
+music_intensity = &"combat"
+summary = "Volcanic rune-forges, towering chimneys, destructible masonry arches, and ember barricades."
