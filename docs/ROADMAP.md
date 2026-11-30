@@ -1,0 +1,51 @@
+# Project AetherSpire — Master Roadmap
+
+**Repository:** `https://github.com/Syncyclic-lab/Project-AetherSpire`
+
+---
+
+## Phase 0 — Repository, Toolchain & Antigravity Control Plane Bootstrap
+- [ ] Git + Git LFS initialization, MIT `LICENSE`, `README.md`, `docs/concept_art/`
+- [ ] GitHub repository `Syncyclic-lab/Project-AetherSpire`
+- [ ] Antigravity Control Plane (`AGENTS.md`, 5 `.agents/rules/*.md`, 4 `.agents/skills/*`)
+- [ ] GitHub Actions CI (`.github/workflows/ci.yml`)
+- [ ] Local OSS toolchain installation (Godot 4.7.2, Blender 5.2 LTS, GUT v9.6.1, Terrain3D v1.1.0-stable)
+
+## Milestone 1 — Core Contracts & Vertical Slice (*Sunspire Courtyard*)
+- [ ] `game/project.godot` with Forward+, JoltPhysics3D (`max_bodies=16384`), Layers 1–8, Autoloads, InputMap
+- [ ] Strongly typed `Resource` contracts (`SpellData`, `ItemData`, `QuestData`, `DestructibleProfile`)
+- [ ] `EventBus` & `GameState` singletons (Level 1–40 XP curve, 5-slot equipment, JSON save/load)
+- [ ] `StatusComponent` & elemental combos (`shatter_shock`, `astral_supernova`, `thermal_shatter`, `arc_overload`)
+- [ ] `WizardController` (third-person camera, aim zoom, soft lock-on, dash, mantle) + 5-slot visual rig + `SpellCaster`
+- [ ] Stylized *Wizard101* shaders (`stylized_pbr.gdshader`, `spell_sigil.gdshader`, `rune_bridge.gdshader`)
+- [ ] Jolt `DestructibleProp` + `DebrisPoolManager` (`MAX_ACTIVE_DEBRIS = 160`) + 3 destructible prop archetypes
+- [ ] 8 starter `SpellData` `.tres` (Pyre, Frost, Tempest, Astral) + starter gear sets + VFX scenes
+- [ ] Playable *Sunspire Courtyard* vertical slice arena + stylized HUD + 8 `VisualCheckpoint_*` cameras
+- [ ] Blender 5.2 `bpy` fracture/LOD generator + Python catalog validator & Level 1–40 balance simulator + GUT unit tests
+
+## Milestone 2 — Full Magic Grimoire, Combat Polish & Adaptive Audio
+- [ ] 40+ spells across all 4 schools and 4 ranks (`Apprentice` → `Mythic`)
+- [ ] Complete elemental combo & environmental interaction matrix
+- [ ] Radial Spell Wheel UI (`R`) & Grimoire Codex UI (`G`)
+- [ ] `IKModifier3D` staff-aim & foot-placement IK rig polish
+- [ ] Adaptive audio stems (exploration/combat/boss) & velocity-scaled Jolt debris Foley
+
+## Milestone 3 — Dense Open World (6 Districts & Streaming)
+- [ ] Terrain3D v1.1 + floating islands + async district streaming
+- [ ] 6 districts: *Sunspire Academy*, *Bramble Market*, *Clockwork Canal*, *Frostglass Terrace*, *Cinder Foundry*, *The Shattered Observatory*
+- [ ] Day/night lighting & weather cycle, NPC daily schedules, Waystone fast travel
+
+## Milestone 4 — RPG Progression, 120+ Gear Items & Bestiary
+- [ ] 120+ gear items across 5 visible slots and 5 rarities (`Common` → `Mythic`)
+- [ ] Levels 1–40 progression & school mastery trees validated via Monte Carlo balance sim
+- [ ] 12 enemy families & 5 multi-phase bosses with destructible arena mechanics
+
+## Milestone 5 — 3-Act Campaign (*The Fractured Conduit*) & Narrative
+- [ ] Story Bible, 18 Main Quests, 3 Companion Arcs, 30+ District Side Quests
+- [ ] Branching dialogue graphs & multiple endings + DAG/reachability CI validator
+- [ ] Full multi-slot save/load world state persistence
+
+## Milestone 6 — Visual QA, 60 FPS Optimization & Release
+- [ ] 8-viewpoint `visual-checkpoint` inspection against `docs/concept_art/`
+- [ ] 60 FPS Jolt/particle/streaming profiling & `@milestone-audit` pass
+- [ ] Tagged `v1.0.0` release & cross-platform export builds

@@ -1,0 +1,53 @@
+name: Project AetherSpire CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-validation:
+    name: Catalog, Balance & Blender Script Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check Blender bpy scripts
+        run: python -m py_compile tools/blender/generate_fracture_pair.py
+
+      - name: Validate RPG & Spell catalogs
+        run: python tools/balance/validate_catalog.py
+
+      - name: Run Level 1-40 RPG balance simulation
+        run: python tools/balance/simulate_progression.py --ci
+
+  godot-verify:
+    name: Godot 4.7.2 Headless Import & GUT Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Download Godot 4.7.2 Linux x86_64
+        run: |
+          mkdir -p .local_tools/godot
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d .local_tools/godot
+          mv .local_tools/godot/Godot_v4.7.2-stable_linux.x86_64 .local_tools/godot/godot
+          chmod +x .local_tools/godot/godot
+
+      - name: Run Godot headless import & GUT test suite
+        env:
+          GODOT_BIN: ${{ github.workspace }}/.local_tools/godot/godot
+        run: |
+          chmod +x .agents/skills/godot-verify/scripts/verify.sh
+          .agents/skills/godot-verify/scripts/verify.sh

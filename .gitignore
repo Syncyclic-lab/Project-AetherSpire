@@ -1,0 +1,24 @@
+# Godot 4 generated caches and local binaries
+game/.godot/
+*.import.tmp
+.godot/
+
+# Local downloaded tools (Godot/Blender portable installs)
+.local_tools/
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Exports, artifacts & logs
+builds/
+artifacts/
+*.log
+.DS_Store
+Thumbs.db
