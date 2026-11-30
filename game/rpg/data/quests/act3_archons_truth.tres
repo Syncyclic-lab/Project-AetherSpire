@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act3_archons_truth"
+title = "Memory of the Fractured Archon"
+act = 2
+district_id = &"shattered_observatory"
+prerequisite_flags = Array[StringName]([&"act3_second_astral_seal_complete"])
+objective_ids = Array[StringName]([&"discover_archon_truth"])
+completion_flag = &"act3_archons_truth_complete"
+reward_xp = 3650
+reward_gold = 1820
+reward_item_ids = Array[StringName]([&"astral_arch_epic_staff"])
+summary = "Uncover why the Academy Council originally sealed Malakor's Conduit."

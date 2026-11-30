@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act2_canal_lockdown"
+title = "Lockdown at Clockwork Canal"
+act = 1
+district_id = &"clockwork_canal"
+prerequisite_flags = Array[StringName]([&"act1_matriarch_fall_complete"])
+objective_ids = Array[StringName]([&"visit_clockwork_canal", &"freeze_canal_crossing"])
+completion_flag = &"act2_canal_lockdown_complete"
+reward_xp = 880
+reward_gold = 380
+reward_item_ids = Array[StringName]([&"clockwork_art_uncommon_boots"])
+summary = "Enter Clockwork Canal and freeze the aqueduct locks with Master Artificer Cog."

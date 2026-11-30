@@ -1,0 +1,152 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/quest_journal_ui.gd" id="1_qj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qj"]
+bg_color = Color(0.08, 0.07, 0.16, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84, 0.66, 0.3, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="QuestJournalUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qj")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.09, 0.62)
+
+[node name="CenterPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -270.0
+offset_right = 450.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qj")
+
+[node name="MainMargin" type="MarginContainer" parent="CenterPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterPanel/MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderHBox" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterPanel/MainMargin/MainVBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "CAMPAIGN JOURNAL"
+
+[node name="CloseBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/HeaderHBox"]
+layout_mode = 2
+text = "Close [J]"
+
+[node name="FilterHBox" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ActiveBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Active"
+
+[node name="MainBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Main (18)"
+
+[node name="CompBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Companions (9)"
+
+[node name="SideBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Side (30)"
+
+[node name="DoneBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Completed"
+
+[node name="BodyHBox" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="QuestList" type="ItemList" parent="CenterPanel/MainMargin/MainVBox/BodyHBox"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DetailVBox" type="VBoxContainer" parent="CenterPanel/MainMargin/MainVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="DetailLabel" type="RichTextLabel" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Select a quest."
+
+[node name="ActionBar" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox"]
+layout_mode = 2
+
+[node name="AcceptBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox/ActionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Accept Quest"
+
+[node name="SaveBar" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Save1Btn" type="Button" parent="CenterPanel/MainMargin/MainVBox/SaveBar"]
+layout_mode = 2
+text = "Save Slot 1"
+
+[node name="Load1Btn" type="Button" parent="CenterPanel/MainMargin/MainVBox/SaveBar"]
+layout_mode = 2
+text = "Load Slot 1"
+
+[node name="Save2Btn" type="Button" parent="CenterPanel/MainMargin/MainVBox/SaveBar"]
+layout_mode = 2
+text = "Save Slot 2"
+
+[node name="Load2Btn" type="Button" parent="CenterPanel/MainMargin/MainVBox/SaveBar"]
+layout_mode = 2
+text = "Load Slot 2"
+
+[node name="SaveStatusLabel" type="Label" parent="CenterPanel/MainMargin/MainVBox/SaveBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+horizontal_alignment = 2

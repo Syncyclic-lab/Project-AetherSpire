@@ -21,6 +21,8 @@ EventBus="*res://core/event_bus.gd"
 GameState="*res://core/game_state.gd"
 SpellRegistry="*res://core/spell_registry.gd"
 ItemRegistry="*res://core/item_registry.gd"
+QuestManager="*res://rpg/systems/quest_manager.gd"
+SaveManager="*res://rpg/systems/save_manager.gd"
 AudioManager="*res://audio/audio_manager.gd"
 DebrisPool="*res://world/destruction/debris_pool_manager.gd"
 

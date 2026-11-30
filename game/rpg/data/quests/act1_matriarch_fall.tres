@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act1_matriarch_fall"
+title = "Fall of the Bramble Matriarch"
+act = 0
+district_id = &"bramble_market"
+prerequisite_flags = Array[StringName]([&"act1_briar_heart_complete"])
+objective_ids = Array[StringName]([&"defeat_boss_bramble_matriarch"])
+completion_flag = &"act1_matriarch_fall_complete"
+reward_xp = 720
+reward_gold = 320
+reward_item_ids = Array[StringName]([&"bramble_herb_rare_mantle"])
+summary = "Defeat Sylva, The Bramble Matriarch, and recover the First Conduit Shard."

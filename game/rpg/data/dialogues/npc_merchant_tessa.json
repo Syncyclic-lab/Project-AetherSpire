@@ -1,0 +1,30 @@
+{
+  "dialogue_id": "npc_merchant_tessa",
+  "speaker_name": "Wandwright Tessa",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "Looking to upgrade from an Apprentice twig to a Mythic conduit staff? Defeat the district bosses for guaranteed Mythic drops!",
+      "choices": [
+        {
+          "label": "I'll survey the market Waystone for you.",
+          "next": "ok",
+          "accepts_quest": "side_bramble_market_1_rune_survey"
+        },
+        {
+          "label": "Good to know!",
+          "next": ""
+        }
+      ]
+    },
+    "ok": {
+      "text": "Press [M] anytime to travel between discovered district Waystones.",
+      "choices": [
+        {
+          "label": "Thanks, Tessa.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

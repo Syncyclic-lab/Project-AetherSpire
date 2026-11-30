@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act3_fractured_archon"
+title = "Duel at Event Horizon"
+act = 2
+district_id = &"shattered_observatory"
+prerequisite_flags = Array[StringName]([&"act3_archons_truth_complete"])
+objective_ids = Array[StringName]([&"defeat_boss_fractured_archon"])
+completion_flag = &"act3_fractured_archon_complete"
+reward_xp = 4400
+reward_gold = 2400
+reward_item_ids = Array[StringName]([&"astral_arch_mythic_hat"])
+summary = "Defeat Malakor, The Fractured Archon, across all three sanctum phases."

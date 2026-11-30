@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act2_chronos_reckoning"
+title = "Chronos Reckoning"
+act = 1
+district_id = &"clockwork_canal"
+prerequisite_flags = Array[StringName]([&"act2_canal_lockdown_complete"])
+objective_ids = Array[StringName]([&"defeat_boss_arch_artificer_chronos"])
+completion_flag = &"act2_chronos_reckoning_complete"
+reward_xp = 1120
+reward_gold = 520
+reward_item_ids = Array[StringName]([&"clockwork_art_rare_staff"])
+summary = "Defeat Arch-Artificer Chronos and claim the Second Conduit Shard."

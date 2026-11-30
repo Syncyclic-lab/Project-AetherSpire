@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"comp_cog_1_brass_pendulum"
+title = "Cog: The Brass Pendulum"
+act = 4
+district_id = &"clockwork_canal"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"visit_clockwork_canal", &"fracture_masonry_archway"])
+completion_flag = &"comp_cog_1_complete"
+reward_xp = 480
+reward_gold = 220
+reward_item_ids = Array[StringName]([&"clockwork_art_uncommon_hat"])
+summary = "Clear collapsed masonry jamming Master Artificer Cog's canal sluice."

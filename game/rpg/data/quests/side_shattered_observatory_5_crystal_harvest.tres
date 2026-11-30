@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_shattered_observatory_5_crystal_harvest"
+title = "Observatory: Conduit Crystal Harvest"
+act = 3
+district_id = &"shattered_observatory"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"fracture_arcane_crystal_seal"])
+completion_flag = &"side_shattered_observatory_5_crystal_harvest_complete"
+reward_xp = 1650
+reward_gold = 657
+reward_item_ids = Array[StringName]([&"astral_arch_epic_hat"])
+summary = "Fracture volatile arcane crystal seals for the guild archive."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_clockwork_canal_2_rubble_clear"
+title = "Canal: Clearing the Rubble"
+act = 3
+district_id = &"clockwork_canal"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"fracture_wood_crate"])
+completion_flag = &"side_clockwork_canal_2_rubble_clear_complete"
+reward_xp = 660
+reward_gold = 261
+reward_item_ids = Array[StringName]([&"clockwork_art_rare_robe"])
+summary = "Shatter unstable arcane debris blocking the district thoroughfare."

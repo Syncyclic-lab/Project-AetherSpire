@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act3_second_astral_seal"
+title = "Eastern Conduit Seal"
+act = 2
+district_id = &"shattered_observatory"
+prerequisite_flags = Array[StringName]([&"act3_first_astral_seal_complete"])
+objective_ids = Array[StringName]([&"trigger_celestial_tempest_combo"])
+completion_flag = &"act3_second_astral_seal_complete"
+reward_xp = 3300
+reward_gold = 1650
+reward_item_ids = Array[StringName]([&"astral_arch_epic_robe"])
+summary = "Unleash a Celestial Tempest combo to shatter the Eastern Conduit Seal."

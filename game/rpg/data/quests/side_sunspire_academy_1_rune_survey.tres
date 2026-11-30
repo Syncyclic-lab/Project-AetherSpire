@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_sunspire_academy_1_rune_survey"
+title = "Sunspire: Waystone Survey"
+act = 3
+district_id = &"sunspire_academy"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"visit_sunspire_academy"])
+completion_flag = &"side_sunspire_academy_1_rune_survey_complete"
+reward_xp = 165
+reward_gold = 63
+reward_item_ids = Array[StringName]([&"sunspire_init_common_hat"])
+summary = "Chart the ley-line resonance around the district Waystone."

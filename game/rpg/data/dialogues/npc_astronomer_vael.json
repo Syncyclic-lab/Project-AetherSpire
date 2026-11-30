@@ -1,0 +1,43 @@
+{
+  "dialogue_id": "npc_astronomer_vael",
+  "speaker_name": "High Astronomer Vael",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "You have reached The Shattered Observatory. Beyond this rune bridge waits Malakor\u2014and the choice that will define AetherSpire.",
+      "choices": [
+        {
+          "label": "Tell me of the Fractured Conduit.",
+          "next": "conduit"
+        },
+        {
+          "label": "I am ready to face the Conduit's choice.",
+          "next": "ready",
+          "accepts_quest": "act3_conduit_choice"
+        },
+        {
+          "label": "Let me prepare first.",
+          "next": ""
+        }
+      ]
+    },
+    "conduit": {
+      "text": "Three paths lie open once Malakor falls: restore the Spire, unbind the Aether for all, or claim the Sovereign Mantle.",
+      "choices": [
+        {
+          "label": "I will choose wisely.",
+          "next": ""
+        }
+      ]
+    },
+    "ready": {
+      "text": "May the stars guide your staff, Archmage.",
+      "choices": [
+        {
+          "label": "Farewell, Vael.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

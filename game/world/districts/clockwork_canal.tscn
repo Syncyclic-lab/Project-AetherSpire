@@ -43,6 +43,7 @@ waystone_name = "Clockwork Canal Waystone"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.1, 2)
 npc_id = &"engineer_cog"
 display_name = "Master Artificer Cog"
+dialogue_id = &"companion_cog"
 robe_color = Color(0.68, 0.52, 0.2, 1)
 
 [node name="WaterwheelWest" type="MeshInstance3D" parent="."]

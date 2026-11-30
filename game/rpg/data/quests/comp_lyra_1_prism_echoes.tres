@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"comp_lyra_1_prism_echoes"
+title = "Lyra: Prism Echoes"
+act = 4
+district_id = &"frostglass_terrace"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"visit_frostglass_terrace", &"fracture_arcane_crystal_seal"])
+completion_flag = &"comp_lyra_1_complete"
+reward_xp = 650
+reward_gold = 300
+reward_item_ids = Array[StringName]([&"frostglass_prs_rare_boots"])
+summary = "Release trapped winter memories from Frostglass crystal seals."

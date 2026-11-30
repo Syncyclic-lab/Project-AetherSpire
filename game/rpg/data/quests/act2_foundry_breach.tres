@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act2_foundry_breach"
+title = "Breach of the Cinder Foundry"
+act = 1
+district_id = &"cinder_foundry"
+prerequisite_flags = Array[StringName]([&"act2_sovereign_shatter_complete"])
+objective_ids = Array[StringName]([&"visit_cinder_foundry", &"fracture_masonry_archway"])
+completion_flag = &"act2_foundry_breach_complete"
+reward_xp = 1900
+reward_gold = 920
+reward_item_ids = Array[StringName]([&"cinder_smith_rare_mantle"])
+summary = "Descend into Cinder Foundry and shatter the volcanic kiln arches."

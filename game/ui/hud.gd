@@ -22,6 +22,8 @@ var _locked_target: Node3D = null
 @onready var _grimoire_ui: GrimoireUI = get_node_or_null("GrimoireUI") as GrimoireUI
 @onready var _waystone_map: WaystoneMapUI = get_node_or_null("WaystoneMapUI") as WaystoneMapUI
 @onready var _char_sheet: CharacterSheetUI = get_node_or_null("CharacterSheetUI") as CharacterSheetUI
+@onready var _dialogue_ui: DialogueUI = get_node_or_null("DialogueUI") as DialogueUI
+@onready var _quest_journal: QuestJournalUI = get_node_or_null("QuestJournalUI") as QuestJournalUI
 @onready var _boss_bar_box: VBoxContainer = get_node_or_null("BossBarVBox") as VBoxContainer
 @onready var _boss_name_label: Label = get_node_or_null("BossBarVBox/BossNameLabel") as Label
 @onready var _boss_hp_bar: ProgressBar = get_node_or_null("BossBarVBox/BossHPBar") as ProgressBar
@@ -37,6 +39,7 @@ func _ready() -> void:
 	EventBus.boss_phase_changed.connect(_on_boss_phase_changed)
 	EventBus.boss_defeated.connect(_on_boss_defeated)
 	EventBus.loot_dropped.connect(_on_loot_dropped)
+	EventBus.campaign_ending_reached.connect(_on_campaign_ending_reached)
 
 	_combo_banner.visible = false
 	_lock_reticle.visible = false
@@ -84,7 +87,19 @@ func _unhandled_input(event: InputEvent) -> void:
 					_grimoire_ui.close_grimoire()
 				if _waystone_map != null and _waystone_map.is_open:
 					_waystone_map.close_map()
+				if _quest_journal != null and _quest_journal.is_open:
+					_quest_journal.close_journal()
 				_char_sheet.toggle_sheet()
+			elif key_ev.keycode == KEY_J and _quest_journal != null:
+				if _spell_wheel != null and _spell_wheel.is_open:
+					_spell_wheel.close_wheel()
+				if _grimoire_ui != null and _grimoire_ui.is_open:
+					_grimoire_ui.close_grimoire()
+				if _waystone_map != null and _waystone_map.is_open:
+					_waystone_map.close_map()
+				if _char_sheet != null and _char_sheet.is_open:
+					_char_sheet.close_sheet()
+				_quest_journal.toggle_journal()
 
 
 func _process(delta: float) -> void:
@@ -200,6 +215,13 @@ func _on_loot_dropped(item: ItemData, gold_amount: int, _world_pos: Vector3) -> 
 		_combo_banner.modulate = ItemData.get_rarity_color(item.rarity)
 		_combo_banner.visible = true
 		_combo_timer = 2.4
+
+
+func _on_campaign_ending_reached(_ending_id: StringName, ending_title: String) -> void:
+	_combo_banner.text = "CAMPAIGN ENDING: %s" % ending_title.to_upper()
+	_combo_banner.modulate = Color(1.0, 0.85, 0.35, 1.0)
+	_combo_banner.visible = true
+	_combo_timer = 5.0
 
 
 func _refresh_hotbar_titles() -> void:

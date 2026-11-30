@@ -1,0 +1,30 @@
+{
+  "dialogue_id": "npc_merchant_pip",
+  "speaker_name": "Apothecary Pip",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "Watch your step! My potion crates grew legs and ran straight toward the Bramble Matriarch!",
+      "choices": [
+        {
+          "label": "I'll clear the market rubble.",
+          "next": "thanks",
+          "accepts_quest": "side_bramble_market_2_rubble_clear"
+        },
+        {
+          "label": "Stay safe, Pip.",
+          "next": ""
+        }
+      ]
+    },
+    "thanks": {
+      "text": "Burn those thorny alley vines with Pyre if you want a shortcut!",
+      "choices": [
+        {
+          "label": "Will do.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

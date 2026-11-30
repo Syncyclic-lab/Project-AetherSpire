@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"comp_elara_1_lost_folio"
+title = "Elara: The Lost Folio"
+act = 4
+district_id = &"sunspire_academy"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"speak_scholar_elara", &"fracture_wood_crate"])
+completion_flag = &"comp_elara_1_complete"
+reward_xp = 260
+reward_gold = 110
+reward_item_ids = Array[StringName]([&"sunspire_init_uncommon_robe"])
+summary = "Help Scholar Elara recover her scorched Pyre theorem from courtyard crates."

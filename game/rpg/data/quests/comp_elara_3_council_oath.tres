@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"comp_elara_3_council_oath"
+title = "Elara: Oath of the Spire"
+act = 4
+district_id = &"shattered_observatory"
+prerequisite_flags = Array[StringName]([&"comp_elara_2_complete"])
+objective_ids = Array[StringName]([&"visit_shattered_observatory"])
+completion_flag = &"comp_elara_3_complete"
+reward_xp = 1800
+reward_gold = 880
+reward_item_ids = Array[StringName]([&"astral_arch_rare_robe"])
+summary = "Stand beside Scholar Elara to reform the Academy's ancient charter."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act1_bramble_road"
+title = "Road to Bramble Market"
+act = 0
+district_id = &"bramble_market"
+prerequisite_flags = Array[StringName]([&"act1_fractured_omen_complete"])
+objective_ids = Array[StringName]([&"visit_bramble_market", &"clear_bramble_alley_vines"])
+completion_flag = &"act1_bramble_road_complete"
+reward_xp = 310
+reward_gold = 125
+reward_item_ids = Array[StringName]([&"courtyard_sch_uncommon_boots"])
+summary = "Travel via Waystone to Bramble Market and burn through the encroaching briars."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"comp_elara_2_ember_theorem"
+title = "Elara: The Ember Theorem"
+act = 4
+district_id = &"cinder_foundry"
+prerequisite_flags = Array[StringName]([&"comp_elara_1_complete"])
+objective_ids = Array[StringName]([&"visit_cinder_foundry", &"trigger_astral_supernova_combo"])
+completion_flag = &"comp_elara_2_complete"
+reward_xp = 950
+reward_gold = 420
+reward_item_ids = Array[StringName]([&"cinder_smith_rare_hat"])
+summary = "Test Elara's Astral Supernova resonance inside Cinder Foundry."

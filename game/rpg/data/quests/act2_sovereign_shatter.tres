@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act2_sovereign_shatter"
+title = "Crown of Shattered Ice"
+act = 1
+district_id = &"frostglass_terrace"
+prerequisite_flags = Array[StringName]([&"act2_frostglass_ascent_complete"])
+objective_ids = Array[StringName]([&"defeat_boss_glacier_sovereign"])
+completion_flag = &"act2_sovereign_shatter_complete"
+reward_xp = 1620
+reward_gold = 780
+reward_item_ids = Array[StringName]([&"frostglass_prs_epic_robe"])
+summary = "Defeat Vespera, The Glacier Sovereign, and reclaim the Third Conduit Shard."

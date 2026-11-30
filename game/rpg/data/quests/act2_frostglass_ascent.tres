@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act2_frostglass_ascent"
+title = "Ascent to Frostglass Terrace"
+act = 1
+district_id = &"frostglass_terrace"
+prerequisite_flags = Array[StringName]([&"act2_chronos_reckoning_complete"])
+objective_ids = Array[StringName]([&"visit_frostglass_terrace", &"trigger_shatter_shock_combo"])
+completion_flag = &"act2_frostglass_ascent_complete"
+reward_xp = 1320
+reward_gold = 620
+reward_item_ids = Array[StringName]([&"frostglass_prs_rare_hat"])
+summary = "Cross the iridescent rune bridges of Frostglass Terrace alongside Sage Lyra."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"comp_cog_2_storm_dynamo"
+title = "Cog: Storm Dynamo"
+act = 4
+district_id = &"clockwork_canal"
+prerequisite_flags = Array[StringName]([&"comp_cog_1_complete"])
+objective_ids = Array[StringName]([&"trigger_arc_overload_combo"])
+completion_flag = &"comp_cog_2_complete"
+reward_xp = 1100
+reward_gold = 520
+reward_item_ids = Array[StringName]([&"clockwork_art_epic_mantle"])
+summary = "Supercharge Cog's aqueduct dynamo using an Arc Overload combo."

@@ -1,0 +1,44 @@
+{
+  "dialogue_id": "companion_elara",
+  "speaker_name": "Scholar Elara",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "My Pyre-Astral notes scattered when the courtyard archway trembled. Care to help an academy colleague?",
+      "choices": [
+        {
+          "label": "I'll recover your lost folio.",
+          "next": "accepted",
+          "accepts_quest": "comp_elara_1_lost_folio",
+          "sets_flag": "comp_elara_met"
+        },
+        {
+          "label": "Tell me about elemental combos.",
+          "next": "tips"
+        },
+        {
+          "label": "Later, Elara.",
+          "next": ""
+        }
+      ]
+    },
+    "tips": {
+      "text": "Ignite a foe with Pyre, then follow with Astral for an Astral Supernova! Frost plus Tempest triggers Shatter Shock.",
+      "choices": [
+        {
+          "label": "Thanks for the tip.",
+          "next": ""
+        }
+      ]
+    },
+    "accepted": {
+      "text": "Splendid! Smash the courtyard crates and bring back the folio.",
+      "choices": [
+        {
+          "label": "Count on it.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

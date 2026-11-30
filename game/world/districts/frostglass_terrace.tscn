@@ -43,6 +43,7 @@ waystone_name = "Frostglass Terrace Waystone"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.1, 2.5)
 npc_id = &"frost_sage_lyra"
 display_name = "Frostglass Sage Lyra"
+dialogue_id = &"companion_lyra"
 robe_color = Color(0.24, 0.78, 0.95, 1)
 
 [node name="CrystalBridge" type="StaticBody3D" parent="."]

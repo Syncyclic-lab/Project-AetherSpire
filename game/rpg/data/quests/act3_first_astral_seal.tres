@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act3_first_astral_seal"
+title = "Western Conduit Seal"
+act = 2
+district_id = &"shattered_observatory"
+prerequisite_flags = Array[StringName]([&"act3_starlight_crossing_complete"])
+objective_ids = Array[StringName]([&"fracture_arcane_crystal_seal"])
+completion_flag = &"act3_first_astral_seal_complete"
+reward_xp = 2950
+reward_gold = 1480
+reward_item_ids = Array[StringName]([&"astral_arch_epic_boots"])
+summary = "Break the Western Conduit Seal defended by Observatory Void Acolytes."

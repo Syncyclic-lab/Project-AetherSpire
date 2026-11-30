@@ -43,12 +43,14 @@ waystone_name = "Bramble Market Waystone"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -2)
 npc_id = &"merchant_pip"
 display_name = "Apothecary Pip"
+dialogue_id = &"npc_merchant_pip"
 robe_color = Color(0.76, 0.32, 0.24, 1)
 
 [node name="MerchantTessa" parent="." instance=ExtResource("3_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -3)
 npc_id = &"merchant_tessa"
 display_name = "Wandwright Tessa"
+dialogue_id = &"npc_merchant_tessa"
 robe_color = Color(0.24, 0.62, 0.42, 1)
 
 [node name="MarketStallWest" type="StaticBody3D" parent="."]

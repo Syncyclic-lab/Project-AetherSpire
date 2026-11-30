@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_sunspire_academy_4_archway_excavation"
+title = "Sunspire: Ancient Archway Excavation"
+act = 3
+district_id = &"sunspire_academy"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"fracture_masonry_archway"])
+completion_flag = &"side_sunspire_academy_4_archway_excavation_complete"
+reward_xp = 165
+reward_gold = 63
+reward_item_ids = Array[StringName]([&"sunspire_init_common_hat"])
+summary = "Collapse a cracked masonry arch to uncover buried relics."

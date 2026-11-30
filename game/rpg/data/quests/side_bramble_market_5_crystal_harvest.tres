@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_bramble_market_5_crystal_harvest"
+title = "Bramble: Conduit Crystal Harvest"
+act = 3
+district_id = &"bramble_market"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"fracture_arcane_crystal_seal"])
+completion_flag = &"side_bramble_market_5_crystal_harvest_complete"
+reward_xp = 390
+reward_gold = 153
+reward_item_ids = Array[StringName]([&"bramble_herb_uncommon_boots"])
+summary = "Fracture volatile arcane crystal seals for the guild archive."

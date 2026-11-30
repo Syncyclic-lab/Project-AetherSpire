@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"comp_lyra_2_glacial_memory"
+title = "Lyra: Glacial Memory"
+act = 4
+district_id = &"frostglass_terrace"
+prerequisite_flags = Array[StringName]([&"comp_lyra_1_complete"])
+objective_ids = Array[StringName]([&"trigger_starlight_stasis_combo"])
+completion_flag = &"comp_lyra_2_complete"
+reward_xp = 1300
+reward_gold = 640
+reward_item_ids = Array[StringName]([&"frostglass_prs_epic_mantle"])
+summary = "Weave a Starlight Stasis combo to stabilize Lyra's prism archive."

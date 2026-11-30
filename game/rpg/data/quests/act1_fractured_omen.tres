@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act1_fractured_omen"
+title = "Fractures Beneath the Spire"
+act = 0
+district_id = &"sunspire_academy"
+prerequisite_flags = Array[StringName]([&"act1_sunspire_trials_complete"])
+objective_ids = Array[StringName]([&"fracture_arcane_crystal_seal", &"speak_scholar_elara"])
+completion_flag = &"act1_fractured_omen_complete"
+reward_xp = 220
+reward_gold = 95
+reward_item_ids = Array[StringName]([&"sunspire_init_uncommon_hat"])
+summary = "Investigate unstable crystal seals humming beneath Sunspire Courtyard."

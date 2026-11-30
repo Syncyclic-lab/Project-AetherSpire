@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_frostglass_terrace_1_rune_survey"
+title = "Frostglass: Waystone Survey"
+act = 3
+district_id = &"frostglass_terrace"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"visit_frostglass_terrace"])
+completion_flag = &"side_frostglass_terrace_1_rune_survey_complete"
+reward_xp = 930
+reward_gold = 369
+reward_item_ids = Array[StringName]([&"frostglass_prs_rare_staff"])
+summary = "Chart the ley-line resonance around the district Waystone."

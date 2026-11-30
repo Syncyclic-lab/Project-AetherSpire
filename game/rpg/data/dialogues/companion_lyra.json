@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "companion_lyra",
+  "speaker_name": "Frostglass Sage Lyra",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "The crystal seals on Frostglass Terrace remember centuries of starlight\u2014yet the Sovereign's frost has locked them silent.",
+      "choices": [
+        {
+          "label": "Let's free the prism echoes together.",
+          "next": "accepted",
+          "accepts_quest": "comp_lyra_1_prism_echoes",
+          "sets_flag": "comp_lyra_met"
+        },
+        {
+          "label": "I'll return once I'm stronger.",
+          "next": ""
+        }
+      ]
+    },
+    "accepted": {
+      "text": "Strike the crystal seals with Astral or Tempest spells to release their resonance.",
+      "choices": [
+        {
+          "label": "Consider it done.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

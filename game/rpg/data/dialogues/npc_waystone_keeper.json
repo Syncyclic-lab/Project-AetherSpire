@@ -1,0 +1,16 @@
+{
+  "dialogue_id": "npc_waystone_keeper",
+  "speaker_name": "Waystone Keeper",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "Every floating district holds a crystalline Waystone. Step close to attune it, then open your map with [M] to fast travel.",
+      "choices": [
+        {
+          "label": "Thank you.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

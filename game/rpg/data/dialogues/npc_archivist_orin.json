@@ -1,0 +1,30 @@
+{
+  "dialogue_id": "npc_archivist_orin",
+  "speaker_name": "Archivist Orin",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "Welcome to Sunspire Academy's archive. All 44 spells in the Grimoire await your mastery.",
+      "choices": [
+        {
+          "label": "Assign me the Courtyard Trials.",
+          "next": "trials",
+          "accepts_quest": "act1_sunspire_trials"
+        },
+        {
+          "label": "Farewell, Archivist.",
+          "next": ""
+        }
+      ]
+    },
+    "trials": {
+      "text": "Press [G] to study your Grimoire and [C] to invest Mastery Points as you level up.",
+      "choices": [
+        {
+          "label": "Understood.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act3_starlight_crossing"
+title = "The Starlight Crossing"
+act = 2
+district_id = &"shattered_observatory"
+prerequisite_flags = Array[StringName]([&"act2_colossus_quenched_complete"])
+objective_ids = Array[StringName]([&"visit_shattered_observatory", &"speak_astronomer_vael"])
+completion_flag = &"act3_starlight_crossing_complete"
+reward_xp = 2600
+reward_gold = 1320
+reward_item_ids = Array[StringName]([&"astral_arch_rare_hat"])
+summary = "Ascend to The Shattered Observatory and consult High Astronomer Vael."

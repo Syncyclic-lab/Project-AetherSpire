@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 @export var npc_id: StringName = &"academy_scholar"
 @export var display_name: String = "Scholar Elara"
+@export var dialogue_id: StringName = &"companion_elara"
 @export var robe_color: Color = Color(0.28, 0.46, 0.78, 1.0)
 @export var move_speed: float = 2.4
 @export var dawn_offset: Vector3 = Vector3(-2.0, 0.0, 0.0)
@@ -13,9 +14,11 @@ extends CharacterBody3D
 var current_activity: StringName = &"studying"
 var _home_origin: Vector3 = Vector3.ZERO
 var _target_position: Vector3 = Vector3.ZERO
+var _player_in_range: bool = false
 
 @onready var _label: Label3D = get_node_or_null("NameLabel3D") as Label3D
 @onready var _robe_mesh: MeshInstance3D = get_node_or_null("RobeMesh") as MeshInstance3D
+@onready var _talk_area: Area3D = get_node_or_null("TalkArea") as Area3D
 
 
 func _ready() -> void:
@@ -24,11 +27,31 @@ func _ready() -> void:
 	_home_origin = global_position
 	_target_position = _home_origin
 	_apply_robe_color()
+	if _talk_area != null:
+		_talk_area.body_entered.connect(_on_talk_entered)
+		_talk_area.body_exited.connect(_on_talk_exited)
 	EventBus.time_of_day_changed.connect(_on_time_of_day_changed)
 	_on_time_of_day_changed(
 		GameState.world_time_hour,
 		DayNightCycle.get_phase_name(GameState.world_time_hour)
 	)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _player_in_range and dialogue_id != &"" and event.is_action_pressed(&"interact"):
+		EventBus.ui_modal_toggled.emit(StringName("dialogue_request:" + String(dialogue_id)), true)
+
+
+func _on_talk_entered(body: Node3D) -> void:
+	if body.is_in_group(&"player"):
+		_player_in_range = true
+		_update_label()
+
+
+func _on_talk_exited(body: Node3D) -> void:
+	if body.is_in_group(&"player"):
+		_player_in_range = false
+		_update_label()
 
 
 func _physics_process(delta: float) -> void:
@@ -71,7 +94,12 @@ func _on_time_of_day_changed(_hour_24: float, phase_name: StringName) -> void:
 
 func _update_label() -> void:
 	if _label != null:
-		_label.text = "%s\n[%s]" % [display_name, String(current_activity).replace("_", " ").capitalize()]
+		var prompt: String = "\n[F] Talk" if (_player_in_range and dialogue_id != &"") else ""
+		_label.text = "%s\n[%s]%s" % [
+			display_name,
+			String(current_activity).replace("_", " ").capitalize(),
+			prompt,
+		]
 
 
 func _apply_robe_color() -> void:

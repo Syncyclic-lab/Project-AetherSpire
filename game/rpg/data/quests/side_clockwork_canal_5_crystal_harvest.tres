@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_clockwork_canal_5_crystal_harvest"
+title = "Canal: Conduit Crystal Harvest"
+act = 3
+district_id = &"clockwork_canal"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"fracture_arcane_crystal_seal"])
+completion_flag = &"side_clockwork_canal_5_crystal_harvest_complete"
+reward_xp = 660
+reward_gold = 261
+reward_item_ids = Array[StringName]([&"clockwork_art_rare_robe"])
+summary = "Fracture volatile arcane crystal seals for the guild archive."

@@ -12,6 +12,9 @@ ID_RE = re.compile(r'^id\s*=\s*&"([^"]+)"', re.MULTILINE)
 SCRIPT_CLASS_RE = re.compile(r'script_class="([^"]+)"')
 RARITY_RE = re.compile(r'^rarity\s*=\s*(\d+)', re.MULTILINE)
 MYTHIC_DROP_RE = re.compile(r'^guaranteed_mythic_item_id\s*=\s*&"([^"]+)"', re.MULTILINE)
+ACT_RE = re.compile(r'^act\s*=\s*(\d+)', re.MULTILINE)
+REWARD_ITEMS_RE = re.compile(r'^reward_item_ids\s*=\s*Array\[StringName\]\(\[(.*?)\]\)', re.MULTILINE)
+STRINGNAME_RE = re.compile(r'&"([^"]+)"')
 
 
 def main() -> int:
@@ -26,7 +29,9 @@ def main() -> int:
     seen_ids: dict[str, Path] = {}
     item_rarities: dict[str, int] = {}
     boss_mythic_refs: list[tuple[Path, str]] = []
-    counts = {"SpellData": 0, "ItemData": 0, "EnemyProfile": 0, "BossProfile": 0, "DistrictData": 0}
+    quest_reward_refs: list[tuple[Path, str]] = []
+    quest_acts = {"main": 0, "side": 0, "companion": 0}
+    counts = {"SpellData": 0, "ItemData": 0, "EnemyProfile": 0, "BossProfile": 0, "DistrictData": 0, "QuestData": 0}
     errors: list[str] = []
     checked_files = 0
 
@@ -67,6 +72,20 @@ def main() -> int:
                 else:
                     boss_mythic_refs.append((tres_file, mm.group(1)))
 
+            if sc_name == "QuestData":
+                am = ACT_RE.search(text)
+                act_val = int(am.group(1)) if am else 0
+                if act_val in (0, 1, 2):
+                    quest_acts["main"] += 1
+                elif act_val == 3:
+                    quest_acts["side"] += 1
+                elif act_val == 4:
+                    quest_acts["companion"] += 1
+                rm = REWARD_ITEMS_RE.search(text)
+                if rm:
+                    for item_id in STRINGNAME_RE.findall(rm.group(1)):
+                        quest_reward_refs.append((tres_file, item_id))
+
             for match in RES_PATH_RE.finditer(text):
                 res_path = match.group(1)
                 rel = res_path.removeprefix("res://")
@@ -81,6 +100,12 @@ def main() -> int:
         errors.append(f"Expected 12 EnemyProfile families, found {counts['EnemyProfile']}")
     if counts["BossProfile"] != 5:
         errors.append(f"Expected 5 BossProfile bosses, found {counts['BossProfile']}")
+    if quest_acts["main"] < 18:
+        errors.append(f"Expected >= 18 Main Quests, found {quest_acts['main']}")
+    if quest_acts["companion"] < 9:
+        errors.append(f"Expected >= 9 Companion Quests, found {quest_acts['companion']}")
+    if quest_acts["side"] < 30:
+        errors.append(f"Expected >= 30 Side Quests, found {quest_acts['side']}")
 
     for boss_file, mythic_id in boss_mythic_refs:
         if mythic_id not in item_rarities:
@@ -88,10 +113,14 @@ def main() -> int:
         elif item_rarities[mythic_id] != 4:
             errors.append(f"{boss_file}: guaranteed_mythic_item_id '&{mythic_id}' is not MYTHIC (rarity={item_rarities[mythic_id]})")
 
+    for q_file, reward_id in quest_reward_refs:
+        if reward_id not in item_rarities:
+            errors.append(f"{q_file}: reward_item_id '&{reward_id}' does not exist in ItemData catalog")
+
     print(
         f"[validate_catalog] Checked {checked_files} .tres catalog files, {len(seen_ids)} unique IDs "
         f"(Spells={counts['SpellData']}, Items={counts['ItemData']}, Enemies={counts['EnemyProfile']}, "
-        f"Bosses={counts['BossProfile']}, Districts={counts['DistrictData']})."
+        f"Bosses={counts['BossProfile']}, Districts={counts['DistrictData']}, Quests={counts['QuestData']})."
     )
     if errors:
         for err in errors:

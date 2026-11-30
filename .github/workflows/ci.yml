@@ -26,6 +26,9 @@ jobs:
       - name: Validate RPG & Spell catalogs
         run: python tools/balance/validate_catalog.py
 
+      - name: Validate branching dialogue graphs (DAG & reachability)
+        run: python tools/balance/validate_dialogues.py
+
       - name: Run Level 1-40 RPG balance simulation
         run: python tools/balance/simulate_progression.py --ci
 

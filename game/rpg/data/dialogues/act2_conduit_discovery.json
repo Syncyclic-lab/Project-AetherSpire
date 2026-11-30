@@ -1,0 +1,40 @@
+{
+  "dialogue_id": "act2_conduit_discovery",
+  "speaker_name": "Scholar Elara",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "The shards from Bramble Market and Clockwork Canal vibrate in unison. Malakor wasn't trying to destroy AetherSpire\u2014he's unlocking the Council's vault.",
+      "choices": [
+        {
+          "label": "We must stop him before the districts fall.",
+          "next": "order_stance",
+          "sets_flag": "act2_stance_order"
+        },
+        {
+          "label": "If the Council hid magic from the citizens, we need the full truth.",
+          "next": "freedom_stance",
+          "sets_flag": "act2_stance_freedom"
+        }
+      ]
+    },
+    "order_stance": {
+      "text": "Agreed. Let's secure Frostglass Terrace and Cinder Foundry before ascending to the Observatory.",
+      "choices": [
+        {
+          "label": "Forward to the next district.",
+          "next": ""
+        }
+      ]
+    },
+    "freedom_stance": {
+      "text": "Careful with that thought\u2014though I admit the Academy's monopoly has lasted too long. Let's find the truth at the Observatory.",
+      "choices": [
+        {
+          "label": "We'll uncover it together.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

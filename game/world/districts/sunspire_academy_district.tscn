@@ -70,12 +70,14 @@ waystone_name = "Sunspire Academy Waystone"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.1, 2.5)
 npc_id = &"scholar_elara"
 display_name = "Scholar Elara"
+dialogue_id = &"companion_elara"
 robe_color = Color(0.28, 0.52, 0.82, 1)
 
 [node name="ArchivistOrin" parent="." instance=ExtResource("3_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.1, 1.5)
 npc_id = &"archivist_orin"
 display_name = "Archivist Orin"
+dialogue_id = &"npc_archivist_orin"
 robe_color = Color(0.56, 0.22, 0.68, 1)
 
 [node name="WestSpire" type="Node3D" parent="."]

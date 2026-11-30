@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "companion_cog",
+  "speaker_name": "Master Artificer Cog",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "Half my brass waterwheels seized when the Conduit cracked! Freeze the canal locks or blast that fallen masonry!",
+      "choices": [
+        {
+          "label": "I'll clear your sluice gate, Cog.",
+          "next": "accepted",
+          "accepts_quest": "comp_cog_1_brass_pendulum",
+          "sets_flag": "comp_cog_met"
+        },
+        {
+          "label": "Just passing through the Canal.",
+          "next": ""
+        }
+      ]
+    },
+    "accepted": {
+      "text": "Grand! Use Tempest or Pyre on the jammed masonry arch and watch the gears sing again.",
+      "choices": [
+        {
+          "label": "I'm on it.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

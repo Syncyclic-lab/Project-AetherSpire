@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_cinder_foundry_1_rune_survey"
+title = "Foundry: Waystone Survey"
+act = 3
+district_id = &"cinder_foundry"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"visit_cinder_foundry"])
+completion_flag = &"side_cinder_foundry_1_rune_survey_complete"
+reward_xp = 1290
+reward_gold = 513
+reward_item_ids = Array[StringName]([&"cinder_smith_epic_boots"])
+summary = "Chart the ley-line resonance around the district Waystone."

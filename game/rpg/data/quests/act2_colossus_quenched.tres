@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act2_colossus_quenched"
+title = "Quenching the Foundry Colossus"
+act = 1
+district_id = &"cinder_foundry"
+prerequisite_flags = Array[StringName]([&"act2_foundry_breach_complete"])
+objective_ids = Array[StringName]([&"defeat_boss_ignis_colossus"])
+completion_flag = &"act2_colossus_quenched_complete"
+reward_xp = 2300
+reward_gold = 1180
+reward_item_ids = Array[StringName]([&"cinder_smith_epic_staff"])
+summary = "Defeat Ignis-IX, The Foundry Colossus, to secure the Fourth Conduit Shard."

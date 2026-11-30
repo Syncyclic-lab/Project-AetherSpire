@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act1_crate_uprising"
+title = "The Crate Uprising"
+act = 0
+district_id = &"bramble_market"
+prerequisite_flags = Array[StringName]([&"act1_bramble_road_complete"])
+objective_ids = Array[StringName]([&"fracture_wood_crate", &"trigger_thermal_shatter_combo"])
+completion_flag = &"act1_crate_uprising_complete"
+reward_xp = 410
+reward_gold = 160
+reward_item_ids = Array[StringName]([&"courtyard_sch_rare_staff"])
+summary = "Shatter corrupted market crates and test Thermal Shatter combos."

@@ -1,0 +1,30 @@
+{
+  "dialogue_id": "npc_forgesmith_korr",
+  "speaker_name": "Runesmith Korr",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "Ignis-IX overheated the kiln! Shatter the cracked foundry arches to cool the forge floor!",
+      "choices": [
+        {
+          "label": "I'll bring down the cracked arches.",
+          "next": "forge",
+          "accepts_quest": "side_cinder_foundry_4_archway_excavation"
+        },
+        {
+          "label": "I'm ready for the Colossus.",
+          "next": ""
+        }
+      ]
+    },
+    "forge": {
+      "text": "Frost spells hit Cinder-Forged enemies for bonus weakness damage\u2014use it wisely!",
+      "choices": [
+        {
+          "label": "Got it.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

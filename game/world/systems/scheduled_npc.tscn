@@ -1,10 +1,13 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://world/systems/scheduled_npc.gd" id="1_npc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 radius = 0.34
 height = 1.65
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_talk"]
+radius = 3.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_robe"]
 top_radius = 0.22
@@ -50,3 +53,11 @@ text = "Scholar Elara
 [Stargazing]"
 font_size = 34
 outline_size = 6
+
+[node name="TalkArea" type="Area3D" parent="."]
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TalkArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("SphereShape3D_talk")

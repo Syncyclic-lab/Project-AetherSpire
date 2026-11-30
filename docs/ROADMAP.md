@@ -41,9 +41,9 @@
 - [x] 12 enemy families (`EnemyActor`) & 5 multi-phase bosses (`BossActor`) with destructible arena shockwaves & guaranteed Mythic drops
 
 ## Milestone 5 — 3-Act Campaign (*The Fractured Conduit*) & Narrative
-- [ ] Story Bible, 18 Main Quests, 3 Companion Arcs, 30+ District Side Quests
-- [ ] Branching dialogue graphs & multiple endings + DAG/reachability CI validator
-- [ ] Full multi-slot save/load world state persistence
+- [x] Story Bible (`docs/STORY_BIBLE.md`), 18 Main Quests, 3 Companion Arcs (9 quests), 30 District Side Quests (57 total)
+- [x] 12 branching JSON dialogue graphs & 3 endings + automated DAG/reachability CI validator (`validate_dialogues.py`)
+- [x] `QuestJournalUI` (`J`), `DialogueUI` (`F`), and atomic multi-slot `SaveManager` (`user://saves/slot_<N>.json`)
 
 ## Milestone 6 — Steam Compliance, Single-EXE Packaging, Visual QA & Release
 - [ ] Title Screen, Pause Menu (`Esc`), Settings Menu (`user://settings.cfg`), Credits/Licenses (`THIRD_PARTY_NOTICES.txt`), graceful exit

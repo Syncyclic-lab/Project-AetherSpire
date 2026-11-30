@@ -1,0 +1,46 @@
+{
+  "dialogue_id": "act1_council_briefing",
+  "speaker_name": "Archivist Orin",
+  "entry_node": "start",
+  "nodes": {
+    "start": {
+      "text": "The Grand Conduit cracked at dusk. Sunspire Courtyard's training seals are humming with wild magic.",
+      "choices": [
+        {
+          "label": "I will pass the Courtyard Trials and stabilize the seals.",
+          "next": "accept_trial",
+          "accepts_quest": "act1_sunspire_trials",
+          "sets_flag": "act1_briefing_accepted"
+        },
+        {
+          "label": "Tell me what happened to the Observatory.",
+          "next": "lore_obs"
+        }
+      ]
+    },
+    "lore_obs": {
+      "text": "High above Frostglass Terrace, Archon Malakor struck the central prism. Every floating island feels the tremor.",
+      "choices": [
+        {
+          "label": "Then let us begin immediately.",
+          "next": "accept_trial",
+          "accepts_quest": "act1_sunspire_trials",
+          "sets_flag": "act1_briefing_accepted"
+        },
+        {
+          "label": "I need a moment to prepare.",
+          "next": ""
+        }
+      ]
+    },
+    "accept_trial": {
+      "text": "Combine Frost and Tempest for Shatter Shock, fracture the archway, and report back when ready.",
+      "choices": [
+        {
+          "label": "On my way.",
+          "next": ""
+        }
+      ]
+    }
+  }
+}

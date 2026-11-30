@@ -44,6 +44,7 @@ waystone_name = "Shattered Observatory Waystone"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.1, 2.5)
 npc_id = &"astronomer_vael"
 display_name = "High Astronomer Vael"
+dialogue_id = &"npc_astronomer_vael"
 robe_color = Color(0.38, 0.2, 0.72, 1)
 
 [node name="ConduitBridge" type="StaticBody3D" parent="."]

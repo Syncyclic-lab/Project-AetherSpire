@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"act1_briar_heart"
+title = "Wards of the Briar Heart"
+act = 0
+district_id = &"bramble_market"
+prerequisite_flags = Array[StringName]([&"act1_crate_uprising_complete"])
+objective_ids = Array[StringName]([&"speak_merchant_pip", &"trigger_astral_supernova_combo"])
+completion_flag = &"act1_briar_heart_complete"
+reward_xp = 520
+reward_gold = 210
+reward_item_ids = Array[StringName]([&"bramble_herb_uncommon_robe"])
+summary = "Track corrupted amber shards to the heart of Bramble Market."

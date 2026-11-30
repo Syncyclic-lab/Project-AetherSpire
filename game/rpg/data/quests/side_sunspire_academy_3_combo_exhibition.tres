@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/quest_data.gd" id="1_qd"]
+
+[resource]
+script = ExtResource("1_qd")
+id = &"side_sunspire_academy_3_combo_exhibition"
+title = "Sunspire: Elemental Exhibition"
+act = 3
+district_id = &"sunspire_academy"
+prerequisite_flags = Array[StringName]([])
+objective_ids = Array[StringName]([&"trigger_shatter_shock_combo"])
+completion_flag = &"side_sunspire_academy_3_combo_exhibition_complete"
+reward_xp = 165
+reward_gold = 63
+reward_item_ids = Array[StringName]([&"sunspire_init_common_hat"])
+summary = "Demonstrate a Shatter Shock combo for local apprentices."
