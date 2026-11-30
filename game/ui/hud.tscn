@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://ui/spell_wheel.tscn" id="2_wheel"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://ui/character_sheet_ui.tscn" id="5_char"]
 [ext_resource type="PackedScene" path="res://ui/dialogue_ui.tscn" id="6_dlg"]
 [ext_resource type="PackedScene" path="res://ui/quest_journal_ui.tscn" id="7_jour"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu_ui.tscn" id="8_pause"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
 bg_color = Color(0.12, 0.06, 0.09, 0.85)
@@ -274,6 +275,8 @@ horizontal_alignment = 1
 [node name="DialogueUI" parent="." instance=ExtResource("6_dlg")]
 
 [node name="QuestJournalUI" parent="." instance=ExtResource("7_jour")]
+
+[node name="PauseMenuUI" parent="." instance=ExtResource("8_pause")]
 
 [node name="BossBarVBox" type="VBoxContainer" parent="."]
 visible = false

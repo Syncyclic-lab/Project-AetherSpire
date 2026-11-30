@@ -24,12 +24,14 @@ var _locked_target: Node3D = null
 @onready var _char_sheet: CharacterSheetUI = get_node_or_null("CharacterSheetUI") as CharacterSheetUI
 @onready var _dialogue_ui: DialogueUI = get_node_or_null("DialogueUI") as DialogueUI
 @onready var _quest_journal: QuestJournalUI = get_node_or_null("QuestJournalUI") as QuestJournalUI
+@onready var _pause_menu: PauseMenuUI = get_node_or_null("PauseMenuUI") as PauseMenuUI
 @onready var _boss_bar_box: VBoxContainer = get_node_or_null("BossBarVBox") as VBoxContainer
 @onready var _boss_name_label: Label = get_node_or_null("BossBarVBox/BossNameLabel") as Label
 @onready var _boss_hp_bar: ProgressBar = get_node_or_null("BossBarVBox/BossHPBar") as ProgressBar
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	EventBus.player_stats_changed.connect(_on_stats_changed)
 	EventBus.active_spell_slot_changed.connect(_on_active_slot_changed)
 	EventBus.spell_equipped_to_slot.connect(_on_spell_equipped_to_slot)
@@ -40,6 +42,7 @@ func _ready() -> void:
 	EventBus.boss_defeated.connect(_on_boss_defeated)
 	EventBus.loot_dropped.connect(_on_loot_dropped)
 	EventBus.campaign_ending_reached.connect(_on_campaign_ending_reached)
+	EventBus.achievement_unlocked.connect(_on_achievement_unlocked)
 
 	_combo_banner.visible = false
 	_lock_reticle.visible = false
@@ -55,6 +58,31 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel") and _pause_menu != null:
+		if _spell_wheel != null and _spell_wheel.is_open:
+			_spell_wheel.close_wheel()
+			return
+		if _grimoire_ui != null and _grimoire_ui.is_open:
+			_grimoire_ui.close_grimoire()
+			return
+		if _waystone_map != null and _waystone_map.is_open:
+			_waystone_map.close_map()
+			return
+		if _char_sheet != null and _char_sheet.is_open:
+			_char_sheet.close_sheet()
+			return
+		if _quest_journal != null and _quest_journal.is_open:
+			_quest_journal.close_journal()
+			return
+		if _dialogue_ui != null and _dialogue_ui.is_open:
+			_dialogue_ui.close_dialogue()
+			return
+		_pause_menu.toggle_pause()
+		return
+
+	if get_tree().paused:
+		return
+
 	if event.is_action_pressed(&"spell_wheel") and _spell_wheel != null:
 		if _grimoire_ui != null and _grimoire_ui.is_open:
 			_grimoire_ui.close_grimoire()
@@ -222,6 +250,13 @@ func _on_campaign_ending_reached(_ending_id: StringName, ending_title: String) -
 	_combo_banner.modulate = Color(1.0, 0.85, 0.35, 1.0)
 	_combo_banner.visible = true
 	_combo_timer = 5.0
+
+
+func _on_achievement_unlocked(_ach_id: StringName, title: String) -> void:
+	_combo_banner.text = "ACHIEVEMENT: %s" % title
+	_combo_banner.modulate = Color(0.58, 0.94, 1.0, 1.0)
+	_combo_banner.visible = true
+	_combo_timer = 3.2
 
 
 func _refresh_hotbar_titles() -> void:

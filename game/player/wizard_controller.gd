@@ -34,8 +34,14 @@ func _ready() -> void:
 	collision_mask = 1 | 4 | 16 | 64 # WorldStatic + Enemy + DestructibleIntact + InteractableTrigger
 	add_to_group(&"player")
 	EventBus.ui_modal_toggled.connect(_on_ui_modal_toggled)
+	EventBus.settings_changed.connect(_on_settings_changed)
+	_on_settings_changed()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_settings_changed() -> void:
+	mouse_sensitivity = SettingsManager.mouse_sensitivity
 
 
 func _on_ui_modal_toggled(_modal_name: StringName, is_open: bool) -> void:
@@ -43,18 +49,13 @@ func _on_ui_modal_toggled(_modal_name: StringName, is_open: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _ui_modal_open:
+	if _ui_modal_open or get_tree().paused:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
+		var y_sign: float = 1.0 if SettingsManager.invert_y else -1.0
 		_yaw -= mm.relative.x * mouse_sensitivity
-		_pitch = clampf(_pitch - mm.relative.y * mouse_sensitivity, -1.15, 0.72)
-
-	if event.is_action_pressed(&"ui_cancel"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_pitch = clampf(_pitch + mm.relative.y * mouse_sensitivity * y_sign, -1.15, 0.72)
 
 	if event.is_action_pressed(&"spell_slot_1"):
 		_spell_caster.select_slot(0)
@@ -173,8 +174,18 @@ func _update_camera_rig(delta: float) -> void:
 			var desired_yaw: float = atan2(-dir.x, -dir.z)
 			_yaw = lerp_angle(_yaw, desired_yaw, delta * 7.5)
 
+	# Gamepad / Steam Deck right-stick camera look
+	var joy_rx: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
+	var joy_ry: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
+	if absf(joy_rx) > 0.18:
+		_yaw -= joy_rx * 2.4 * delta
+	if absf(joy_ry) > 0.18:
+		var y_sign: float = 1.0 if SettingsManager.invert_y else -1.0
+		_pitch = clampf(_pitch + joy_ry * 1.9 * delta * y_sign, -1.15, 0.72)
+
 	_camera_pivot.rotation = Vector3(_pitch, _yaw, 0.0)
-	var target_fov: float = 54.0 if _is_aiming else 68.0
+	var base_fov: float = SettingsManager.fov
+	var target_fov: float = maxf(base_fov - 14.0, 46.0) if _is_aiming else base_fov
 	var target_arm: float = 3.2 if _is_aiming else 4.6
 	var target_offset: Vector3 = Vector3(0.85, 1.65, 0.0) if _is_aiming else Vector3(0.55, 1.55, 0.0)
 	_camera.fov = lerpf(_camera.fov, target_fov, delta * 10.0)

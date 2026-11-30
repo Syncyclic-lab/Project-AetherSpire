@@ -44,12 +44,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var music_db_offset: float = linear_to_db(maxf(SettingsManager.music_volume, 0.0001))
 	for state_key: Variant in _stem_players.keys():
 		var state_id: StringName = state_key as StringName
 		var player: AudioStreamPlayer = _stem_players[state_id] as AudioStreamPlayer
 		if player == null:
 			continue
-		var target_db: float = ACTIVE_STEM_DB if state_id == current_intensity else SILENT_DB
+		var target_db: float = (ACTIVE_STEM_DB + music_db_offset) if state_id == current_intensity else SILENT_DB
 		player.volume_db = lerpf(player.volume_db, target_db, minf(delta * STEM_FADE_SPEED, 1.0))
 
 
@@ -65,7 +66,7 @@ static func compute_velocity_db(speed: float) -> float:
 
 func play_debris_foley(material_type: int, impact_speed: float, world_pos: Vector3) -> void:
 	var path: String = str(DEBRIS_SFX_PATHS.get(material_type, DEBRIS_SFX_PATHS[0]))
-	var vol_db: float = compute_velocity_db(impact_speed)
+	var vol_db: float = compute_velocity_db(impact_speed) + linear_to_db(maxf(SettingsManager.foley_volume, 0.0001))
 	var pitch: float = randf_range(0.88, 1.16)
 	_play_3d_one_shot(path, world_pos, vol_db, pitch)
 
@@ -74,7 +75,8 @@ func _on_spell_cast_started(_caster: Node3D, spell: SpellData, origin: Vector3) 
 	if spell == null:
 		return
 	var path: String = str(CAST_SFX_PATHS.get(int(spell.school), CAST_SFX_PATHS[0]))
-	_play_3d_one_shot(path, origin, -4.0, randf_range(0.94, 1.08))
+	var sfx_offset: float = linear_to_db(maxf(SettingsManager.sfx_volume, 0.0001))
+	_play_3d_one_shot(path, origin, -4.0 + sfx_offset, randf_range(0.94, 1.08))
 
 
 func _on_combo_triggered(

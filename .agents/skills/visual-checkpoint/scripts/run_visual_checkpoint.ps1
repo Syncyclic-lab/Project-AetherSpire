@@ -6,8 +6,7 @@ $ScriptPath = (Resolve-Path (Join-Path $PSScriptRoot "capture_checkpoints.gd")).
 
 $cmd = Get-Command "godot" -ErrorAction SilentlyContinue
 $GodotBin = if ($cmd) { $cmd.Source } else {
-    Get-ChildItem -Path (Join-Path $RepoRoot ".local_tools\godot"), (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages") -Filter "*Godot*.exe" -Recurse -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notmatch "console" } |
+    Get-ChildItem -Path (Join-Path $RepoRoot ".local_tools\godot"), (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages") -Filter "*Godot*console*.exe" -Recurse -ErrorAction SilentlyContinue |
         Select-Object -First 1 -ExpandProperty FullName
 }
 

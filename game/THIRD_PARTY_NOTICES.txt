@@ -1,0 +1,10 @@
+PROJECT AETHERSPIRE — THIRD-PARTY SOFTWARE NOTICES & LICENSES
+Copyright (c) 2026 Syncyclic-lab (MIT License)
+
+This distribution of Project AetherSpire incorporates or was produced with the
+following free and open-source software:
+
+1. Godot Engine (v4.7.2) — MIT License (https://godotengine.org/license)
+2. Jolt Physics (Built-In JoltPhysics3D) — MIT License (https://github.com/jrouwe/JoltPhysics)
+3. Procedural Audio, Shaders & Models — CC0 / MIT (Original Project AetherSpire IP)
+4. Blender 5.2 LTS — Offline 3D modeling/export tool only (not linked in shipped executable)

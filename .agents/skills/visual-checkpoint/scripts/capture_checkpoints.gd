@@ -1,7 +1,7 @@
 extends SceneTree
 
 const TARGET_SCENE: String = "res://world/districts/sunspire_courtyard.tscn"
-const OUTPUT_DIR: String = "../artifacts/visual_checkpoints"
+const OUTPUT_DIR: String = "res://../artifacts/visual_checkpoints"
 
 
 func _initialize() -> void:

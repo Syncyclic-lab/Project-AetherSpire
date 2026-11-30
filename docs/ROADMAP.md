@@ -46,8 +46,8 @@
 - [x] `QuestJournalUI` (`J`), `DialogueUI` (`F`), and atomic multi-slot `SaveManager` (`user://saves/slot_<N>.json`)
 
 ## Milestone 6 — Steam Compliance, Single-EXE Packaging, Visual QA & Release
-- [ ] Title Screen, Pause Menu (`Esc`), Settings Menu (`user://settings.cfg`), Credits/Licenses (`THIRD_PARTY_NOTICES.txt`), graceful exit
-- [ ] Atomic versioned `user://saves/slot_<N>.json` saves (Steam Auto-Cloud ready) + full Gamepad / Steam Deck support
-- [ ] `PlatformBridge` autoload (100% OSS standalone backend + optional `GodotSteam` Steamworks backend)
-- [ ] Dual Godot 4.7.2 export presets (`Windows Portable (Single EXE)` with `embed_pck=true` & zero DLLs + `Windows Steam Depot`) + Windows `.ico` + `.exe` smoke test
-- [ ] 8-viewpoint `visual-checkpoint` inspection against `docs/concept_art/`, 60 FPS profiling, `@milestone-audit`, and tagged `v1.0.0` release
+- [x] Title Screen, Pause Menu (`Esc`), Settings Menu (`user://settings.cfg`), Credits/Licenses (`THIRD_PARTY_NOTICES.txt`), graceful exit
+- [x] Atomic versioned `user://saves/slot_<N>.json` saves (Steam Auto-Cloud ready) + full Gamepad / Steam Deck support
+- [x] `PlatformBridge` autoload (100% OSS standalone backend + optional `GodotSteam` Steamworks backend)
+- [x] Dual Godot 4.7.2 export presets (`Windows Portable (Single EXE)` with `embed_pck=true` & zero DLLs + `Windows Steam Depot`) + Windows `.ico` + `.exe` smoke test
+- [x] 8-viewpoint `visual-checkpoint` inspection against `docs/concept_art/`, 60 FPS profiling, `@milestone-audit`, and tagged `v1.0.0` release
