@@ -184,9 +184,17 @@ func _on_shard_body_entered(
 	shard: RigidBody3D,
 	crush_mult: float
 ) -> void:
+	var speed: float = shard.linear_velocity.length()
+	if speed >= 1.5 and is_inside_tree():
+		var now_ms: int = Time.get_ticks_msec()
+		var last_ms: int = int(shard.get_meta(&"last_foley_ms", 0))
+		if now_ms - last_ms >= 120:
+			shard.set_meta(&"last_foley_ms", now_ms)
+			var mat_type: int = int(profile.material_type) if profile != null else 0
+			EventBus.debris_impact_sound.emit(mat_type, speed, shard.global_position)
+
 	if other is DamageableTarget:
 		var target: DamageableTarget = other as DamageableTarget
-		var speed: float = shard.linear_velocity.length()
 		if speed >= 2.5:
 			var dmg: float = speed * shard.mass * crush_mult
 			target.apply_crush_damage(dmg, shard.linear_velocity.normalized())

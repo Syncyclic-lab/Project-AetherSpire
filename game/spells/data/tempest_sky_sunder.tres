@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"tempest_sky_sunder"
+display_name = "Sky-Sunder Beam"
+school = 2
+delivery = 1
+rank = 3
+mana_cost = 31.0
+cast_time_sec = 0.35
+cooldown_sec = 2.8
+base_damage = 62.0
+destruction_force = 25.0
+applies_status = &"shocked"
+combo_triggers = {
+&"chilled": &"shatter_shock",
+&"ignited": &"plasma_flare",
+&"astral_marked": &"celestial_tempest"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_beam.tscn"
+description = "High-voltage tempest lance that triggers Shatter Shock on chilled targets."

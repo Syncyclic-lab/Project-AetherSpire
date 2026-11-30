@@ -20,10 +20,16 @@ var current_district: StringName = &"sunspire_academy"
 var equipped_items: Dictionary = {} # int (ItemData.Slot) -> ItemData
 var unlocked_spells: Array[StringName] = []
 var quest_flags: Dictionary = {}    # StringName -> bool
+var active_buffs: Dictionary = {}   # StringName -> Dictionary
+var shield_hp: float = 0.0
 
 
 func _ready() -> void:
 	recalculate_and_clamp_resources(true)
+
+
+func _process(delta: float) -> void:
+	tick_buffs(delta)
 
 
 static func xp_for_level(target_level: int) -> int:
@@ -57,7 +63,7 @@ func get_mana_regen() -> float:
 		var item: ItemData = item_variant as ItemData
 		if item != null:
 			bonus += item.mana_regen_bonus
-	return BASE_MANA_REGEN + float(level - 1) * 0.4 + bonus
+	return BASE_MANA_REGEN + float(level - 1) * 0.4 + bonus + get_active_buff_mana_regen_bonus()
 
 
 func get_spell_power() -> float:
@@ -66,7 +72,7 @@ func get_spell_power() -> float:
 		var item: ItemData = item_variant as ItemData
 		if item != null:
 			bonus += item.spell_power
-	return BASE_SPELL_POWER + float(level - 1) * SPELL_POWER_PER_LEVEL + bonus
+	return BASE_SPELL_POWER + float(level - 1) * SPELL_POWER_PER_LEVEL + bonus + get_active_buff_spell_power_bonus()
 
 
 func get_crit_chance() -> float:
@@ -122,8 +128,68 @@ func restore_mana(amount: float) -> void:
 func apply_player_damage(amount: float) -> void:
 	if amount <= 0.0:
 		return
-	current_hp = maxf(current_hp - amount, 0.0)
+	var remaining: float = amount
+	if shield_hp > 0.0:
+		var absorbed: float = minf(shield_hp, remaining)
+		shield_hp -= absorbed
+		remaining -= absorbed
+	if remaining > 0.0:
+		current_hp = maxf(current_hp - remaining, 0.0)
 	_emit_stats()
+
+
+func apply_self_buff(
+	buff_id: StringName,
+	duration_sec: float,
+	spell_power_bonus: float,
+	shield_amount: float,
+	mana_regen_bonus: float
+) -> void:
+	active_buffs[buff_id] = {
+		"remaining": maxf(duration_sec, 0.5),
+		"spell_power_bonus": maxf(spell_power_bonus, 0.0),
+		"mana_regen_bonus": maxf(mana_regen_bonus, 0.0),
+	}
+	if shield_amount > 0.0:
+		shield_hp = maxf(shield_hp, shield_amount)
+	_emit_stats()
+
+
+func tick_buffs(delta: float) -> void:
+	if active_buffs.is_empty():
+		return
+	var expired: Array[StringName] = []
+	for key: Variant in active_buffs.keys():
+		var buff_id: StringName = key as StringName
+		var entry: Dictionary = active_buffs[buff_id] as Dictionary
+		var rem: float = float(entry.get("remaining", 0.0)) - delta
+		if rem <= 0.0:
+			expired.append(buff_id)
+		else:
+			entry["remaining"] = rem
+	for buff_id: StringName in expired:
+		active_buffs.erase(buff_id)
+
+
+func get_active_buff_spell_power_bonus() -> float:
+	var total: float = 0.0
+	for entry_var: Variant in active_buffs.values():
+		var entry: Dictionary = entry_var as Dictionary
+		total += float(entry.get("spell_power_bonus", 0.0))
+	return total
+
+
+func get_active_buff_mana_regen_bonus() -> float:
+	var total: float = 0.0
+	for entry_var: Variant in active_buffs.values():
+		var entry: Dictionary = entry_var as Dictionary
+		total += float(entry.get("mana_regen_bonus", 0.0))
+	return total
+
+
+func unlock_spell(spell_id: StringName) -> void:
+	if spell_id != &"" and not unlocked_spells.has(spell_id):
+		unlocked_spells.append(spell_id)
 
 
 func heal_player(amount: float) -> void:

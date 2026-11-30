@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"frost_icicle_shard"
+display_name = "Icicle Dart"
+school = 1
+delivery = 0
+rank = 1
+mana_cost = 13.0
+cast_time_sec = 0.3
+cooldown_sec = 0.85
+base_damage = 25.0
+destruction_force = 10.0
+applies_status = &"chilled"
+combo_triggers = {
+&"ignited": &"thermal_shatter",
+&"astral_marked": &"starlight_stasis"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_projectile.tscn"
+description = "Quick crystalline shard that chills targets on contact."

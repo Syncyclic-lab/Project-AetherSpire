@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"pyre_inferno_beam"
+display_name = "Helios Cataclysm Beam"
+school = 0
+delivery = 1
+rank = 4
+mana_cost = 42.0
+cast_time_sec = 0.45
+cooldown_sec = 5.0
+base_damage = 88.0
+destruction_force = 32.0
+applies_status = &"ignited"
+combo_triggers = {
+&"chilled": &"thermal_shatter",
+&"shocked": &"arc_overload"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_beam.tscn"
+description = "Mythic beam of concentrated starfire capable of cleaving fortress arches."

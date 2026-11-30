@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"pyre_spark_volley"
+display_name = "Spark Volley"
+school = 0
+delivery = 0
+rank = 1
+mana_cost = 16.0
+cast_time_sec = 0.35
+cooldown_sec = 1.1
+base_damage = 30.0
+destruction_force = 10.0
+applies_status = &"ignited"
+combo_triggers = {
+&"chilled": &"thermal_shatter",
+&"shocked": &"arc_overload"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_projectile.tscn"
+description = "Fires a crisp cluster of sunfire sparks."

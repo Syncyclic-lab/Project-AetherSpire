@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"tempest_storm_crown"
+display_name = "Stormcaller's Crown"
+school = 2
+delivery = 4
+rank = 3
+mana_cost = 29.0
+cast_time_sec = 0.3
+cooldown_sec = 11.0
+base_damage = 35.0
+destruction_force = 6.0
+applies_status = &""
+combo_triggers = {}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_self_buff.tscn"
+description = "Orbits the wizard with lightning rings boosting spell power."

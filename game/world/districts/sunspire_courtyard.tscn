@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://world/districts/sunspire_courtyard.gd" id="1_court"]
 [ext_resource type="PackedScene" path="res://player/wizard_player.tscn" id="2_player"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://world/destruction/arcane_crystal_seal.tscn" id="7_crystal"]
 [ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="8_pbr"]
 [ext_resource type="Shader" path="res://shaders/rune_bridge.gdshader" id="9_bridge"]
+[ext_resource type="PackedScene" path="res://world/destruction/burnable_vines.tscn" id="10_vines"]
+[ext_resource type="PackedScene" path="res://world/destruction/freezeable_canal.tscn" id="11_canal"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_twilight"]
 sky_top_color = Color(0.18, 0.16, 0.42, 1)
@@ -232,6 +234,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -11.5)
 
 [node name="CrystalSeal_East" parent="Destructibles" instance=ExtResource("7_crystal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -11.5)
+
+[node name="BurnableVines" parent="Destructibles" instance=ExtResource("10_vines")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -4.5)
+
+[node name="FreezeableCanal" parent="Destructibles" instance=ExtResource("11_canal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.08, -4.5)
 
 [node name="TrainingEnemies" type="Node3D" parent="."]
 

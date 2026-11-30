@@ -24,11 +24,11 @@
 - [x] Blender 5.2 `bpy` fracture/LOD generator + exported `.glb` pairs + Python catalog validator & Level 1–40 balance simulator + GUT unit tests (8/8 passing)
 
 ## Milestone 2 — Full Magic Grimoire, Combat Polish & Adaptive Audio
-- [ ] 40+ spells across all 4 schools and 4 ranks (`Apprentice` → `Mythic`)
-- [ ] Complete elemental combo & environmental interaction matrix
-- [ ] Radial Spell Wheel UI (`R`) & Grimoire Codex UI (`G`)
-- [ ] `IKModifier3D` staff-aim & foot-placement IK rig polish
-- [ ] Adaptive audio stems (exploration/combat/boss) & velocity-scaled Jolt debris Foley
+- [x] 44 spells across all 4 schools and 4 ranks (`Apprentice` → `Mythic`) + `SpellRegistry` & `SELF_BUFF` VFX
+- [x] Full 8-combo elemental matrix & environmental interaction puzzles (`BurnableVines`, `FreezeableCanal`)
+- [x] Radial Spell Wheel UI (`R`) & Grimoire Codex UI (`G`) with live slot rebinding
+- [x] `IKModifier3D` (`TwoBoneIK3D` + `LookAtModifier3D`) staff-aim & foot-placement IK rig polish
+- [x] Procedural adaptive audio stems (exploration/combat/boss) & velocity-scaled Jolt debris Foley
 
 ## Milestone 3 — Dense Open World (6 Districts & Streaming)
 - [ ] Terrain3D v1.1 + floating islands + async district streaming

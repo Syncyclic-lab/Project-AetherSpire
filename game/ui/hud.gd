@@ -18,11 +18,14 @@ var _locked_target: Node3D = null
 	$BottomBar/HotbarHBox/Slot2,
 	$BottomBar/HotbarHBox/Slot3,
 ]
+@onready var _spell_wheel: SpellWheelUI = get_node_or_null("SpellWheel") as SpellWheelUI
+@onready var _grimoire_ui: GrimoireUI = get_node_or_null("GrimoireUI") as GrimoireUI
 
 
 func _ready() -> void:
 	EventBus.player_stats_changed.connect(_on_stats_changed)
 	EventBus.active_spell_slot_changed.connect(_on_active_slot_changed)
+	EventBus.spell_equipped_to_slot.connect(_on_spell_equipped_to_slot)
 	EventBus.spell_cooldown_updated.connect(_on_cooldown_updated)
 	EventBus.elemental_combo_triggered.connect(_on_combo_triggered)
 	EventBus.target_lock_changed.connect(_on_target_lock_changed)
@@ -41,6 +44,17 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"spell_wheel") and _spell_wheel != null:
+		if _grimoire_ui != null and _grimoire_ui.is_open:
+			_grimoire_ui.close_grimoire()
+		_spell_wheel.toggle_wheel()
+		return
+	if event.is_action_pressed(&"grimoire") and _grimoire_ui != null:
+		if _spell_wheel != null and _spell_wheel.is_open:
+			_spell_wheel.close_wheel()
+		_grimoire_ui.toggle_grimoire()
+		return
+
 	if event is InputEventKey:
 		var key_ev: InputEventKey = event as InputEventKey
 		if key_ev.pressed and not key_ev.echo and key_ev.keycode == KEY_F3:
@@ -96,6 +110,10 @@ func _on_active_slot_changed(slot_index: int, _spell: SpellData) -> void:
 	for i: int in range(_hotbar_boxes.size()):
 		var box: PanelContainer = _hotbar_boxes[i]
 		box.modulate = Color(1.18, 1.15, 0.92, 1.0) if i == slot_index else Color(0.76, 0.78, 0.85, 0.9)
+
+
+func _on_spell_equipped_to_slot(_slot_index: int, _spell: SpellData) -> void:
+	_refresh_hotbar_titles()
 
 
 func _on_cooldown_updated(slot_index: int, remaining_sec: float, _total_sec: float) -> void:

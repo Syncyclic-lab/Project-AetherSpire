@@ -18,6 +18,7 @@ var _dash_timer: float = 0.0
 var _dash_cd_timer: float = 0.0
 var _dash_dir: Vector3 = Vector3.ZERO
 var _locked_target: DamageableTarget = null
+var _ui_modal_open: bool = false
 
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
@@ -25,17 +26,25 @@ var _locked_target: DamageableTarget = null
 @onready var _visual_pivot: Node3D = $EquipmentRig/VisualPivot
 @onready var _equipment_rig: EquipmentRig = $EquipmentRig
 @onready var _spell_caster: SpellCaster = $SpellCaster
+@onready var _ik_rig: WizardIKRig = get_node_or_null("EquipmentRig/VisualPivot/WizardIKRig") as WizardIKRig
 
 
 func _ready() -> void:
 	collision_layer = 2 # Layer 2: Player
 	collision_mask = 1 | 4 | 16 | 64 # WorldStatic + Enemy + DestructibleIntact + InteractableTrigger
 	add_to_group(&"player")
+	EventBus.ui_modal_toggled.connect(_on_ui_modal_toggled)
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+func _on_ui_modal_toggled(_modal_name: StringName, is_open: bool) -> void:
+	_ui_modal_open = is_open
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _ui_modal_open:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
 		_yaw -= mm.relative.x * mouse_sensitivity
@@ -55,8 +64,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_spell_caster.select_slot(2)
 	elif event.is_action_pressed(&"spell_slot_4"):
 		_spell_caster.select_slot(3)
-	elif event.is_action_pressed(&"spell_wheel"):
-		_spell_caster.cycle_slot_variant(_spell_caster.active_slot_index)
 	elif event.is_action_pressed(&"lock_on"):
 		_toggle_lock_on()
 	elif event.is_action_pressed(&"cast_primary"):
@@ -81,6 +88,8 @@ func _physics_process(delta: float) -> void:
 		_dash_timer -= delta
 		velocity = _dash_dir * dash_speed
 		move_and_slide()
+	if _ik_rig != null:
+		_ik_rig.set_aim_world_target(_resolve_aim_point(), _is_aiming)
 		return
 
 	if not is_on_floor():
@@ -112,6 +121,8 @@ func _physics_process(delta: float) -> void:
 		_visual_pivot.rotation.y = lerp_angle(_visual_pivot.rotation.y, look_yaw, delta * 16.0)
 
 	move_and_slide()
+	if _ik_rig != null:
+		_ik_rig.set_aim_world_target(_resolve_aim_point(), _is_aiming)
 
 
 func _start_dash() -> void:
@@ -195,7 +206,9 @@ func _toggle_lock_on() -> void:
 func _cast(use_secondary: bool) -> void:
 	var origin: Vector3 = _equipment_rig.get_staff_tip_position()
 	var aim_point: Vector3 = _resolve_aim_point()
-	_spell_caster.try_cast_active(self, origin, aim_point, use_secondary)
+	if _spell_caster.try_cast_active(self, origin, aim_point, use_secondary):
+		if _ik_rig != null:
+			_ik_rig.trigger_cast_recoil()
 
 
 func _resolve_aim_point() -> Vector3:

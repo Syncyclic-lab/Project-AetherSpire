@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"astral_archmage_halo"
+display_name = "Archmage Celestial Halo"
+school = 3
+delivery = 4
+rank = 3
+mana_cost = 32.0
+cast_time_sec = 0.35
+cooldown_sec = 12.0
+base_damage = 40.0
+destruction_force = 6.0
+applies_status = &""
+combo_triggers = {}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_self_buff.tscn"
+description = "Manifests the mythic starry halo of the Shattered Observatory."

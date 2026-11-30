@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://world/destruction/environmental_hazard.gd" id="1_env"]
+[ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="2_pbr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_water"]
+size = Vector3(5.0, 0.35, 4.0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("2_pbr")
+shader_parameter/albedo_color = Color(0.14, 0.42, 0.72, 1)
+shader_parameter/shadow_tint = Color(0.08, 0.16, 0.38, 1)
+shader_parameter/rim_color = Color(0.45, 0.88, 1, 1)
+shader_parameter/emission_color = Color(0.1, 0.3, 0.55, 1)
+shader_parameter/emission_strength = 0.35
+shader_parameter/roughness_val = 0.22
+shader_parameter/rim_power = 2.6
+shader_parameter/rim_strength = 0.85
+shader_parameter/brush_scale = 8.0
+shader_parameter/dissolve_amount = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_water"]
+material = SubResource("ShaderMaterial_water")
+size = Vector3(5.0, 0.35, 4.0)
+
+[node name="FreezeableCanal" type="StaticBody3D"]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("1_env")
+hazard_id = &"freezeable_canal"
+kind = 1
+freeze_duration_sec = 12.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_water")
+
+[node name="HazardMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_water")

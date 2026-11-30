@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"tempest_cataclysm_nova"
+display_name = "Aetherstorm Cataclysm"
+school = 2
+delivery = 2
+rank = 4
+mana_cost = 45.0
+cast_time_sec = 0.55
+cooldown_sec = 6.2
+base_damage = 94.0
+destruction_force = 36.0
+applies_status = &"shocked"
+combo_triggers = {
+&"chilled": &"shatter_shock",
+&"ignited": &"plasma_flare",
+&"astral_marked": &"celestial_tempest"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_nova.tscn"
+description = "Mythic cyclone detonation roaring with violet-gold thunder."

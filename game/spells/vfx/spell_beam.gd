@@ -40,6 +40,13 @@ func launch(
 				spell.school,
 				spell.get_scaled_damage(spell_power)
 			)
+		elif collider is EnvironmentalHazard:
+			(collider as EnvironmentalHazard).apply_spell_impact(
+				end_point,
+				spell.destruction_force,
+				spell.school,
+				spell.get_scaled_damage(spell_power)
+			)
 	elif aim_target.distance_to(origin) < max_range:
 		end_point = aim_target
 

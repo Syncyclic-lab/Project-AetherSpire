@@ -62,6 +62,17 @@ func launch(
 				)
 				hit_any = true
 
+	for node: Node in get_tree().get_nodes_in_group(&"environmental_hazards"):
+		var hazard: EnvironmentalHazard = node as EnvironmentalHazard
+		if hazard != null and hazard.global_position.distance_to(global_position) <= blast_radius:
+			if hazard.apply_spell_impact(
+				global_position,
+				spell.destruction_force,
+				spell.school,
+				spell.get_scaled_damage(spell_power)
+			):
+				hit_any = true
+
 	if hit_any and caster.has_node("SpellCaster"):
 		var sc: SpellCaster = caster.get_node("SpellCaster") as SpellCaster
 		if sc != null:

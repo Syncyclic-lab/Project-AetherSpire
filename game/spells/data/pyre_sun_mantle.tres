@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"pyre_sun_mantle"
+display_name = "Solar Archon Mantle"
+school = 0
+delivery = 4
+rank = 3
+mana_cost = 30.0
+cast_time_sec = 0.35
+cooldown_sec = 11.0
+base_damage = 36.0
+destruction_force = 6.0
+applies_status = &""
+combo_triggers = {}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_self_buff.tscn"
+description = "Envelops the wizard in solar gold, boosting spell power and barrier."

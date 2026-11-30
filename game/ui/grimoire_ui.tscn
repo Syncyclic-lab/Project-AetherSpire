@@ -1,0 +1,146 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/grimoire_ui.gd" id="1_grim"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.07, 0.16, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84, 0.66, 0.28, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="GrimoireUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_grim")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.09, 0.62)
+
+[node name="CenterPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -255.0
+offset_right = 430.0
+offset_bottom = 255.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MainMargin" type="MarginContainer" parent="CenterPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterPanel/MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderHBox" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox"]
+layout_mode = 2
+
+[node name="HeaderTitle" type="Label" parent="CenterPanel/MainMargin/MainVBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "AETHERSPIRE GRIMOIRE"
+
+[node name="CloseBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/HeaderHBox"]
+layout_mode = 2
+text = "Close [G]"
+
+[node name="FilterHBox" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AllBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "All"
+
+[node name="PyreBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Pyre"
+
+[node name="FrostBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Frost"
+
+[node name="TempestBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Tempest"
+
+[node name="AstralBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Astral"
+
+[node name="CombosBtn" type="Button" parent="CenterPanel/MainMargin/MainVBox/FilterHBox"]
+layout_mode = 2
+text = "Combos"
+
+[node name="BodyHBox" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="SpellList" type="ItemList" parent="CenterPanel/MainMargin/MainVBox/BodyHBox"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DetailVBox" type="VBoxContainer" parent="CenterPanel/MainMargin/MainVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="DetailLabel" type="RichTextLabel" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Select a spell to inspect."
+
+[node name="BindBar" type="HBoxContainer" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BindSlot0" type="Button" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox/BindBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bind [1]"
+
+[node name="BindSlot1" type="Button" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox/BindBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bind [2]"
+
+[node name="BindSlot2" type="Button" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox/BindBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bind [3]"
+
+[node name="BindSlot3" type="Button" parent="CenterPanel/MainMargin/MainVBox/BodyHBox/DetailVBox/BindBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bind [4]"

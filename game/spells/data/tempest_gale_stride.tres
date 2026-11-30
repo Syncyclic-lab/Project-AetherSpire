@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"tempest_gale_stride"
+display_name = "Zephyr Surge"
+school = 2
+delivery = 4
+rank = 1
+mana_cost = 17.0
+cast_time_sec = 0.25
+cooldown_sec = 8.0
+base_damage = 18.0
+destruction_force = 4.0
+applies_status = &""
+combo_triggers = {}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_self_buff.tscn"
+description = "Charges the wizard with stormlight, accelerating mana recovery."

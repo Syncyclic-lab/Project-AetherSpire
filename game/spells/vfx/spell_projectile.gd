@@ -81,6 +81,14 @@ func _on_body_entered(body: Node3D) -> void:
 			_spell.school,
 			_spell.get_scaled_damage(_spell_power)
 		)
+	elif body is EnvironmentalHazard:
+		var hazard: EnvironmentalHazard = body as EnvironmentalHazard
+		hazard.apply_spell_impact(
+			global_position,
+			_spell.destruction_force,
+			_spell.school,
+			_spell.get_scaled_damage(_spell_power)
+		)
 
 	# Small splash check for nearby destructibles on heavy projectiles
 	if _spell.destruction_force >= 12.0:

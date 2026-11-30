@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://ui/spell_wheel.tscn" id="2_wheel"]
+[ext_resource type="PackedScene" path="res://ui/grimoire_ui.tscn" id="3_grim"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
 bg_color = Color(0.12, 0.06, 0.09, 0.85)
@@ -100,8 +102,8 @@ offset_right = -20.0
 offset_bottom = 125.0
 grow_horizontal = 0
 text = "WASD Move | Shift Sprint | Space Jump | Q Dash
-RMB Aim | LMB Cast | E Variant | R Cycle | Tab Lock-On
-1-4 Select School | F3 Perf Debug"
+RMB Aim | LMB Cast | E Variant | Tab Lock-On
+1-4 School | R Spell Wheel | G Grimoire | F3 Debug"
 horizontal_alignment = 2
 
 [node name="ComboBanner" type="Label" parent="."]
@@ -256,3 +258,7 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "READY"
 horizontal_alignment = 1
+
+[node name="SpellWheel" parent="." instance=ExtResource("2_wheel")]
+
+[node name="GrimoireUI" parent="." instance=ExtResource("3_grim")]

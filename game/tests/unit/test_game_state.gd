@@ -7,6 +7,8 @@ func before_each() -> void:
 	GameState.gold = 50
 	GameState.equipped_items.clear()
 	GameState.quest_flags.clear()
+	GameState.active_buffs.clear()
+	GameState.shield_hp = 0.0
 	GameState.recalculate_and_clamp_resources(true)
 
 

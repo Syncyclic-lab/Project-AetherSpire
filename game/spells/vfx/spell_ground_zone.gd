@@ -75,3 +75,13 @@ func _apply_pulse() -> void:
 					_spell.school,
 					_spell.get_scaled_damage(_spell_power) * 0.35
 				)
+
+	for node: Node in get_tree().get_nodes_in_group(&"environmental_hazards"):
+		var hazard: EnvironmentalHazard = node as EnvironmentalHazard
+		if hazard != null and hazard.global_position.distance_to(global_position) <= zone_radius:
+			hazard.apply_spell_impact(
+				global_position,
+				_spell.destruction_force * 0.5,
+				_spell.school,
+				_spell.get_scaled_damage(_spell_power) * 0.35
+			)

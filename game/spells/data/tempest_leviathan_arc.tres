@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"tempest_leviathan_arc"
+display_name = "Tempest Sovereign Arc"
+school = 2
+delivery = 1
+rank = 4
+mana_cost = 43.0
+cast_time_sec = 0.45
+cooldown_sec = 5.2
+base_damage = 92.0
+destruction_force = 35.0
+applies_status = &"shocked"
+combo_triggers = {
+&"chilled": &"shatter_shock",
+&"ignited": &"plasma_flare",
+&"astral_marked": &"celestial_tempest"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_beam.tscn"
+description = "Mythic storm conduit beam tearing through arches and golems alike."

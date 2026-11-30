@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"pyre_supernova_pyre"
+display_name = "Sunspire Cataclysm"
+school = 0
+delivery = 2
+rank = 4
+mana_cost = 46.0
+cast_time_sec = 0.6
+cooldown_sec = 6.5
+base_damage = 96.0
+destruction_force = 36.0
+applies_status = &"ignited"
+combo_triggers = {
+&"chilled": &"thermal_shatter",
+&"shocked": &"arc_overload"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_nova.tscn"
+description = "Mythic fire nova unleashing radial shockwaves across the courtyard."

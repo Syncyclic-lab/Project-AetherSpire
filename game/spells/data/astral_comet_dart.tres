@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/spell_data.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"astral_comet_dart"
+display_name = "Comet Dart"
+school = 3
+delivery = 0
+rank = 1
+mana_cost = 13.0
+cast_time_sec = 0.3
+cooldown_sec = 0.85
+base_damage = 26.0
+destruction_force = 12.0
+applies_status = &"astral_marked"
+combo_triggers = {
+&"ignited": &"astral_supernova",
+&"shocked": &"void_conduit"
+}
+sigil_decal_path = "res://spells/vfx/ground_sigil.tscn"
+vfx_scene_path = "res://spells/vfx/spell_projectile.tscn"
+description = "Sends a streaking indigo starbolt that marks foes with astral dust."

@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://player/wizard_controller.gd" id="1_ctrl"]
 [ext_resource type="Script" path="res://player/equipment_rig.gd" id="2_rig"]
 [ext_resource type="Script" path="res://player/spell_caster.gd" id="3_cast"]
+[ext_resource type="Script" path="res://player/wizard_ik_rig.gd" id="4_ik"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.38
@@ -75,6 +76,9 @@ fov = 68.0
 script = ExtResource("2_rig")
 
 [node name="VisualPivot" type="Node3D" parent="EquipmentRig"]
+
+[node name="WizardIKRig" type="Skeleton3D" parent="EquipmentRig/VisualPivot"]
+script = ExtResource("4_ik")
 
 [node name="HatSlot" type="Node3D" parent="EquipmentRig/VisualPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
