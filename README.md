@@ -1,92 +1,120 @@
 # Project AetherSpire
 
-**A dense, open-world third-person action-RPG wizard game** featuring modernized *Wizard101*-inspired stylized visuals, flashy combo spellcasting, Jolt 3D destructible environments, and a 3-Act campaign — built using **100% free, open-source tools**.
+**A third-person open-world wizard action-RPG** set across six floating sky-districts, combining multi-school elemental spellcasting, physics-driven environment destruction, and a branching 3-Act story campaign — built with Godot 4.7.2 & JoltPhysics3D and playable as a standalone single-file `.exe`.
+
+![Project AetherSpire Title Screen](docs/screenshots/01_title_screen.png)
 
 ---
 
-## Core Pillars
-- **Flashy Spellcasting:** 4 magic schools (`Pyre`, `Frost`, `Tempest`, `Astral`), **44 spells** across 4 ranks (`Apprentice` → `Mythic`), an 8-combo elemental reaction matrix (`Shatter Shock`, `Astral Supernova`, `Thermal Shatter`, `Arc Overload`, etc.), animated ground-projected spinning spell sigils, hitstop, and dynamic lighting flashes.
-- **Destructible Environments:** Jolt Physics 3D multi-stage prop fracturing (wood crates/stalls, masonry archways, arcane crystal seals) with radial impulse physics, tactical crush damage, burnable/freezeable interactions, velocity-scaled 3D debris Foley, and pooled debris dissolve cleanup (`MAX_ACTIVE_DEBRIS = 160`) maintaining 60 FPS.
-- **Dense Open World:** Seamless built-in `HeightMapShape3D` chunked terrain (zero external runtime DLLs) + floating-island world organized into 6 vertically layered districts (*Sunspire Academy*, *Bramble Market*, *Clockwork Canal*, *Frostglass Terrace*, *Cinder Foundry*, *The Shattered Observatory*) with async `DistrictStreamer`, day/night cycle, scheduled NPCs, and Waystone fast travel.
-- **Full Story & RPG Progression:** 3-Act campaign (*The Fractured Conduit*) with **57 quests** (18 Main + 9 Companion + 30 Side), **12 branching dialogue graphs** & **3 campaign endings**, Levels 1–40 progression, 4-school Mastery Trees, 5 visible equipment slots (`Hat`, `Robe`, `Staff`, `Boots`, `Mantle`), **126 gear items**, 12 enemy families, and 5 multi-phase bosses.
-- **Steam-Compliant & Single-EXE Ready:** Full Title Screen, Pause Menu (`Esc`), persistent Settings Menu (`user://settings.cfg`), atomic multi-slot saves (`user://saves/slot_<N>.json`, Steam Auto-Cloud compatible), full Gamepad / Steam Deck support, `PlatformBridge` autoload (OSS local achievements + drop-in `GodotSteam` hooks), and dual export presets: **Windows Portable (Single EXE)** (`embed_pck=true`, 1 file, zero DLLs) and **Windows Steam Depot** (`embed_pck=false`).
+## The Story — *The Fractured Conduit*
+
+High above the cloud-sea, the six floating districts of **AetherSpire** draw their light, starlight bridges, and arcane lifeblood from the **Grand Conduit** housed within *The Shattered Observatory*. At dusk, an unknown resonance cracks the Conduit's crystalline core. Wild magic floods every district: market crates awaken and attack merchants, canal waterwheels spin backwards, frost prisms seal off sky-bridges, and the banished Archon **Malakor** begins siphoning the loose shards to remake the sky-realm in his own image.
+
+You begin as an initiate of **Sunspire Academy** who discovers a rare gift: the ability to weave all four elemental schools (**Pyre**, **Frost**, **Tempest**, and **Astral**) into destructive harmonic combos.
+
+### The 3-Act Main Campaign (18 Main Quests)
+- **Act I — *Sparks in the Spire* (Levels 1–12):** Prove yourself in the Sunspire Courtyard trials, investigate the trembling crystal seals with *Scholar Elara*, quell the animated crate uprising in *Bramble Market*, and confront **Sylva, The Bramble Matriarch** to recover the First Conduit Shard.
+- **Act II — *Gears, Ice, and Cinder* (Levels 13–28):** Freeze aqueduct locks alongside *Master Artificer Cog* to challenge **Arch-Artificer Chronos** in *Clockwork Canal*; cross the iridescent rune bridges of *Frostglass Terrace* with *Frostglass Sage Lyra* to topple **Vespera, The Glacier Sovereign**; and descend into *Cinder Foundry* with *Runesmith Korr* to quench **Ignis-IX, The Foundry Colossus**.
+- **Act III — *The Shattered Observatory* (Levels 29–40):** Ascend to the high-altitude ruins with *High Astronomer Vael*, shatter the Western and Eastern Astral Seals, uncover why the Academy Council originally locked the Conduit, and face **Malakor, The Fractured Archon** in a 3-phase destructible sanctum battle.
+
+### Companions, Side Quests & 3 Branching Endings
+- **3 Companion Story Arcs (9 Quests):** Deepen your alliance with **Scholar Elara** (*Sunspire Academy*), **Master Artificer Cog** (*Clockwork Canal*), and **Frostglass Sage Lyra** (*Frostglass Terrace*).
+- **30 District Side Quests (5 per District):** Uncover guild rivalries, clear destructible ruin excavations, complete elemental combo exhibitions, and aid local merchants (57 quests in total).
+- **3 Campaign Endings:** Your final decision at the Grand Conduit shapes the fate of AetherSpire:
+  1. ***Dawn of the Restored Spire*** — Reforge the Grand Conduit in balance with the Academy Council and your companions.
+  2. ***The Unbound Aether*** — Shatter the central monopoly so raw starlight magic flows freely to every district and citizen.
+  3. ***Mantle of the Astral Sovereign*** — Absorb the Fractured Conduit's crown and ascend as the sole guardian of the Observatory.
+
+![Branching Campaign Dialogue](docs/screenshots/06_branching_dialogue.png)
 
 ---
 
-## Visual Direction (Concept Art Ground Truth)
-| Gear Tiers (Apprentice → Mythic) | Spellcasting & Destruction | Sunspire Academy Vista |
-| :---: | :---: | :---: |
-| ![Gear Tiers](docs/concept_art/01_gear_progression_tiers.jpg) | ![Combat & Destruction](docs/concept_art/02_spellcasting_destruction_combat.jpg) | ![Sunspire Vista](docs/concept_art/03_world_vista_sunspire_academy.jpg) |
+## What There Is to Do
+
+### 1. Weave 44 Spells, Trigger 8 Elemental Combos & Smash the Environment
+Master **44 unique spells** across four elemental schools (**Pyre**, **Frost**, **Tempest**, **Astral**) and four progression ranks (**Apprentice**, **Adept**, **Archmage**, **Mythic**), spanning five delivery styles: Projectiles, Beams, Novas, Ground Zones, and Self Buffs.
+
+Prime enemies or structures with one element and detonate them with another to trigger **8 elemental combo reactions** (including *Shatter Shock*, *Astral Supernova*, *Thermal Shatter*, and *Arc Overload*). Every spell interacts with the Jolt 3D physics world: blast apart wood crates, collapse stone archways onto foes for tactical crush damage, shatter crystal seals, ignite overgrown vines, and freeze canal crossings.
+
+![Live Spellcasting and Jolt 3D Destruction](docs/screenshots/02_spellcasting_destruction.png)
+
+Open the **Grimoire Codex (`G`)** or radial **Spell Wheel (`R`)** at any time to browse all 44 spells, review combo synergies, and rebind your 4-slot combat hotbar on the fly.
+
+![AetherSpire 44-Spell Grimoire Codex](docs/screenshots/04_grimoire_codex.png)
 
 ---
 
-## Free & Open-Source Tech Stack
-| Layer | Tool | License |
+### 2. Explore 6 Floating Districts & Fast-Travel via Waystones
+Roam a seamless sky-realm featuring a live **day/night cycle**, scheduled NPCs who shift routines from dawn to stargazing at dusk, and six distinct vertically layered districts:
+
+1. **Sunspire Academy (Lv 1)** — Central spire courtyard, training constructs, and the Academy Waystone hub.
+2. **Bramble Market (Lv 6)** — Half-timbered wizard bazaar packed with crooked stalls, crate stacks, and vine-choked alleys.
+3. **Clockwork Canal (Lv 12)** — Arcane stone aqueducts, brass waterwheels, and freeze-bridge water puzzles.
+4. **Frostglass Terrace (Lv 18)** — Floating crystalline islands linked by iridescent rune bridges.
+5. **Cinder Foundry (Lv 26)** — Volcanic rune-forges, towering chimneys, magma hazards, and destructible kiln arches.
+6. **The Shattered Observatory (Lv 34)** — High-altitude astral ruins and the endgame Grand Conduit sanctum.
+
+![Exploring Sunspire Academy](docs/screenshots/03_open_world_exploration.png)
+
+Attune to district **Waystones** and open the **Waystone Fast-Travel Map (`M`)** to jump between discovered districts at any time.
+
+![Waystone Fast-Travel Map Across 6 Districts](docs/screenshots/07_waystone_map.png)
+
+---
+
+### 3. Level 1–40 Progression, 126 Visible Gear Pieces, Mastery Trees & Boss Hunts
+Collect and equip **126 gear pieces** across **5 visible wizard slots** (`Hat`, `Robe`, `Staff`, `Boots`, `Mantle`) and **5 rarities** (`Common` → `Mythic`) that dynamically update your wizard's silhouette and stats. Invest level-up points into **4 School Mastery Trees** inside the **Character Sheet (`C`)**, hunt **12 enemy families** with elemental affinities, and defeat **5 multi-phase bosses** with destructible arenas and guaranteed Mythic drops.
+
+![Wizard Character Sheet, Loot Inventory, and Mastery Trees](docs/screenshots/05_character_sheet_gear.png)
+
+---
+
+## Controls (Keyboard/Mouse & Gamepad / Steam Deck)
+
+| Action | Keyboard & Mouse | Gamepad / Steam Deck |
 | :--- | :--- | :--- |
-| Game Engine & Physics | **Godot 4.7.2** + **JoltPhysics3D** | MIT |
-| Terrain | Built-In `HeightMapShape3D` Chunked Terrain (Zero DLLs) | MIT |
-| 3D & Fracture Automation | **Blender 5.2 LTS** (`bpy` headless CLI) | GPL / OSS |
-| Testing & CI | **GUT v9.6.1** + **GitHub Actions** + **Git LFS** | MIT |
-| Balance & Catalog QA | **Python 3** Monte Carlo Sim & Validators | PSF / MIT |
+| Move / Camera | `W A S D` / Mouse | Left Stick / Right Stick |
+| Aim Zoom / Cast Spell | `Right Click` / `Left Click` | `LT` / `RT` |
+| Sprint / Jump / Arcane Dash | `Shift` / `Space` / `Q` | `L3` / `A` / `B` |
+| Lock-On / Cycle Spell Variant | `Tab` / `E` | `R3` / `Y` |
+| Select School Slots 1–4 | `1` – `4` | D-Pad Up / Right / Down / Left |
+| Interact / Talk / Waystone | `F` | `X` |
+| Spell Wheel / Grimoire | `R` / `G` | `LB` / `RB` |
+| Character Sheet / Quests / Map | `C` / `J` / `M` | `View` / Menu Tabs |
+| Pause & Settings | `Esc` | `Start` |
 
 ---
 
-## Quickstart & Local Verification
+## Playing & Building
 
-### 1. Run Godot Headless Validation & GUT Unit Tests
-```powershell
-.\.agents\skills\godot-verify\scripts\verify.ps1
-```
+### Standalone Single-File `.exe` & Steam Depot Export
+Project AetherSpire builds with **zero external runtime DLLs** and includes two Godot 4.7.2 export presets:
+- **Windows Portable (Single EXE):** `builds/windows/ProjectAetherSpire.exe` (`embed_pck=true`, self-contained 1-file executable)
+- **Windows Steam Depot:** `builds/steam_depot/` (external `.pck` for optimal Steam delta patching + `PlatformBridge` ready for optional drop-in `GodotSteam` Achievements, Rich Presence, Overlay auto-pause, and Steam Auto-Cloud `user://saves/slot_<N>.json`)
 
-### 2. Run RPG Catalog, Dialogue DAG & Balance Simulation
-```powershell
-python tools/balance/validate_catalog.py
-python tools/balance/validate_dialogues.py
-python tools/balance/simulate_progression.py --ci
-```
-
-### 3. Build Standalone Single-File `.exe` & Steam Depot Release
+Build both releases locally with:
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\release\build_release.ps1
 ```
-- **Portable Single-EXE:** `builds/windows/ProjectAetherSpire.exe` (self-contained, `embed_pck=true`, zero external DLLs)
-- **Steam Depot Build:** `builds/steam_depot/` (`ProjectAetherSpire.exe`, `ProjectAetherSpire.pck`, `THIRD_PARTY_NOTICES.txt`)
 
-### 4. Generate Pre-Fractured 3D Props (Requires Blender 5.2)
-```powershell
-python .agents/skills/blender-fracture-export/scripts/run_fracture_export.py --all
-```
-
-### 5. Play in Godot Editor
-Open `game/project.godot` in Godot 4.7.2 and press **F5** (starts at `res://ui/title_screen.tscn`).
+### Open in Godot 4.7.2 & Run Automated Verification
+- **Play in Editor:** Open `game/project.godot` in Godot 4.7.2 and press **F5**.
+- **Godot Import & GUT Unit Tests (30 tests / 625 assertions):**
+  ```powershell
+  .\.agents\skills\godot-verify\scripts\verify.ps1
+  ```
+- **Catalog, Dialogue DAG & Level 1–40 Balance Validators:**
+  ```powershell
+  python tools/balance/validate_catalog.py
+  python tools/balance/validate_dialogues.py
+  python tools/balance/simulate_progression.py --ci
+  ```
+- **Regenerate Live README Screenshots:**
+  ```powershell
+  godot --path game --script ..\tools\release\capture_readme_screenshots.gd
+  ```
 
 ---
 
-## Repository Layout
-```text
-├── AGENTS.md                 # Antigravity workspace contract & invariants
-├── .agents/
-│   ├── rules/                # Modular glob/manual rules
-│   └── skills/               # godot-verify, blender-fracture-export, rpg-balance-sim, visual-checkpoint
-├── .github/workflows/        # Automated Godot + Python CI
-├── docs/
-│   ├── ROADMAP.md            # 6-Milestone Master Roadmap
-│   └── concept_art/          # Visual ground truth references
-├── game/                     # Godot 4.7.2 project root
-│   ├── addons/               # GUT v9.6.1 (excluded from release exports)
-│   ├── core/                 # EventBus, GameState, typed Resource contracts
-│   ├── player/               # Third-person controller, 5-slot rig, SpellCaster
-│   ├── combat/               # StatusComponent, combos, DamageableTarget
-│   ├── shaders/              # Stylized PBR, spinning sigils, rune bridges
-│   ├── spells/               # Spell VFX & .tres spell catalog
-│   ├── rpg/data/             # Gear, quest & destructible profile resources
-│   ├── world/                # Districts, Jolt destruction & debris pooling
-│   └── ui/                   # Stylized HUD & overlays
-├── tests/unit/               # GUT unit test suite
-└── tools/
-    ├── blender/              # Headless bpy LOD & Cell Fracture pipeline
-    └── balance/              # Catalog orphan-ID validator & Level 1-40 Monte Carlo sim
-```
-
 ## License
-[MIT](LICENSE)
+Released under the [MIT License](LICENSE). Third-party open-source attributions are included in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
