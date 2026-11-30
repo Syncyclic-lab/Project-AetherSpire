@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"frostglass_prs_mythic_staff"
+display_name = "Frostglass Prism Conduit"
+slot = 2
+rarity = 4
+level_req = 20
+spell_power = 99.9
+max_health_bonus = 81.9
+max_mana_bonus = 148.7
+mana_regen_bonus = 5.20
+crit_chance = 0.120
+gold_value = 2841
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.14, 0.52, 1)
+accent_color = Color(1.00, 0.72, 0.22, 1)
+description = "Tier Lv 20 Mythic Frostglass Prism conduit imbued with AetherSpire runes."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/boss_profile.gd" id="1_bp"]
+
+[resource]
+script = ExtResource("1_bp")
+phase_thresholds = Array[float]([0.66, 0.33])
+phase_names = Array[String](["Prism Coronation", "Shattered Reflections", "Absolute Zero Reign"])
+guaranteed_mythic_item_id = &"mythic_frostglass_mantle"
+arena_fracture_radius = 12.0
+district_id = &"frostglass_terrace"
+id = &"boss_glacier_sovereign"
+display_name = "Vespera, The Glacier Sovereign"
+family_id = &"glacier_sovereign"
+faction = 3
+school_affinity = 1
+weak_school = 2
+base_level = 22
+max_hp = 2450.0
+move_speed = 3.50
+attack_range = 6.20
+attack_damage = 48.0
+telegraph_sec = 0.85
+attack_cooldown_sec = 2.00
+xp_reward = 1250
+gold_reward = 760
+primary_color = Color(0.24, 0.72, 0.94, 1)
+accent_color = Color(0.90, 0.98, 1.00, 1)
+scale_factor = 1.80

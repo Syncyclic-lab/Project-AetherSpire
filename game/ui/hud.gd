@@ -21,6 +21,10 @@ var _locked_target: Node3D = null
 @onready var _spell_wheel: SpellWheelUI = get_node_or_null("SpellWheel") as SpellWheelUI
 @onready var _grimoire_ui: GrimoireUI = get_node_or_null("GrimoireUI") as GrimoireUI
 @onready var _waystone_map: WaystoneMapUI = get_node_or_null("WaystoneMapUI") as WaystoneMapUI
+@onready var _char_sheet: CharacterSheetUI = get_node_or_null("CharacterSheetUI") as CharacterSheetUI
+@onready var _boss_bar_box: VBoxContainer = get_node_or_null("BossBarVBox") as VBoxContainer
+@onready var _boss_name_label: Label = get_node_or_null("BossBarVBox/BossNameLabel") as Label
+@onready var _boss_hp_bar: ProgressBar = get_node_or_null("BossBarVBox/BossHPBar") as ProgressBar
 
 
 func _ready() -> void:
@@ -30,6 +34,9 @@ func _ready() -> void:
 	EventBus.spell_cooldown_updated.connect(_on_cooldown_updated)
 	EventBus.elemental_combo_triggered.connect(_on_combo_triggered)
 	EventBus.target_lock_changed.connect(_on_target_lock_changed)
+	EventBus.boss_phase_changed.connect(_on_boss_phase_changed)
+	EventBus.boss_defeated.connect(_on_boss_defeated)
+	EventBus.loot_dropped.connect(_on_loot_dropped)
 
 	_combo_banner.visible = false
 	_lock_reticle.visible = false
@@ -67,7 +74,17 @@ func _unhandled_input(event: InputEvent) -> void:
 					_spell_wheel.close_wheel()
 				if _grimoire_ui != null and _grimoire_ui.is_open:
 					_grimoire_ui.close_grimoire()
+				if _char_sheet != null and _char_sheet.is_open:
+					_char_sheet.close_sheet()
 				_waystone_map.toggle_map()
+			elif key_ev.keycode == KEY_C and _char_sheet != null:
+				if _spell_wheel != null and _spell_wheel.is_open:
+					_spell_wheel.close_wheel()
+				if _grimoire_ui != null and _grimoire_ui.is_open:
+					_grimoire_ui.close_grimoire()
+				if _waystone_map != null and _waystone_map.is_open:
+					_waystone_map.close_map()
+				_char_sheet.toggle_sheet()
 
 
 func _process(delta: float) -> void:
@@ -150,6 +167,39 @@ func _on_combo_triggered(
 
 func _on_target_lock_changed(locked_target: Node3D) -> void:
 	_locked_target = locked_target
+
+
+func _on_boss_phase_changed(
+	boss_name: String,
+	phase: int,
+	max_phases: int,
+	current_hp: float,
+	max_hp: float
+) -> void:
+	if _boss_bar_box != null:
+		_boss_bar_box.visible = true
+	if _boss_name_label != null:
+		_boss_name_label.text = "%s • Phase %d / %d" % [boss_name, phase, max_phases]
+	if _boss_hp_bar != null:
+		_boss_hp_bar.max_value = max_hp
+		_boss_hp_bar.value = current_hp
+
+
+func _on_boss_defeated(_boss_id: StringName, boss_name: String) -> void:
+	if _boss_bar_box != null:
+		_boss_bar_box.visible = false
+	_combo_banner.text = "BOSS VANQUISHED: %s" % boss_name.to_upper()
+	_combo_banner.modulate = Color(1.0, 0.78, 0.25, 1.0)
+	_combo_banner.visible = true
+	_combo_timer = 3.0
+
+
+func _on_loot_dropped(item: ItemData, gold_amount: int, _world_pos: Vector3) -> void:
+	if item != null:
+		_combo_banner.text = "LOOT: %s (+%d Gold)" % [item.display_name, gold_amount]
+		_combo_banner.modulate = ItemData.get_rarity_color(item.rarity)
+		_combo_banner.visible = true
+		_combo_timer = 2.4
 
 
 func _refresh_hotbar_titles() -> void:

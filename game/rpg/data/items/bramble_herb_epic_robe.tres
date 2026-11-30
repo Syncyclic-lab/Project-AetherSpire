@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"bramble_herb_epic_robe"
+display_name = "Bramble Herbalist Raiment"
+slot = 1
+rarity = 3
+level_req = 10
+spell_power = 30.7
+max_health_bonus = 110.7
+max_mana_bonus = 70.7
+mana_regen_bonus = 2.46
+crit_chance = 0.057
+gold_value = 1059
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.54, 0.18, 0.64, 1)
+accent_color = Color(0.95, 0.76, 0.28, 1)
+description = "Tier Lv 10 Epic Bramble Herbalist raiment imbued with AetherSpire runes."

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_canal_steam_drake"
+display_name = "Canal Steam Drake"
+family_id = &"canal_steam_drake"
+faction = 2
+school_affinity = 0
+weak_school = 1
+base_level = 14
+max_hp = 470.0
+move_speed = 4.00
+attack_range = 5.00
+attack_damage = 29.0
+telegraph_sec = 0.80
+attack_cooldown_sec = 2.10
+xp_reward = 142
+gold_reward = 72
+primary_color = Color(0.58, 0.40, 0.24, 1)
+accent_color = Color(1.00, 0.62, 0.20, 1)
+scale_factor = 1.15

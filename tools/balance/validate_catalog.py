@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Project AetherSpire .tres & .json catalogs for duplicate IDs and orphan res:// paths."""
+"""Validate Project AetherSpire .tres catalogs for duplicate IDs, cross-references, and orphan res:// paths."""
 
 from __future__ import annotations
 
@@ -10,6 +10,8 @@ from pathlib import Path
 RES_PATH_RE = re.compile(r'"(res://[^"]+)"')
 ID_RE = re.compile(r'^id\s*=\s*&"([^"]+)"', re.MULTILINE)
 SCRIPT_CLASS_RE = re.compile(r'script_class="([^"]+)"')
+RARITY_RE = re.compile(r'^rarity\s*=\s*(\d+)', re.MULTILINE)
+MYTHIC_DROP_RE = re.compile(r'^guaranteed_mythic_item_id\s*=\s*&"([^"]+)"', re.MULTILINE)
 
 
 def main() -> int:
@@ -22,6 +24,9 @@ def main() -> int:
     ]
 
     seen_ids: dict[str, Path] = {}
+    item_rarities: dict[str, int] = {}
+    boss_mythic_refs: list[tuple[Path, str]] = []
+    counts = {"SpellData": 0, "ItemData": 0, "EnemyProfile": 0, "BossProfile": 0, "DistrictData": 0}
     errors: list[str] = []
     checked_files = 0
 
@@ -33,10 +38,14 @@ def main() -> int:
             text = tres_file.read_text(encoding="utf-8")
 
             sc_match = SCRIPT_CLASS_RE.search(text)
-            if not sc_match:
+            sc_name = sc_match.group(1) if sc_match else ""
+            if not sc_name:
                 errors.append(f"{tres_file}: missing script_class header")
+            elif sc_name in counts:
+                counts[sc_name] += 1
 
             id_match = ID_RE.search(text)
+            res_id = ""
             if not id_match:
                 errors.append(f"{tres_file}: missing or empty id = &\"...\"")
             else:
@@ -47,6 +56,17 @@ def main() -> int:
                     )
                 seen_ids[res_id] = tres_file
 
+            if sc_name == "ItemData" and res_id:
+                rm = RARITY_RE.search(text)
+                item_rarities[res_id] = int(rm.group(1)) if rm else 0
+
+            if sc_name == "BossProfile":
+                mm = MYTHIC_DROP_RE.search(text)
+                if not mm:
+                    errors.append(f"{tres_file}: BossProfile missing guaranteed_mythic_item_id")
+                else:
+                    boss_mythic_refs.append((tres_file, mm.group(1)))
+
             for match in RES_PATH_RE.finditer(text):
                 res_path = match.group(1)
                 rel = res_path.removeprefix("res://")
@@ -54,13 +74,31 @@ def main() -> int:
                 if not target.exists():
                     errors.append(f"{tres_file}: broken reference '{res_path}' (missing {target})")
 
-    print(f"[validate_catalog] Checked {checked_files} .tres catalog files, {len(seen_ids)} unique IDs.")
+    # Milestone 4 catalog count & cross-reference assertions
+    if counts["ItemData"] < 120:
+        errors.append(f"Expected >= 120 ItemData resources, found {counts['ItemData']}")
+    if counts["EnemyProfile"] != 12:
+        errors.append(f"Expected 12 EnemyProfile families, found {counts['EnemyProfile']}")
+    if counts["BossProfile"] != 5:
+        errors.append(f"Expected 5 BossProfile bosses, found {counts['BossProfile']}")
+
+    for boss_file, mythic_id in boss_mythic_refs:
+        if mythic_id not in item_rarities:
+            errors.append(f"{boss_file}: guaranteed_mythic_item_id '&{mythic_id}' does not exist in ItemData catalog")
+        elif item_rarities[mythic_id] != 4:
+            errors.append(f"{boss_file}: guaranteed_mythic_item_id '&{mythic_id}' is not MYTHIC (rarity={item_rarities[mythic_id]})")
+
+    print(
+        f"[validate_catalog] Checked {checked_files} .tres catalog files, {len(seen_ids)} unique IDs "
+        f"(Spells={counts['SpellData']}, Items={counts['ItemData']}, Enemies={counts['EnemyProfile']}, "
+        f"Bosses={counts['BossProfile']}, Districts={counts['DistrictData']})."
+    )
     if errors:
         for err in errors:
             print(f"ERROR: {err}", file=sys.stderr)
         return 1
 
-    print("[validate_catalog] PASS: Zero duplicate IDs and zero orphan res:// references.")
+    print("[validate_catalog] PASS: Zero duplicate IDs, valid boss Mythic drops, and zero orphan res:// references.")
     return 0
 
 

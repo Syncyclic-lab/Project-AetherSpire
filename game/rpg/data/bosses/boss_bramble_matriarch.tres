@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/boss_profile.gd" id="1_bp"]
+
+[resource]
+script = ExtResource("1_bp")
+phase_thresholds = Array[float]([0.66, 0.33])
+phase_names = Array[String](["Rootbound Awakening", "Thorngrove Rampage", "Heart of the Bramble"])
+guaranteed_mythic_item_id = &"mythic_bramble_crown_hat"
+arena_fracture_radius = 12.0
+district_id = &"bramble_market"
+id = &"boss_bramble_matriarch"
+display_name = "Sylva, The Bramble Matriarch"
+family_id = &"bramble_matriarch"
+faction = 1
+school_affinity = 1
+weak_school = 0
+base_level = 8
+max_hp = 950.0
+move_speed = 3.20
+attack_range = 5.20
+attack_damage = 26.0
+telegraph_sec = 0.95
+attack_cooldown_sec = 2.20
+xp_reward = 420
+gold_reward = 260
+primary_color = Color(0.20, 0.46, 0.22, 1)
+accent_color = Color(1.00, 0.74, 0.22, 1)
+scale_factor = 1.65

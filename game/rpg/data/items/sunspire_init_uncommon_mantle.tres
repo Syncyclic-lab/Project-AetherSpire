@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"sunspire_init_uncommon_mantle"
+display_name = "Sunspire Initiate Scarf"
+slot = 4
+rarity = 1
+level_req = 1
+spell_power = 5.7
+max_health_bonus = 15.0
+max_mana_bonus = 13.1
+mana_regen_bonus = 0.61
+crit_chance = 0.015
+gold_value = 84
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.56, 0.48, 1)
+accent_color = Color(0.48, 0.90, 0.62, 1)
+description = "Tier Lv 1 Uncommon Sunspire Initiate scarf imbued with AetherSpire runes."

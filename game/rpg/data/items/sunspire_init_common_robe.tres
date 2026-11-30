@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"sunspire_init_common_robe"
+display_name = "Sunspire Initiate Tunic"
+slot = 1
+rarity = 0
+level_req = 1
+spell_power = 4.7
+max_health_bonus = 17.6
+max_mana_bonus = 11.7
+mana_regen_bonus = 0.48
+crit_chance = 0.012
+gold_value = 60
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.50, 0.44, 0.38, 1)
+accent_color = Color(0.76, 0.72, 0.64, 1)
+description = "Tier Lv 1 Common Sunspire Initiate tunic imbued with AetherSpire runes."

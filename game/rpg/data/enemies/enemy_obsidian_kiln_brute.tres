@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_obsidian_kiln_brute"
+display_name = "Obsidian Kiln Brute"
+family_id = &"obsidian_kiln_brute"
+faction = 4
+school_affinity = 0
+weak_school = 1
+base_level = 29
+max_hp = 920.0
+move_speed = 2.70
+attack_range = 4.20
+attack_damage = 54.0
+telegraph_sec = 1.00
+attack_cooldown_sec = 2.60
+xp_reward = 310
+gold_reward = 165
+primary_color = Color(0.24, 0.18, 0.22, 1)
+accent_color = Color(1.00, 0.38, 0.10, 1)
+scale_factor = 1.30

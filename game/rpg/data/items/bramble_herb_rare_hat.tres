@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"bramble_herb_rare_hat"
+display_name = "Bramble Herbalist Pointed Hat"
+slot = 0
+rarity = 2
+level_req = 10
+spell_power = 20.7
+max_health_bonus = 51.8
+max_mana_bonus = 43.7
+mana_regen_bonus = 1.94
+crit_chance = 0.045
+gold_value = 771
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.48, 0.84, 1)
+accent_color = Color(0.42, 0.84, 1.00, 1)
+description = "Tier Lv 10 Rare Bramble Herbalist pointed hat imbued with AetherSpire runes."

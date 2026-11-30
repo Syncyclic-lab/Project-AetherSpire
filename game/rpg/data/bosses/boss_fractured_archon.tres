@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/boss_profile.gd" id="1_bp"]
+
+[resource]
+script = ExtResource("1_bp")
+phase_thresholds = Array[float]([0.66, 0.33])
+phase_names = Array[String](["Conduit Alignment", "Celestial Rupture", "Event Horizon Finale"])
+guaranteed_mythic_item_id = &"mythic_astral_robe"
+arena_fracture_radius = 12.0
+district_id = &"shattered_observatory"
+id = &"boss_fractured_archon"
+display_name = "Malakor, The Fractured Archon"
+family_id = &"fractured_archon"
+faction = 5
+school_affinity = 3
+weak_school = 2
+base_level = 38
+max_hp = 4600.0
+move_speed = 3.80
+attack_range = 6.80
+attack_damage = 76.0
+telegraph_sec = 0.85
+attack_cooldown_sec = 1.90
+xp_reward = 2800
+gold_reward = 1800
+primary_color = Color(0.22, 0.12, 0.48, 1)
+accent_color = Color(1.00, 0.72, 0.25, 1)
+scale_factor = 2.05

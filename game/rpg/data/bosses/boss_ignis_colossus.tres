@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/boss_profile.gd" id="1_bp"]
+
+[resource]
+script = ExtResource("1_bp")
+phase_thresholds = Array[float]([0.66, 0.33])
+phase_names = Array[String](["Crucible Ignition", "Molten Fracture", "Superheated Core"])
+guaranteed_mythic_item_id = &"mythic_cinder_forge_boots"
+arena_fracture_radius = 12.0
+district_id = &"cinder_foundry"
+id = &"boss_ignis_colossus"
+display_name = "Ignis-IX, The Foundry Colossus"
+family_id = &"ignis_colossus"
+faction = 4
+school_affinity = 0
+weak_school = 1
+base_level = 30
+max_hp = 3400.0
+move_speed = 3.00
+attack_range = 5.50
+attack_damage = 62.0
+telegraph_sec = 1.00
+attack_cooldown_sec = 2.30
+xp_reward = 1850
+gold_reward = 1150
+primary_color = Color(0.32, 0.16, 0.16, 1)
+accent_color = Color(1.00, 0.48, 0.12, 1)
+scale_factor = 1.95

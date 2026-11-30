@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_bramble_briarling"
+display_name = "Bramble Briarling"
+family_id = &"bramble_briarling"
+faction = 1
+school_affinity = 1
+weak_school = 0
+base_level = 6
+max_hp = 260.0
+move_speed = 3.60
+attack_range = 3.50
+attack_damage = 18.0
+telegraph_sec = 0.85
+attack_cooldown_sec = 2.10
+xp_reward = 70
+gold_reward = 32
+primary_color = Color(0.24, 0.48, 0.22, 1)
+accent_color = Color(0.68, 0.92, 0.32, 1)
+scale_factor = 0.95

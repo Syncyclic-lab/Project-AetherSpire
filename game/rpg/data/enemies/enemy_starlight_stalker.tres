@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_starlight_stalker"
+display_name = "Starlight Conduit Stalker"
+family_id = &"starlight_stalker"
+faction = 5
+school_affinity = 2
+weak_school = 3
+base_level = 36
+max_hp = 1180.0
+move_speed = 4.60
+attack_range = 4.60
+attack_damage = 65.0
+telegraph_sec = 0.72
+attack_cooldown_sec = 1.85
+xp_reward = 420
+gold_reward = 240
+primary_color = Color(0.22, 0.18, 0.48, 1)
+accent_color = Color(1.00, 0.78, 0.32, 1)
+scale_factor = 1.15

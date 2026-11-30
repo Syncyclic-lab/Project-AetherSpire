@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://world/streaming/terrain_chunk_builder.gd" id="1_terr"]
 [ext_resource type="PackedScene" path="res://world/systems/waystone.tscn" id="2_ws"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://world/destruction/masonry_archway_prop.tscn" id="5_arch"]
 [ext_resource type="PackedScene" path="res://world/destruction/freezeable_canal.tscn" id="6_canal"]
 [ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="7_pbr"]
+[ext_resource type="PackedScene" path="res://combat/enemies/boss_actor.tscn" id="8_boss"]
+[ext_resource type="Resource" path="res://rpg/data/bosses/boss_arch_artificer_chronos.tres" id="9_bp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_brass"]
 shader = ExtResource("7_pbr")
@@ -66,3 +68,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 display_name = "Clockwork Automaton"
 max_hp = 320.0
+
+[node name="BossChronos" parent="." instance=ExtResource("8_boss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22)
+boss_profile = ExtResource("9_bp")

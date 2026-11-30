@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"sunspire_init_rare_mantle"
+display_name = "Sunspire Initiate Mantle"
+slot = 4
+rarity = 2
+level_req = 1
+spell_power = 7.2
+max_health_bonus = 19.0
+max_mana_bonus = 16.5
+mana_regen_bonus = 0.78
+crit_chance = 0.019
+gold_value = 115
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.48, 0.84, 1)
+accent_color = Color(0.42, 0.84, 1.00, 1)
+description = "Tier Lv 1 Rare Sunspire Initiate mantle imbued with AetherSpire runes."

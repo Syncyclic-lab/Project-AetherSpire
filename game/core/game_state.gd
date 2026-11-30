@@ -20,6 +20,9 @@ var world_time_hour: float = 17.5
 var discovered_waystones: Array[StringName] = [&"sunspire_academy"]
 
 var equipped_items: Dictionary = {} # int (ItemData.Slot) -> ItemData
+var inventory: Array[ItemData] = []
+var mastery_points: int = 1
+var school_mastery_ranks: Dictionary = { 0: 0, 1: 0, 2: 0, 3: 0 }
 var unlocked_spells: Array[StringName] = []
 var quest_flags: Dictionary = {}    # StringName -> bool
 var active_buffs: Dictionary = {}   # StringName -> Dictionary
@@ -103,8 +106,47 @@ func add_xp(amount: int) -> void:
 	xp += amount
 	while level < MAX_LEVEL and xp >= xp_for_level(level + 1):
 		level += 1
+		mastery_points += 1
 		recalculate_and_clamp_resources(true)
 	_emit_stats()
+
+
+func add_gold(amount: int) -> void:
+	if amount <= 0:
+		return
+	gold += amount
+
+
+func add_to_inventory(item: ItemData) -> void:
+	if item == null:
+		return
+	inventory.append(item)
+
+
+func invest_mastery_point(school: SpellData.School) -> bool:
+	if mastery_points <= 0:
+		return false
+	var key: int = int(school)
+	var current_rank: int = int(school_mastery_ranks.get(key, 0))
+	if current_rank >= 10:
+		return false
+	mastery_points -= 1
+	current_rank += 1
+	school_mastery_ranks[key] = current_rank
+	EventBus.mastery_rank_changed.emit(school, current_rank, mastery_points)
+	return true
+
+
+func get_school_mastery_rank(school: SpellData.School) -> int:
+	return int(school_mastery_ranks.get(int(school), 0))
+
+
+func get_school_damage_multiplier(school: SpellData.School) -> float:
+	return 1.0 + float(get_school_mastery_rank(school)) * 0.08
+
+
+func get_school_mana_cost_multiplier(school: SpellData.School) -> float:
+	return maxf(0.70, 1.0 - float(get_school_mastery_rank(school)) * 0.025)
 
 
 func spend_mana(amount: float) -> bool:
@@ -262,6 +304,13 @@ func to_save_dict() -> Dictionary:
 	var waystone_strs: Array[String] = []
 	for w_id: StringName in discovered_waystones:
 		waystone_strs.append(String(w_id))
+	var inv_strs: Array[String] = []
+	for inv_item: ItemData in inventory:
+		if inv_item != null:
+			inv_strs.append(String(inv_item.id))
+	var mastery_dict: Dictionary = {}
+	for m_key: Variant in school_mastery_ranks.keys():
+		mastery_dict[str(m_key)] = int(school_mastery_ranks[m_key])
 	return {
 		"level": level,
 		"xp": xp,
@@ -271,6 +320,9 @@ func to_save_dict() -> Dictionary:
 		"current_district": String(current_district),
 		"world_time_hour": world_time_hour,
 		"discovered_waystones": waystone_strs,
+		"mastery_points": mastery_points,
+		"school_mastery_ranks": mastery_dict,
+		"inventory_item_ids": inv_strs,
 		"equipped_item_ids": eq_ids,
 		"unlocked_spells": spell_strs,
 		"quest_flags": flag_dict,
@@ -283,6 +335,22 @@ func from_save_dict(data: Dictionary, item_lookup: Dictionary = {}) -> void:
 	gold = maxi(int(data.get("gold", 0)), 0)
 	current_district = StringName(str(data.get("current_district", "sunspire_academy")))
 	world_time_hour = fposmod(float(data.get("world_time_hour", 17.5)), 24.0)
+	mastery_points = maxi(int(data.get("mastery_points", 1)), 0)
+
+	school_mastery_ranks = { 0: 0, 1: 0, 2: 0, 3: 0 }
+	var saved_mastery: Dictionary = data.get("school_mastery_ranks", {})
+	for mk: Variant in saved_mastery.keys():
+		school_mastery_ranks[int(mk)] = clampi(int(saved_mastery[mk]), 0, 10)
+
+	inventory.clear()
+	var inv_ids: Array = data.get("inventory_item_ids", [])
+	for id_val: Variant in inv_ids:
+		var item_id: StringName = StringName(str(id_val))
+		var resolved: ItemData = item_lookup.get(item_id, null) as ItemData
+		if resolved == null and is_inside_tree():
+			resolved = ItemRegistry.get_by_id(item_id)
+		if resolved != null:
+			inventory.append(resolved)
 
 	discovered_waystones.clear()
 	var ws_arr: Array = data.get("discovered_waystones", ["sunspire_academy"])

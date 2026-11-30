@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"courtyard_sch_uncommon_mantle"
+display_name = "Courtyard Scholar Scarf"
+slot = 4
+rarity = 1
+level_req = 5
+spell_power = 11.2
+max_health_bonus = 28.8
+max_mana_bonus = 24.3
+mana_regen_bonus = 1.02
+crit_chance = 0.024
+gold_value = 296
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.56, 0.48, 1)
+accent_color = Color(0.48, 0.90, 0.62, 1)
+description = "Tier Lv 5 Uncommon Courtyard Scholar scarf imbued with AetherSpire runes."

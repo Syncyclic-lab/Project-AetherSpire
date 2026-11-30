@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_academy_sentinel"
+display_name = "Academy Ward Sentinel"
+family_id = &"academy_sentinel"
+faction = 0
+school_affinity = 3
+weak_school = 2
+base_level = 1
+max_hp = 165.0
+move_speed = 3.00
+attack_range = 3.80
+attack_damage = 12.0
+telegraph_sec = 0.90
+attack_cooldown_sec = 2.30
+xp_reward = 40
+gold_reward = 16
+primary_color = Color(0.36, 0.38, 0.50, 1)
+accent_color = Color(0.45, 0.85, 1.00, 1)
+scale_factor = 1.00

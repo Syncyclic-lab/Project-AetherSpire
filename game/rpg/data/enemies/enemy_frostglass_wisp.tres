@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_frostglass_wisp"
+display_name = "Frostglass Prism Wisp"
+family_id = &"frostglass_wisp"
+faction = 3
+school_affinity = 1
+weak_school = 0
+base_level = 18
+max_hp = 560.0
+move_speed = 4.30
+attack_range = 5.50
+attack_damage = 34.0
+telegraph_sec = 0.75
+attack_cooldown_sec = 2.00
+xp_reward = 180
+gold_reward = 92
+primary_color = Color(0.34, 0.82, 0.96, 1)
+accent_color = Color(0.86, 0.98, 1.00, 1)
+scale_factor = 0.90

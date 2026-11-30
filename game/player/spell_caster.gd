@@ -111,7 +111,8 @@ func try_cast_active(
 	var remaining_cd: float = float(_cooldowns.get(spell.id, 0.0))
 	if remaining_cd > 0.0:
 		return false
-	if not GameState.spend_mana(spell.mana_cost):
+	var effective_mana: float = spell.mana_cost * GameState.get_school_mana_cost_multiplier(spell.school)
+	if not GameState.spend_mana(effective_mana):
 		return false
 
 	_cooldowns[spell.id] = spell.cooldown_sec
@@ -201,6 +202,7 @@ func _execute_delivery(
 		direction = -caster.global_transform.basis.z.normalized()
 
 	if vfx_node.has_method("launch"):
+		var effective_sp: float = GameState.get_spell_power() * GameState.get_school_damage_multiplier(spell.school)
 		vfx_node.call(
 			"launch",
 			spell,
@@ -208,7 +210,7 @@ func _execute_delivery(
 			origin,
 			direction,
 			aim_target,
-			GameState.get_spell_power(),
+			effective_sp,
 			GameState.get_crit_chance()
 		)
 

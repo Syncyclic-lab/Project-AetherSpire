@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"stormcaller_rare_boots"
+display_name = "Stormcaller Boots"
+slot = 3
+rarity = 2
+level_req = 25
+spell_power = 36.6
+max_health_bonus = 117.0
+max_mana_bonus = 76.5
+mana_regen_bonus = 3.89
+crit_chance = 0.089
+gold_value = 1864
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.48, 0.84, 1)
+accent_color = Color(0.42, 0.84, 1.00, 1)
+description = "Tier Lv 25 Rare Stormcaller boots imbued with AetherSpire runes."

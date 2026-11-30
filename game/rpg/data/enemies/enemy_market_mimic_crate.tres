@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_market_mimic_crate"
+display_name = "Enchanted Mimic Crate"
+family_id = &"market_mimic_crate"
+faction = 1
+school_affinity = 0
+weak_school = 0
+base_level = 8
+max_hp = 310.0
+move_speed = 3.20
+attack_range = 3.20
+attack_damage = 22.0
+telegraph_sec = 0.90
+attack_cooldown_sec = 2.40
+xp_reward = 88
+gold_reward = 45
+primary_color = Color(0.52, 0.34, 0.18, 1)
+accent_color = Color(0.95, 0.42, 0.22, 1)
+scale_factor = 1.05

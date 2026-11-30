@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"mythic_frostglass_mantle"
+display_name = "Mantle of the Glacier Sovereign"
+slot = 4
+rarity = 4
+level_req = 22
+spell_power = 52.0
+max_health_bonus = 110.0
+max_mana_bonus = 95.0
+mana_regen_bonus = 4.60
+crit_chance = 0.110
+gold_value = 2050
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.28, 0.78, 0.96, 1)
+accent_color = Color(0.88, 0.98, 1.00, 1)
+description = "Refracts glacial starlight around the wizard's shoulders."

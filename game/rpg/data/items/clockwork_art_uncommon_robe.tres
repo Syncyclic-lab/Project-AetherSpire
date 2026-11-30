@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"clockwork_art_uncommon_robe"
+display_name = "Clockwork Artificer Vestment"
+slot = 1
+rarity = 1
+level_req = 15
+spell_power = 26.6
+max_health_bonus = 95.0
+max_mana_bonus = 60.4
+mana_regen_bonus = 2.05
+crit_chance = 0.047
+gold_value = 826
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.56, 0.48, 1)
+accent_color = Color(0.48, 0.90, 0.62, 1)
+description = "Tier Lv 15 Uncommon Clockwork Artificer vestment imbued with AetherSpire runes."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"clockwork_art_rare_robe"
+display_name = "Clockwork Artificer Robe"
+slot = 1
+rarity = 2
+level_req = 15
+spell_power = 33.6
+max_health_bonus = 120.3
+max_mana_bonus = 76.4
+mana_regen_bonus = 2.59
+crit_chance = 0.060
+gold_value = 1135
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.48, 0.84, 1)
+accent_color = Color(0.42, 0.84, 1.00, 1)
+description = "Tier Lv 15 Rare Clockwork Artificer robe imbued with AetherSpire runes."

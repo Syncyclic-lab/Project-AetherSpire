@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_rogue_tome_swarm"
+display_name = "Rogue Grimoire Swarm"
+family_id = &"rogue_tome_swarm"
+faction = 0
+school_affinity = 3
+weak_school = 0
+base_level = 3
+max_hp = 195.0
+move_speed = 4.10
+attack_range = 4.50
+attack_damage = 14.0
+telegraph_sec = 0.75
+attack_cooldown_sec = 2.00
+xp_reward = 52
+gold_reward = 22
+primary_color = Color(0.46, 0.24, 0.58, 1)
+accent_color = Color(1.00, 0.78, 0.30, 1)
+scale_factor = 0.85

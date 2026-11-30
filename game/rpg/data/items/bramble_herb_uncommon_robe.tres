@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"bramble_herb_uncommon_robe"
+display_name = "Bramble Herbalist Vestment"
+slot = 1
+rarity = 1
+level_req = 10
+spell_power = 19.2
+max_health_bonus = 69.1
+max_mana_bonus = 44.2
+mana_regen_bonus = 1.54
+crit_chance = 0.036
+gold_value = 561
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.56, 0.48, 1)
+accent_color = Color(0.48, 0.90, 0.62, 1)
+description = "Tier Lv 10 Uncommon Bramble Herbalist vestment imbued with AetherSpire runes."

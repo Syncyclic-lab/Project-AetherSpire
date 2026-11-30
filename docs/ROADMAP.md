@@ -36,9 +36,9 @@
 - [x] Day/night lighting & sky cycle, NPC daily schedules, Waystone fast-travel network & UI
 
 ## Milestone 4 — RPG Progression, 120+ Gear Items & Bestiary
-- [ ] 120+ gear items across 5 visible slots and 5 rarities (`Common` → `Mythic`)
-- [ ] Levels 1–40 progression & school mastery trees validated via Monte Carlo balance sim
-- [ ] 12 enemy families & 5 multi-phase bosses with destructible arena mechanics
+- [x] 126 gear items across 5 visible slots and 5 rarities (`Common` → `Mythic`) + export-safe `ItemRegistry`
+- [x] Levels 1–40 progression, 4-school Mastery Trees, Character Sheet UI (`C`), and Monte Carlo gear/TTK validation
+- [x] 12 enemy families (`EnemyActor`) & 5 multi-phase bosses (`BossActor`) with destructible arena shockwaves & guaranteed Mythic drops
 
 ## Milestone 5 — 3-Act Campaign (*The Fractured Conduit*) & Narrative
 - [ ] Story Bible, 18 Main Quests, 3 Companion Arcs, 30+ District Side Quests

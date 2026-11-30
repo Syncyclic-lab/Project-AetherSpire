@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"mythic_cinder_forge_boots"
+display_name = "Kiln-Strider Mythic Boots"
+slot = 3
+rarity = 4
+level_req = 30
+spell_power = 62.0
+max_health_bonus = 140.0
+max_mana_bonus = 110.0
+mana_regen_bonus = 5.20
+crit_chance = 0.120
+gold_value = 2850
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.46, 0.16, 0.14, 1)
+accent_color = Color(1.00, 0.56, 0.16, 1)
+description = "Volcanic runic boots forged in the heart of Cinder Foundry."

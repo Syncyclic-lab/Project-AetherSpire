@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"astral_arch_rare_boots"
+display_name = "Astral Archmage Boots"
+slot = 3
+rarity = 2
+level_req = 35
+spell_power = 49.6
+max_health_bonus = 158.4
+max_mana_bonus = 103.3
+mana_regen_bonus = 5.18
+crit_chance = 0.118
+gold_value = 2593
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.48, 0.84, 1)
+accent_color = Color(0.42, 0.84, 1.00, 1)
+description = "Tier Lv 35 Rare Astral Archmage boots imbued with AetherSpire runes."

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monte Carlo Level 1-40 RPG combat, mana sustain, and economy balance simulator."""
+"""Monte Carlo Level 1-40 RPG combat, 5-slot gear, mastery, and gold economy balance simulator."""
 
 from __future__ import annotations
 
@@ -26,7 +26,8 @@ def load_spell_stats(spell_dir: Path) -> list[dict[str, float | str]]:
         cd_m = re.search(r'cooldown_sec\s*=\s*([0-9.]+)', text)
         mp_m = re.search(r'mana_cost\s*=\s*([0-9.]+)', text)
         rank_m = re.search(r'rank\s*=\s*(\d+)', text)
-        if dmg_m and cd_m and mp_m:
+        deliv_m = re.search(r'delivery\s*=\s*(\d+)', text)
+        if dmg_m and cd_m and mp_m and (not deliv_m or int(deliv_m.group(1)) != 4):
             spells.append({
                 "name": name_m.group(1) if name_m else path.stem,
                 "base_damage": float(dmg_m.group(1)),
@@ -37,24 +38,81 @@ def load_spell_stats(spell_dir: Path) -> list[dict[str, float | str]]:
     return spells
 
 
-def simulate_level_curve(spells: list[dict[str, float | str]], trials: int = 200) -> list[str]:
+def load_item_stats(item_dir: Path) -> list[dict[str, float | int]]:
+    items = []
+    for path in sorted(item_dir.glob("*.tres")):
+        text = path.read_text(encoding="utf-8")
+        slot_m = re.search(r'^slot\s*=\s*(\d+)', text, re.MULTILINE)
+        rar_m = re.search(r'^rarity\s*=\s*(\d+)', text, re.MULTILINE)
+        lvl_m = re.search(r'^level_req\s*=\s*(\d+)', text, re.MULTILINE)
+        sp_m = re.search(r'^spell_power\s*=\s*([0-9.]+)', text, re.MULTILINE)
+        mp_m = re.search(r'^max_mana_bonus\s*=\s*([0-9.]+)', text, re.MULTILINE)
+        reg_m = re.search(r'^mana_regen_bonus\s*=\s*([0-9.]+)', text, re.MULTILINE)
+        crit_m = re.search(r'^crit_chance\s*=\s*([0-9.]+)', text, re.MULTILINE)
+        gold_m = re.search(r'^gold_value\s*=\s*(\d+)', text, re.MULTILINE)
+        if slot_m and lvl_m and sp_m:
+            items.append({
+                "slot": int(slot_m.group(1)),
+                "rarity": int(rar_m.group(1)) if rar_m else 0,
+                "level_req": int(lvl_m.group(1)),
+                "spell_power": float(sp_m.group(1)),
+                "max_mana": float(mp_m.group(1)) if mp_m else 0.0,
+                "mana_regen": float(reg_m.group(1)) if reg_m else 0.0,
+                "crit": float(crit_m.group(1)) if crit_m else 0.0,
+                "gold": int(gold_m.group(1)) if gold_m else 10,
+            })
+    return items
+
+
+def best_equipped_for_level(items: list[dict[str, float | int]], level: int) -> dict[str, float]:
+    max_expected_rarity = 1 if level < 8 else (2 if level < 18 else (3 if level < 30 else 4))
+    totals = {"sp": 0.0, "mana": 0.0, "regen": 0.0, "crit": 0.0, "gold": 0.0}
+    for slot in range(5):
+        eligible = [
+            it for it in items
+            if int(it["slot"]) == slot
+            and int(it["level_req"]) <= level
+            and int(it["rarity"]) <= max_expected_rarity
+        ]
+        if eligible:
+            best = max(eligible, key=lambda x: float(x["spell_power"]))
+            totals["sp"] += float(best["spell_power"])
+            totals["mana"] += float(best["max_mana"])
+            totals["regen"] += float(best["mana_regen"])
+            totals["crit"] += float(best["crit"])
+            totals["gold"] += float(best["gold"])
+    return totals
+
+
+def simulate_level_curve(
+    spells: list[dict[str, float | str]],
+    items: list[dict[str, float | int]],
+    trials: int = 160,
+) -> list[str]:
     rng = random.Random(2026)
     warnings: list[str] = []
 
     prev_xp = -1
+    prev_gear_sp = -1.0
     for level in range(1, 41):
         req_xp = xp_for_level(level)
         if req_xp <= prev_xp:
             warnings.append(f"Non-monotonic XP curve at level {level}: {req_xp} <= {prev_xp}")
         prev_xp = req_xp
 
-        spell_power = 12.0 + (level - 1) * 3.5 + level * 1.45
-        crit_chance = min(0.08 + (level - 1) * 0.004, 0.35)
-        max_mana = 100.0 + (level - 1) * 10.0 + level * 2.5
-        mana_regen = 8.0 + (level - 1) * 0.4 + level * 0.12
+        gear = best_equipped_for_level(items, level)
+        if gear["sp"] + 0.01 < prev_gear_sp:
+            warnings.append(f"Non-monotonic gear SP at level {level}: {gear['sp']:.1f} < {prev_gear_sp:.1f}")
+        prev_gear_sp = gear["sp"]
 
-        # Scaled enemy HP matching ArcaneGolem base (180 HP at Lv 1)
-        enemy_hp = 180.0 + (level - 1) * 42.0 + math.pow(level, 1.35) * 4.5
+        mastery_mult = 1.0 + min(10, level // 4) * 0.08
+        spell_power = (12.0 + (level - 1) * 3.5 + gear["sp"]) * mastery_mult
+        crit_chance = min(0.08 + gear["crit"], 0.65)
+        max_mana = 100.0 + (level - 1) * 10.0 + gear["mana"]
+        mana_regen = 8.0 + (level - 1) * 0.4 + gear["regen"]
+
+        # Scaled enemy HP matching bestiary progression (Lv 1 ~180 -> Lv 40 ~3600)
+        enemy_hp = 180.0 + (level - 1) * 56.0 + math.pow(level, 1.48) * 5.2
         max_rank = 1 if level < 8 else (2 if level < 18 else (3 if level < 30 else 4))
         available_spells = [sp for sp in spells if int(sp["rank"]) <= max_rank] or spells
 
@@ -94,8 +152,8 @@ def simulate_level_curve(spells: list[dict[str, float | str]], trials: int = 200
         avg_ttk = sum(ttk_samples) / len(ttk_samples)
         if level in (1, 10, 20, 30, 40):
             print(
-                f"Lv {level:02d} | XP={req_xp:6d} | SP={spell_power:5.1f} | "
-                f"EnemyHP={enemy_hp:6.1f} | AvgTTK={avg_ttk:4.2f}s"
+                f"Lv {level:02d} | XP={req_xp:6d} | GearSP={gear['sp']:5.1f} | "
+                f"TotalSP={spell_power:5.1f} | EnemyHP={enemy_hp:6.1f} | AvgTTK={avg_ttk:4.2f}s"
             )
         if avg_ttk < 1.2 or avg_ttk > 14.0:
             warnings.append(f"TTK outlier at Lv {level}: {avg_ttk:.2f}s (target 1.2s-14.0s)")
@@ -104,25 +162,28 @@ def simulate_level_curve(spells: list[dict[str, float | str]], trials: int = 200
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Simulate Level 1-40 RPG combat balance.")
+    parser = argparse.ArgumentParser(description="Simulate Level 1-40 RPG combat & gear balance.")
     parser.add_argument("--ci", action="store_true", help="Fail with exit code 1 on outliers.")
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parents[2]
-    spell_dir = repo_root / "game" / "spells" / "data"
-    spells = load_spell_stats(spell_dir)
-    if not spells:
-        print("ERROR: No SpellData .tres files found in game/spells/data", file=sys.stderr)
+    spells = load_spell_stats(repo_root / "game" / "spells" / "data")
+    items = load_item_stats(repo_root / "game" / "rpg" / "data" / "items")
+    if not spells or not items:
+        print("ERROR: Missing SpellData or ItemData .tres catalogs", file=sys.stderr)
         return 1
 
-    print(f"[simulate_progression] Loaded {len(spells)} spells. Running Level 1-40 Monte Carlo...")
-    warnings = simulate_level_curve(spells)
+    print(
+        f"[simulate_progression] Loaded {len(spells)} combat spells & {len(items)} gear items. "
+        "Running Level 1-40 Monte Carlo..."
+    )
+    warnings = simulate_level_curve(spells, items)
     if warnings:
         for w in warnings:
             print(f"BALANCE WARNING: {w}", file=sys.stderr)
         if args.ci:
             return 1
-    print("[simulate_progression] PASS: Level 1-40 curves within target bounds.")
+    print("[simulate_progression] PASS: Level 1-40 combat, gear, and mastery curves within target bounds.")
     return 0
 
 

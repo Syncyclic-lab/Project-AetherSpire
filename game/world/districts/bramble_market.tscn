@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://world/streaming/terrain_chunk_builder.gd" id="1_terr"]
 [ext_resource type="PackedScene" path="res://world/systems/waystone.tscn" id="2_ws"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://world/destruction/wood_crate_prop.tscn" id="5_crate"]
 [ext_resource type="PackedScene" path="res://world/destruction/burnable_vines.tscn" id="6_vines"]
 [ext_resource type="Shader" path="res://shaders/stylized_pbr.gdshader" id="7_pbr"]
+[ext_resource type="PackedScene" path="res://combat/enemies/boss_actor.tscn" id="8_boss"]
+[ext_resource type="Resource" path="res://rpg/data/bosses/boss_bramble_matriarch.tres" id="9_bp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_stall"]
 shader = ExtResource("7_pbr")
@@ -77,3 +79,7 @@ hazard_id = &"bramble_alley_vines"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.5)
 display_name = "Bramble Stalker Construct"
 max_hp = 240.0
+
+[node name="BossBrambleMatriarch" parent="." instance=ExtResource("8_boss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21)
+boss_profile = ExtResource("9_bp")

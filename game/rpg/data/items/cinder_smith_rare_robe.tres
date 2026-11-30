@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/item_data.gd" id="1_id"]
+
+[resource]
+script = ExtResource("1_id")
+id = &"cinder_smith_rare_robe"
+display_name = "Cinder Runesmith Robe"
+slot = 1
+rarity = 2
+level_req = 30
+spell_power = 61.6
+max_health_bonus = 218.7
+max_mana_bonus = 137.9
+mana_regen_bonus = 4.54
+crit_chance = 0.104
+gold_value = 2229
+visual_scene_path = "res://player/wizard_player.tscn"
+primary_color = Color(0.24, 0.48, 0.84, 1)
+accent_color = Color(0.42, 0.84, 1.00, 1)
+description = "Tier Lv 30 Rare Cinder Runesmith robe imbued with AetherSpire runes."

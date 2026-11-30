@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/resources/enemy_profile.gd" id="1_ep"]
+
+[resource]
+script = ExtResource("1_ep")
+id = &"enemy_clockwork_automaton"
+display_name = "Clockwork Automaton"
+family_id = &"clockwork_automaton"
+faction = 2
+school_affinity = 2
+weak_school = 1
+base_level = 12
+max_hp = 420.0
+move_speed = 3.10
+attack_range = 4.20
+attack_damage = 26.0
+telegraph_sec = 0.90
+attack_cooldown_sec = 2.30
+xp_reward = 120
+gold_reward = 60
+primary_color = Color(0.72, 0.56, 0.24, 1)
+accent_color = Color(0.38, 0.88, 1.00, 1)
+scale_factor = 1.10
