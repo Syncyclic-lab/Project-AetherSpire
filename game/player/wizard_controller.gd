@@ -20,6 +20,7 @@ var _dash_dir: Vector3 = Vector3.ZERO
 var _locked_target: DamageableTarget = null
 var _ui_modal_open: bool = false
 var _last_safe_pos: Vector3 = Vector3(0.0, 0.5, 4.0)
+var _cast_fov_punch: float = 0.0
 
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
@@ -206,7 +207,9 @@ func _update_camera_rig(delta: float) -> void:
 
 	_camera_pivot.rotation = Vector3(_pitch, _yaw, 0.0)
 	var base_fov: float = SettingsManager.fov
-	var target_fov: float = maxf(base_fov - 14.0, 46.0) if _is_aiming else base_fov
+	if _cast_fov_punch > 0.0:
+		_cast_fov_punch = maxf(_cast_fov_punch - delta * 18.0, 0.0)
+	var target_fov: float = (maxf(base_fov - 14.0, 46.0) if _is_aiming else base_fov) + _cast_fov_punch
 	var target_arm: float = 3.2 if _is_aiming else 4.6
 	var target_offset: Vector3 = Vector3(0.85, 1.65, 0.0) if _is_aiming else Vector3(0.55, 1.55, 0.0)
 	_camera.fov = lerpf(_camera.fov, target_fov, delta * 10.0)
@@ -238,9 +241,14 @@ func _toggle_lock_on() -> void:
 func _cast(use_secondary: bool) -> void:
 	var origin: Vector3 = _equipment_rig.get_staff_tip_position()
 	var aim_point: Vector3 = _resolve_aim_point()
+	var active_spell: SpellData = _spell_caster.get_active_spell()
 	if _spell_caster.try_cast_active(self, origin, aim_point, use_secondary):
-		if _equipment_rig != null and _equipment_rig.animator != null:
-			_equipment_rig.animator.trigger_cast_or_attack()
+		var school: SpellData.School = active_spell.school if active_spell != null else SpellData.School.PYRE
+		if _equipment_rig != null:
+			if _equipment_rig.animator != null:
+				_equipment_rig.animator.trigger_spell_cast(school)
+			_equipment_rig.trigger_cast_glow(SpellData.get_school_color(school))
+		_cast_fov_punch = 4.5
 		if _ik_rig != null:
 			_ik_rig.trigger_cast_recoil()
 

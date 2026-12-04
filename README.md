@@ -36,7 +36,9 @@ Master **44 unique spells** across four elemental schools (**Pyre**, **Frost**, 
 
 Prime enemies or structures with one element and detonate them with another to trigger **8 elemental combo reactions** (including *Shatter Shock*, *Astral Supernova*, *Thermal Shatter*, and *Arc Overload*). Every spell interacts with the Jolt 3D physics world: blast apart wood crates, collapse stone archways onto foes for tactical crush damage, shatter crystal seals, ignite overgrown vines, and freeze canal crossings.
 
-![Live Spellcasting and Jolt 3D Destruction](docs/screenshots/02_spellcasting_destruction.png)
+![Pyre Ember Bolt — CastPyre & Solar Casting Sigil](docs/screenshots/alpha_03_pyre_spell_cast_action.png)
+
+![Frost Glacier Lance — CastFrost & Glacial Prism Spear](docs/screenshots/alpha_04_frost_spell_cast_action.png)
 
 Open the **Grimoire Codex (`G`)** or radial **Spell Wheel (`R`)** at any time to browse all 44 spells, review combo synergies, and rebind your 4-slot combat hotbar on the fly.
 
@@ -54,7 +56,9 @@ Roam a seamless sky-realm featuring a live **day/night cycle**, scheduled NPCs w
 5. **Cinder Foundry (Lv 26)** — Volcanic rune-forges, towering chimneys, magma hazards, and destructible kiln arches.
 6. **The Shattered Observatory (Lv 34)** — High-altitude astral ruins and the endgame Grand Conduit sanctum.
 
-![Exploring Sunspire Academy](docs/screenshots/rework_01_sunspire_academy.png)
+![Exploring Sunspire Academy — Alpha Baseline](docs/screenshots/alpha_01_sunspire_hero_vista.png)
+
+![Sunspire Academy Valley Panorama](docs/screenshots/alpha_06_sunspire_courtyard_panorama.png)
 
 ![Bramble Market Mushroom Grove and Apothecary Pip](docs/screenshots/rework_02_bramble_market.png)
 
@@ -73,7 +77,7 @@ Customize your wizard live in-game across **4 high-poly storybook lineages** (**
 
 ![Supporting NPCs and Enemies Storybook Cast](docs/screenshots/rework_05_cast_and_npcs.png)
 
-![Skeletal Animation Poses — Idle, Run, Cast & Sporekin Stride](docs/screenshots/rework_07_animation_poses.png)
+![Battle-Witch 5-Pose Skeletal Animation Reel — Idle, Run, Dash, CastPyre & CastFrost](docs/screenshots/alpha_05_animation_reel_sheet.png)
 
 ---
 

@@ -169,6 +169,9 @@ func _build_ambiance(district_root: Node3D) -> void:
 	# 9. Biome-specific drifting ambient particles
 	_spawn_ambient_particles(cfg)
 
+	if district_id == &"sunspire_academy":
+		SunspireAlphaStage.enhance_sunspire(district_root)
+
 
 func _find_terrain(node: Node) -> TerrainChunkBuilder:
 	if node is TerrainChunkBuilder:

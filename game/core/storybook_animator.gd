@@ -61,6 +61,32 @@ func trigger_cast_or_attack() -> void:
 		_anim_player.seek(0.0, true)
 
 
+func trigger_spell_cast(school: int) -> void:
+	var target_anim: StringName = &"Cast"
+	var duration: float = 0.58
+	var rate: float = 1.05
+	if school == SpellData.School.PYRE:
+		target_anim = &"CastPyre"
+		duration = 0.72
+		rate = 1.0
+	elif school == SpellData.School.FROST:
+		target_anim = &"CastFrost"
+		duration = 0.78
+		rate = 1.0
+
+	if _anim_player != null and not _anim_player.has_animation(target_anim):
+		target_anim = &"Cast"
+		duration = 0.58
+		rate = 1.05
+
+	_cast_timer = duration
+	if _anim_player != null and _anim_player.has_animation(target_anim):
+		_current_anim = target_anim
+		_anim_player.speed_scale = rate
+		_anim_player.play(target_anim, 0.06)
+		_anim_player.seek(0.0, true)
+
+
 func trigger_hit_react() -> void:
 	_hit_timer = 0.36
 	if _anim_player != null and _anim_player.has_animation(&"HitReact") and not _is_defeated:

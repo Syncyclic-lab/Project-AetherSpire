@@ -488,25 +488,30 @@ def build_sporekin(pal: dict) -> list:
 
 
 # =============================================================================
-# LINEAGE 2: HIGH-POLY IRONCLAD BATTLE-WITCH WITH BROOM-GLAIVE (~52k tris)
+# LINEAGE 2: HIGH-POLY IRONCLAD BATTLE-WITCH WITH BROOM-GLAIVE (~58k tris)
 # =============================================================================
 def build_battlewitch(pal: dict) -> list:
     objs = []
 
-    # 1. Sculpted Anatomical Armored Legs & Heeled Leather Travel Boots
-    # Left leg: contoured steel greave, winged knee cop, tapered leather breeches
-    objs.append(box("BW_BootSole_L", (-0.15, 0.05, 0.02), (0.115, 0.25, 0.036), mat=pal["ink_dark"], bevel=0.01))
-    objs.append(box("BW_Boot_L", (-0.15, 0.05, 0.065), (0.11, 0.24, 0.092), mat=pal["leather"], bevel=0.032, smooth=True, subsurf=1))
-    objs.append(swept("BW_Greave_L", [(-0.15, 0.0, 0.08), (-0.15, 0.012, 0.22), (-0.15, 0.018, 0.36), (-0.15, 0.022, 0.49)], [0.062, 0.072, 0.085, 0.080], 22, pal["steel"], subsurf=2, ellip=(0.95, 1.08)))
-    objs.append(sphere("BW_KneeCop_L", (-0.15, 0.078, 0.50), 0.074, scale=(0.98, 0.72, 1.28), mat=pal["steel"]))
-    objs.append(swept("BW_Thigh_L", [(-0.15, 0.0, 0.50), (-0.145, 0.0, 0.70), (-0.13, 0.0, 0.90)], [0.090, 0.106, 0.114], 22, pal["leather"], subsurf=2))
+    # 1. Sculpted Anatomical Armored Legs & Cuffed Leather Riding Boots (aligned to hp_x=0.145)
+    objs.append(box("BW_BootSole_L", (-0.145, 0.05, 0.02), (0.115, 0.25, 0.036), mat=pal["ink_dark"], bevel=0.01))
+    objs.append(box("BW_Boot_L", (-0.145, 0.05, 0.065), (0.11, 0.24, 0.092), mat=pal["leather"], bevel=0.032, smooth=True, subsurf=1))
+    objs.append(torus("BW_BootCuff_L", (-0.145, 0.01, 0.115), 0.072, 0.014, rot=(math.radians(8), 0.0, 0.0), mat=pal["leather"]))
+    objs.append(box("BW_BootBuckle_L", (-0.145, 0.088, 0.115), (0.040, 0.014, 0.032), mat=pal["brass"], bevel=0.004, smooth=True))
+    objs.append(swept("BW_Greave_L", [(-0.145, 0.0, 0.08), (-0.145, 0.012, 0.22), (-0.145, 0.018, 0.36), (-0.145, 0.022, 0.49)], [0.062, 0.072, 0.085, 0.080], 22, pal["steel"], subsurf=2, ellip=(0.95, 1.08)))
+    objs.append(sphere("BW_KneeCop_L", (-0.145, 0.078, 0.50), 0.074, scale=(0.98, 0.72, 1.28), mat=pal["steel"]))
+    objs.append(box("BW_KneeWing_L", (-0.212, 0.042, 0.505), (0.024, 0.076, 0.092), rot=(0.0, math.radians(-14), math.radians(12)), mat=pal["brass"], bevel=0.008, smooth=True))
+    objs.append(swept("BW_Thigh_L", [(-0.145, 0.0, 0.50), (-0.142, 0.0, 0.70), (-0.138, 0.0, 0.90)], [0.090, 0.106, 0.114], 22, pal["leather"], subsurf=2))
+    objs.append(torus("BW_ThighStrap_L", (-0.142, 0.0, 0.70), 0.110, 0.013, mat=pal["leather"]))
+    objs.append(box("BW_ThighPouch_L", (-0.242, 0.025, 0.69), (0.042, 0.072, 0.092), rot=(0.0, 0.0, math.radians(8)), mat=pal["leather"], bevel=0.014, smooth=True))
 
-    # Right leg
-    objs.append(box("BW_BootSole_R", (0.15, 0.04, 0.02), (0.115, 0.24, 0.036), mat=pal["ink_dark"], bevel=0.01))
-    objs.append(box("BW_Boot_R", (0.15, 0.04, 0.065), (0.11, 0.23, 0.092), mat=pal["leather"], bevel=0.032, smooth=True, subsurf=1))
-    objs.append(swept("BW_Leg_R", [(0.15, 0.0, 0.08), (0.145, 0.0, 0.48), (0.14, 0.0, 0.90)], [0.064, 0.086, 0.108], 20, pal["leather"], subsurf=1))
+    objs.append(box("BW_BootSole_R", (0.145, 0.04, 0.02), (0.115, 0.24, 0.036), mat=pal["ink_dark"], bevel=0.01))
+    objs.append(box("BW_Boot_R", (0.145, 0.04, 0.065), (0.11, 0.23, 0.092), mat=pal["leather"], bevel=0.032, smooth=True, subsurf=1))
+    objs.append(torus("BW_BootCuff_R", (0.145, 0.005, 0.34), 0.084, 0.020, rot=(math.radians(6), 0.0, 0.0), mat=pal["leather"]))
+    objs.append(box("BW_BootBuckle_R", (0.145, 0.092, 0.34), (0.042, 0.014, 0.034), mat=pal["brass"], bevel=0.004, smooth=True))
+    objs.append(swept("BW_Leg_R", [(0.145, 0.0, 0.08), (0.145, 0.0, 0.48), (0.142, 0.0, 0.90)], [0.064, 0.086, 0.108], 20, pal["leather"], subsurf=1))
 
-    # 2. High-Poly Asymmetric Pleated Navy Coat (48 segs + Subsurf 2) + Continuous Shaggy Fur Ruff!
+    # 2. High-Poly Asymmetric Layered Navy & Crimson Longcoat + Coat Panels + Shaggy Fur Ruff!
     bm_coat = bmesh.new()
     segs = 48
     coat_rings = []
@@ -528,124 +533,190 @@ def build_battlewitch(pal: dict) -> list:
             bm_coat.faces.new((coat_rings[ri][s], coat_rings[ri + 1][s], coat_rings[ri + 1][s + 1], coat_rings[ri][s + 1]))
     objs.append(finalize("BW_AsymCoat", bm_coat, pal["fabric_navy"], smooth=True, subsurf=2, solidify=0.018, cyl_uv=(0.12, 0.95, 2.0)))
 
-    # Continuous High-Poly Sculpted Shaggy Cream Fur Ruff (replaces beaded spheres!)
+    # Inner crimson-lined under-skirt panel peeking along the lower split edges
+    bm_under = bmesh.new()
+    u_segs = 36
+    u_rings = []
+    for ri, (z, rad) in enumerate([(0.14, 0.385), (0.42, 0.335), (0.72, 0.255), (0.92, 0.188)]):
+        ring = []
+        for s in range(u_segs):
+            frac = s / (u_segs - 1)
+            ang = math.radians(52) - frac * math.radians(212)
+            z_asym = z + (0.28 if (ri == 0 and math.cos(ang) < -0.25) else 0.0)
+            ring.append(bm_under.verts.new((math.cos(ang) * rad * 1.04, math.sin(ang) * rad * 0.90, z_asym)))
+        u_rings.append(ring)
+    for ri in range(len(u_rings) - 1):
+        for s in range(u_segs - 1):
+            bm_under.faces.new((u_rings[ri][s], u_rings[ri + 1][s], u_rings[ri + 1][s + 1], u_rings[ri][s + 1]))
+    objs.append(finalize("BW_CoatUnderLayer", bm_under, pal["fabric_crimson"], smooth=True, subsurf=1, solidify=0.012, cyl_uv=(0.14, 0.92, 2.0)))
+
+    # Sculpted layered coat side & back panels with brass corner trim plates (Skirt.L/R/B)
+    objs.append(swept("BW_CoatPanel_R", [(0.20, 0.04, 0.90), (0.31, 0.02, 0.62), (0.39, -0.02, 0.34)], [0.11, 0.14, 0.16], 12, pal["fabric_navy"], subsurf=1, ellip=(0.24, 1.0)))
+    objs.append(swept("BW_CoatPanel_L", [(-0.20, -0.02, 0.90), (-0.30, -0.04, 0.68), (-0.36, -0.08, 0.48)], [0.10, 0.12, 0.13], 12, pal["fabric_navy"], subsurf=1, ellip=(0.24, 1.0)))
+    objs.append(swept("BW_CoatPanel_B", [(0.0, -0.18, 0.90), (0.0, -0.29, 0.56), (0.0, -0.37, 0.22)], [0.14, 0.20, 0.24], 14, pal["fabric_navy"], subsurf=1, ellip=(1.0, 0.20)))
+    objs.append(box("BW_CoatTrim_R", (0.38, -0.02, 0.33), (0.022, 0.13, 0.048), rot=(0.0, math.radians(-14), 0.0), mat=pal["brass"], bevel=0.005, smooth=True))
+    objs.append(box("BW_CoatTrim_L", (-0.35, -0.08, 0.47), (0.022, 0.11, 0.044), rot=(0.0, math.radians(14), 0.0), mat=pal["brass"], bevel=0.005, smooth=True))
+    objs.append(box("BW_CoatTrim_B", (0.0, -0.37, 0.22), (0.18, 0.024, 0.046), rot=(math.radians(-16), 0.0, 0.0), mat=pal["brass"], bevel=0.005, smooth=True))
+
+    # Continuous High-Poly Sculpted Shaggy Cream Fur Ruff
     fur_ruff = make_shaggy_fur_trim("BW_HemShaggyFur", fur_hem_pts, 0.048, pal["fur_cream"], subsurf=1)
     if fur_ruff is not None:
         objs.append(fur_ruff)
 
-    # Contoured Steel Hip Tasset Plate on Right Hip
-    objs.append(box("BW_HipTasset_R", (0.24, 0.04, 0.72), (0.09, 0.25, 0.23), rot=(0.0, math.radians(-16), 0.0), mat=pal["steel"], bevel=0.025, smooth=True, subsurf=1))
+    # Layered Articulated Steel Hip Tassets on Right Hip (3 overlapping riveted lames)
+    for ti, (tx, tz, tw, trot) in enumerate([(0.225, 0.82, 0.23, -12.0), (0.248, 0.72, 0.24, -18.0), (0.272, 0.62, 0.22, -24.0)]):
+        objs.append(box(f"BW_HipTasset_R{ti + 1}", (tx, 0.03, tz), (0.028, tw, 0.115), rot=(0.0, math.radians(trot), 0.0), mat=pal["steel"], bevel=0.012, smooth=True, subsurf=1))
+        objs.append(sphere(f"BW_HipTassetRivet_R{ti + 1}", (tx + 0.016, 0.08, tz + 0.02), 0.010, mat=pal["brass"], segs=10, rings=8))
 
-    # 3. Contoured Anatomical Steel Breastplate + Raised Sternum Ridge + Gorget
-    objs.append(swept("BW_TorsoGambeson", [(0.0, 0.0, 0.88), (0.0, 0.0, 1.15), (0.0, 0.0, 1.35)], [0.165, 0.198, 0.158], 26, pal["fabric_navy"], subsurf=2))
+    # 3. Sculpted Riveted Steel Corset + Brass Piping + Gorget + Belt & Pouches
+    objs.append(swept("BW_TorsoGambeson", [(0.0, 0.0, 0.88), (0.0, 0.0, 1.14), (0.0, 0.0, 1.35)], [0.162, 0.196, 0.156], 26, pal["fabric_navy"], subsurf=2))
     bm_bp = bmesh.new()
-    bp_segs = 32
+    bp_segs = 36
     bp_rings = []
-    for z, rx, ry, ridge in [(0.95, 0.175, 0.145, 0.012), (1.08, 0.205, 0.175, 0.026), (1.22, 0.215, 0.185, 0.030), (1.33, 0.175, 0.145, 0.014)]:
+    for z, rx, ry, ridge in [(0.93, 0.172, 0.142, 0.012), (1.03, 0.168, 0.138, 0.020), (1.16, 0.208, 0.178, 0.032), (1.28, 0.202, 0.170, 0.026), (1.34, 0.168, 0.140, 0.012)]:
         ring = []
         for s in range(bp_segs):
             ang = 2.0 * math.pi * s / bp_segs
-            # Central sternum ridge on front (+Y)
             sternum = ridge * max(0.0, math.sin(ang) ** 4.0)
-            ring.append(bm_bp.verts.new((math.cos(ang) * rx, math.sin(ang) * ry + sternum, z)))
+            waist_pinch = -0.012 * abs(math.cos(ang * 2.0)) if z < 1.12 else 0.0
+            ring.append(bm_bp.verts.new((math.cos(ang) * (rx + waist_pinch), math.sin(ang) * ry + sternum, z)))
         bp_rings.append(ring)
     for ri in range(len(bp_rings) - 1):
         for s in range(bp_segs):
             ns = (s + 1) % bp_segs
             bm_bp.faces.new((bp_rings[ri][s], bp_rings[ri][ns], bp_rings[ri + 1][ns], bp_rings[ri + 1][s]))
-    objs.append(finalize("BW_SteelBreastplate", bm_bp, pal["steel"], smooth=True, subsurf=2, solidify=0.016, cyl_uv=(0.95, 1.33, 2.0)))
-    objs.append(box("BW_SteelGorget", (0.0, 0.01, 1.35), (0.22, 0.20, 0.12), mat=pal["steel"], bevel=0.032, smooth=True, subsurf=1))
-    objs.append(torus("BW_CollarBrooch", (0.0, 0.145, 1.32), 0.038, 0.011, rot=(math.radians(80), 0.0, 0.0), mat=pal["brass"]))
+    objs.append(finalize("BW_SteelCorset", bm_bp, pal["steel"], smooth=True, subsurf=2, solidify=0.016, cyl_uv=(0.93, 1.34, 2.0)))
 
-    # Belt & Stitched Square Pouches
-    objs.append(torus("BW_Belt", (0.0, 0.0, 0.92), 0.195, 0.038, mat=pal["leather"]))
-    objs.append(box("BW_BeltBuckle", (0.0, 0.215, 0.92), (0.095, 0.036, 0.076), mat=pal["steel"], bevel=0.012, smooth=True))
-    objs.append(box("BW_Pouch_R", (0.19, 0.13, 0.84), (0.12, 0.09, 0.13), rot=(0.0, 0.0, math.radians(-26)), mat=pal["leather"], bevel=0.022, smooth=True, subsurf=1))
-    objs.append(box("BW_Pouch_L", (-0.21, 0.06, 0.84), (0.10, 0.09, 0.12), rot=(0.0, 0.0, math.radians(18)), mat=pal["leather"], bevel=0.022, smooth=True, subsurf=1))
+    # Corset brass piping bands & vertical boning rivets
+    objs.append(torus("BW_CorsetRib_Waist", (0.0, 0.01, 1.03), 0.172, 0.011, mat=pal["brass"]))
+    objs.append(torus("BW_CorsetRib_Upper", (0.0, 0.01, 1.30), 0.184, 0.011, mat=pal["brass"]))
+    for ri, rz in enumerate([0.98, 1.08, 1.18, 1.26]):
+        for side_s, sx in [("L", -0.088), ("R", 0.088)]:
+            ry = 0.155 if rz > 1.10 else 0.140
+            objs.append(sphere(f"BW_CorsetRivet_{side_s}_{ri}", (sx, ry, rz), 0.012, scale=(1.0, 0.65, 1.0), mat=pal["brass"], segs=12, rings=8))
 
-    # 4. Asymmetric Crimson Quilted Right Shoulder Pauldron + Heraldic Crest
-    objs.append(sphere("BW_CrimsonShoulder", (0.20, 0.04, 1.24), 0.148, scale=(1.14, 1.06, 0.94), mat=pal["fabric_crimson"], segs=28, rings=18))
-    objs.append(box("BW_HeraldicCrest", (0.255, 0.125, 1.22), (0.09, 0.036, 0.108), rot=(0.0, math.radians(14), math.radians(-38)), mat=pal["crystal_teal"], bevel=0.012, smooth=True))
-    objs.append(box("BW_HeraldicFrame", (0.25, 0.115, 1.22), (0.112, 0.026, 0.128), rot=(0.0, math.radians(14), math.radians(-38)), mat=pal["brass"], bevel=0.010, smooth=True))
+    objs.append(box("BW_SteelGorget", (0.0, 0.01, 1.355), (0.22, 0.20, 0.115), mat=pal["steel"], bevel=0.032, smooth=True, subsurf=1))
+    objs.append(torus("BW_CollarBrooch", (0.0, 0.145, 1.33), 0.040, 0.011, rot=(math.radians(80), 0.0, 0.0), mat=pal["brass"]))
+    objs.append(sphere("BW_CollarGem", (0.0, 0.158, 1.33), 0.022, scale=(1.0, 0.55, 1.2), mat=pal["glow_teal"]))
 
-    # 5. Articulated Armored Arms + Shaggy Fur Cuffs + 5-Fingered Leather Gloves!
-    r_arm = [(0.22, 0.0, 1.26), (0.31, 0.06, 1.21), (0.36, 0.11, 1.18), (0.35, 0.19, 1.28), (0.34, 0.24, 1.38)]
-    objs.append(swept("BW_Arm_R", r_arm, [0.068, 0.064, 0.062, 0.058, 0.052], 20, pal["steel"], subsurf=2))
-    objs.append(torus("BW_CuffFur_R", (0.35, 0.12, 1.20), 0.072, 0.028, mat=pal["fur_cream"]))
-    objs.extend(make_articulated_hand("BW_Glove_R", Vector((0.34, 0.24, 1.38)), (68.0, -14.0, 14.0), True, False, pal["leather"], pal["leather"], scale_f=0.92))
+    # Wide Leather Belt, Ornate Buckle, Stitched Pouches & Glowing Arcane Belt Vial
+    objs.append(torus("BW_Belt", (0.0, 0.0, 0.915), 0.194, 0.038, mat=pal["leather"]))
+    objs.append(box("BW_BeltBuckle", (0.0, 0.214, 0.915), (0.098, 0.036, 0.078), mat=pal["brass"], bevel=0.012, smooth=True))
+    objs.append(sphere("BW_BeltGem", (0.0, 0.232, 0.915), 0.020, scale=(1.1, 0.45, 1.1), mat=pal["glow_amber"]))
+    objs.append(box("BW_Pouch_R", (0.185, 0.13, 0.84), (0.115, 0.088, 0.13), rot=(0.0, 0.0, math.radians(-26)), mat=pal["leather"], bevel=0.022, smooth=True, subsurf=1))
+    objs.append(box("BW_PouchFlap_R", (0.198, 0.142, 0.875), (0.120, 0.092, 0.050), rot=(0.0, 0.0, math.radians(-26)), mat=pal["leather"], bevel=0.014, smooth=True))
+    objs.append(sphere("BW_PouchClasp_R", (0.215, 0.175, 0.855), 0.013, mat=pal["brass"], segs=10, rings=8))
+    objs.append(box("BW_Pouch_L", (-0.205, 0.06, 0.84), (0.10, 0.088, 0.12), rot=(0.0, 0.0, math.radians(18)), mat=pal["leather"], bevel=0.022, smooth=True, subsurf=1))
+    objs.append(box("BW_PouchFlap_L", (-0.215, 0.066, 0.872), (0.106, 0.092, 0.048), rot=(0.0, 0.0, math.radians(18)), mat=pal["leather"], bevel=0.014, smooth=True))
+    objs.append(sphere("BW_BeltVial_L", (-0.135, 0.195, 0.835), 0.028, scale=(0.85, 0.85, 1.35), mat=pal["glow_teal"], segs=14, rings=10))
+    objs.append(swept("BW_BeltVialCap_L", [(-0.135, 0.195, 0.865), (-0.135, 0.195, 0.895)], [0.014, 0.016], 10, pal["brass"], subsurf=0))
 
-    l_arm = [(-0.22, 0.0, 1.26), (-0.29, 0.04, 1.17), (-0.34, 0.08, 1.08), (-0.35, 0.14, 0.99), (-0.36, 0.18, 0.92)]
-    objs.append(swept("BW_Arm_L", l_arm, [0.068, 0.064, 0.062, 0.056, 0.050], 20, pal["steel"], subsurf=2))
-    objs.append(torus("BW_CuffFur_L", (-0.33, 0.09, 1.10), 0.072, 0.028, mat=pal["fur_cream"]))
-    objs.extend(make_articulated_hand("BW_Glove_L", Vector((-0.36, 0.18, 0.92)), (14.0, 18.0, 16.0), False, True, pal["leather"], pal["leather"], scale_f=0.92))
+    # 4. Layered Steel Pauldrons + Crimson Quilted Shoulder Mantle + Glowing Arcane Brooch Gem
+    objs.append(box("BW_Pauldron_R1", (0.235, 0.0, 1.245), (0.13, 0.19, 0.088), rot=(0.0, math.radians(22), 0.0), mat=pal["steel"], bevel=0.024, smooth=True, subsurf=1))
+    objs.append(box("BW_Pauldron_R2", (0.268, 0.0, 1.185), (0.11, 0.17, 0.072), rot=(0.0, math.radians(32), 0.0), mat=pal["steel"], bevel=0.020, smooth=True, subsurf=1))
+    objs.append(sphere("BW_CrimsonShoulder_R", (0.205, 0.035, 1.255), 0.146, scale=(1.14, 1.06, 0.92), mat=pal["fabric_crimson"], segs=28, rings=18))
+    objs.append(box("BW_ShoulderBroochFrame_R", (0.258, 0.132, 1.245), (0.094, 0.030, 0.112), rot=(0.0, math.radians(14), math.radians(-38)), mat=pal["brass"], bevel=0.010, smooth=True))
+    objs.append(sphere("BW_ShoulderBroochGem_R", (0.270, 0.145, 1.245), 0.036, scale=(1.15, 0.55, 1.35), rot=(0.0, math.radians(14), math.radians(-38)), mat=pal["glow_teal"], segs=18, rings=12))
 
-    # 6. Mysterious Shadowed Face & High-Poly Oversized Crooked Witch Hat (56 segs + Subsurf 2!)
+    objs.append(box("BW_Pauldron_L1", (-0.228, 0.0, 1.250), (0.12, 0.18, 0.084), rot=(0.0, math.radians(-22), 0.0), mat=pal["steel"], bevel=0.024, smooth=True, subsurf=1))
+    objs.append(box("BW_Pauldron_L2", (-0.262, 0.0, 1.190), (0.10, 0.16, 0.068), rot=(0.0, math.radians(-32), 0.0), mat=pal["steel"], bevel=0.020, smooth=True, subsurf=1))
+    objs.append(torus("BW_PauldronTrim_L", (-0.232, 0.0, 1.245), 0.088, 0.012, rot=(0.0, math.radians(70), 0.0), mat=pal["fabric_crimson"]))
+
+    # 5. Articulated Armored Arms, Steel Vambraces, Layered Cuffs & 5-Fingered Gloves (Clean A-Pose)
+    r_arm = [(0.215, 0.0, 1.26), (0.26, 0.02, 1.16), (0.295, 0.04, 1.07), (0.32, 0.09, 0.98), (0.34, 0.14, 0.89)]
+    objs.append(swept("BW_Arm_R", r_arm, [0.066, 0.062, 0.058, 0.054, 0.048], 20, pal["fabric_navy"], subsurf=2))
+    objs.append(swept("BW_Vambrace_R", [(0.298, 0.045, 1.06), (0.320, 0.092, 0.98), (0.335, 0.125, 0.92)], [0.066, 0.064, 0.060], 18, pal["steel"], subsurf=1))
+    objs.append(torus("BW_CuffTrim_R", (0.336, 0.130, 0.915), 0.064, 0.014, rot=(math.radians(22), 0.0, 0.0), mat=pal["fabric_crimson"]))
+    objs.append(torus("BW_CuffFur_R", (0.338, 0.135, 0.90), 0.070, 0.024, rot=(math.radians(22), 0.0, 0.0), mat=pal["fur_cream"]))
+    objs.extend(make_articulated_hand("BW_Glove_R", Vector((0.34, 0.14, 0.89)), (-76.0, 0.0, -8.0), True, True, pal["leather"], pal["leather"], scale_f=0.92))
+
+    l_arm = [(-0.215, 0.0, 1.26), (-0.26, 0.02, 1.16), (-0.295, 0.04, 1.07), (-0.32, 0.09, 0.98), (-0.34, 0.14, 0.89)]
+    objs.append(swept("BW_Arm_L", l_arm, [0.066, 0.062, 0.058, 0.054, 0.048], 20, pal["fabric_navy"], subsurf=2))
+    objs.append(swept("BW_Vambrace_L", [(-0.298, 0.045, 1.06), (-0.320, 0.092, 0.98), (-0.335, 0.125, 0.92)], [0.066, 0.064, 0.060], 18, pal["steel"], subsurf=1))
+    objs.append(torus("BW_CuffTrim_L", (-0.336, 0.130, 0.915), 0.064, 0.014, rot=(math.radians(22), 0.0, 0.0), mat=pal["fabric_crimson"]))
+    objs.append(torus("BW_CuffFur_L", (-0.338, 0.135, 0.90), 0.070, 0.024, rot=(math.radians(22), 0.0, 0.0), mat=pal["fur_cream"]))
+    objs.extend(make_articulated_hand("BW_Glove_L", Vector((-0.34, 0.14, 0.89)), (-72.0, 0.0, 8.0), False, False, pal["leather"], pal["leather"], scale_f=0.92))
+
+    # 6. Shadowed Face + Framing Hair Locks + Curved Buckled Witch Hat Brim with Articulated Upper Tip
     objs.append(sphere("BW_Head", (0.0, 0.02, 1.48), 0.135, scale=(0.92, 1.0, 1.08), mat=pal["skin_warm"], segs=28, rings=18))
     objs.append(sphere("BW_HairBack", (0.0, -0.04, 1.44), 0.145, scale=(1.02, 1.05, 1.10), mat=pal["ink_dark"], segs=28, rings=18))
+    objs.append(swept("BW_HairLock_L", [(-0.11, 0.04, 1.50), (-0.125, 0.07, 1.40), (-0.115, 0.09, 1.30)], [0.032, 0.026, 0.010], 12, pal["ink_dark"], subsurf=1))
+    objs.append(swept("BW_HairLock_R", [(0.11, 0.04, 1.50), (0.125, 0.07, 1.40), (0.115, 0.09, 1.30)], [0.032, 0.026, 0.010], 12, pal["ink_dark"], subsurf=1))
     objs.append(box("BW_Smirk", (0.0, 0.145, 1.425), (0.042, 0.012, 0.008), mat=pal["ink_dark"], bevel=0.003, smooth=True))
 
     bm_hat = bmesh.new()
     h_segs = 56
     b_rings = []
-    for rad, z, wamp in [(0.14, 1.56, 0.0), (0.24, 1.54, 0.012), (0.38, 1.515, 0.024), (0.52, 1.50, 0.036), (0.63, 1.525, 0.046)]:
+    rim_pts = []
+    for ri, (rad, z, wamp) in enumerate([(0.14, 1.56, 0.0), (0.24, 1.54, 0.012), (0.38, 1.515, 0.024), (0.52, 1.50, 0.036), (0.63, 1.525, 0.046)]):
         ring = []
         for s in range(h_segs):
             ang = 2.0 * math.pi * s / h_segs
             dip = -0.075 if math.sin(ang) > 0.2 else 0.02
             wave = math.sin(ang * 3.0) * wamp + math.cos(ang * 5.0) * (wamp * 0.25)
-            ring.append(bm_hat.verts.new((math.cos(ang) * rad * 1.12, math.sin(ang) * rad * 1.02, z + dip + wave)))
+            p = Vector((math.cos(ang) * rad * 1.12, math.sin(ang) * rad * 1.02, z + dip + wave))
+            ring.append(bm_hat.verts.new(p))
+            if ri == 4:
+                rim_pts.append(p)
         b_rings.append(ring)
     for ri in range(len(b_rings) - 1):
         for s in range(h_segs):
             ns = (s + 1) % h_segs
             bm_hat.faces.new((b_rings[ri][s], b_rings[ri][ns], b_rings[ri + 1][ns], b_rings[ri + 1][s]))
     objs.append(finalize("BW_HatBrim", bm_hat, pal["fabric_navy"], smooth=True, subsurf=2, solidify=0.020, cyl_uv=(1.44, 1.62, 2.0)))
+    if rim_pts:
+        rim_pts.append(rim_pts[0])
+        objs.append(swept("BW_HatBrimPiping", rim_pts, [0.013] * len(rim_pts), 8, pal["leather"], subsurf=0))
 
-    cone_pts = [(0.0, 0.0, 1.55), (-0.01, -0.01, 1.66), (-0.04, -0.02, 1.78), (-0.11, -0.04, 1.90), (-0.23, -0.06, 1.97), (-0.31, -0.04, 1.91)]
-    objs.append(swept("BW_HatCrown", cone_pts, [0.185, 0.155, 0.118, 0.074, 0.038, 0.008], 28, pal["fabric_navy"], ridges=0.07, subsurf=2))
+    # Continuous sculpted witch hat crown + articulated crooked upper tip (weighted Head -> HatTip)
+    cone_pts = [
+        (0.0, 0.0, 1.55),
+        (-0.01, -0.01, 1.66),
+        (-0.04, -0.02, 1.77),
+        (-0.10, -0.04, 1.89),
+        (-0.21, -0.07, 1.97),
+        (-0.30, -0.05, 1.93),
+        (-0.33, -0.03, 1.86),
+    ]
+    objs.append(swept("BW_HatCrownTip", cone_pts, [0.188, 0.156, 0.118, 0.076, 0.040, 0.018, 0.006], 32, pal["fabric_navy"], ridges=0.06, subsurf=2))
+    objs.append(sphere("BW_HatTipCharm", (-0.33, -0.03, 1.835), 0.018, mat=pal["brass"], segs=12, rings=8))
     objs.append(torus("BW_HatBandCrimson", (0.0, 0.0, 1.60), 0.182, 0.032, mat=pal["fabric_crimson"]))
-    objs.append(sphere("BW_HatGemTeal", (-0.09, 0.185, 1.61), 0.038, scale=(1.1, 0.6, 1.1), mat=pal["crystal_teal"]))
+    objs.append(box("BW_HatBuckle", (-0.088, 0.184, 1.61), (0.088, 0.022, 0.076), rot=(0.0, 0.0, math.radians(24)), mat=pal["brass"], bevel=0.008, smooth=True))
+    objs.append(sphere("BW_HatGemTeal", (-0.092, 0.194, 1.61), 0.030, scale=(1.0, 0.55, 1.2), rot=(0.0, 0.0, math.radians(24)), mat=pal["glow_teal"]))
 
-    # 7. High-Poly Witch's Broom-Glaive: 28 Sculpted Straw Bristle Tufts + Contoured Double-Beveled Glaive Blade!
-    p_bot = Vector((-0.62, 0.34, 0.18))
-    p_hand = Vector((-0.36, 0.20, 0.90))
-    p_top = Vector((0.26, -0.14, 1.98))
-    objs.append(swept("BW_GlaiveShaft", [p_bot + Vector((0.12, -0.06, 0.32)), p_hand, p_top], [0.026, 0.028, 0.032], 18, pal["wood"], ridges=0.10, subsurf=1))
+    # 7. Hero Weapon: Rune-Etched Steel Glaive Spear Blade (Top) + Ember-Wrapped Broom Bristles (Butt)
+    p_hand = Vector((0.35, 0.16, 0.89))
+    u_dir = Vector((0.06, 0.24, 0.97)).normalized()
+    ref_u = u_dir.cross(Vector((0.0, 1.0, 0.0))).normalized()
+    ref_v = u_dir.cross(ref_u).normalized()
 
-    # 28 Individual Curved Tapered Straw Bristle Tufts fanning organically out from twine binding!
-    b_dir = (p_top - p_hand).normalized()
-    ref_u = b_dir.cross(Vector((0.0, 1.0, 0.0))).normalized()
-    ref_v = b_dir.cross(ref_u).normalized()
-    objs.append(swept("BW_BroomCore", [p_top, p_top + b_dir * 0.22, p_top + b_dir * 0.48], [0.042, 0.095, 0.125], 20, pal["straw"], subsurf=1))
-    for ti in range(28):
-        ang = 2.0 * math.pi * ti / 28.0
-        ring_r = 0.045 if ti % 2 == 0 else 0.028
-        fan_r = 0.165 if ti % 2 == 0 else 0.125
-        rad_dir = ref_u * math.cos(ang) + ref_v * math.sin(ang)
-        t0 = p_top + b_dir * 0.04 + rad_dir * ring_r
-        t1 = p_top + b_dir * 0.28 + rad_dir * (fan_r * 0.85)
-        t2 = p_top + b_dir * (0.54 + 0.04 * math.sin(ti * 2.3)) + rad_dir * fan_r
-        objs.append(swept(f"BW_BroomTuft_{ti:02d}", [t0, t1, t2], [0.020, 0.024, 0.008], 8, pal["straw"], subsurf=0))
-    objs.append(torus("BW_BroomTie1", p_top + b_dir * 0.09, 0.076, 0.016, rot=(math.radians(24), math.radians(28), 0.0), mat=pal["leather"]))
-    objs.append(torus("BW_BroomTie2", p_top + b_dir * 0.15, 0.088, 0.014, rot=(math.radians(24), math.radians(28), 0.0), mat=pal["leather"]))
+    p_shaft_bot = p_hand - u_dir * 0.42
+    p_shaft_top = p_hand + u_dir * 0.64
+    objs.append(swept("BW_GlaiveShaft", [p_shaft_bot, p_hand, p_shaft_top], [0.025, 0.027, 0.030], 18, pal["wood"], ridges=0.10, subsurf=1))
+    objs.append(swept("BW_GlaiveGrip", [p_hand - u_dir * 0.11, p_hand + u_dir * 0.11], [0.033, 0.033], 16, pal["leather"], ridges=0.14, subsurf=1))
 
-    # Contoured Double-Beveled Curved Steel Glaive Blade (true diamond cross-section!)
+    # Brass winged socket collar & glowing ember socket ring beneath the glaive spear blade
+    p_guard = p_hand + u_dir * 0.60
+    objs.append(swept("BW_GlaiveSocket", [p_guard - u_dir * 0.05, p_guard + u_dir * 0.05, p_guard + u_dir * 0.11], [0.036, 0.048, 0.032], 16, pal["brass"], subsurf=1))
+    objs.append(box("BW_GlaiveGuard", p_guard, (0.16, 0.034, 0.038), rot=(math.radians(-14), 0.0, 0.0), mat=pal["brass"], bevel=0.008, smooth=True))
+    objs.append(torus("BW_GlaiveSocketGem", p_guard + u_dir * 0.035, 0.046, 0.010, rot=(math.radians(14), 0.0, 0.0), mat=pal["glow_amber"]))
+
+    # Contoured Double-Beveled Curved Steel Glaive Spear Blade (tip reaches ~ (0.42, 0.44, 2.03))
     bm_bl = bmesh.new()
     blade_spine = [
-        (Vector((-0.48, 0.26, 0.50)), 0.030, 0.014),
-        (Vector((-0.55, 0.30, 0.38)), 0.052, 0.016),
-        (Vector((-0.63, 0.35, 0.24)), 0.048, 0.014),
-        (Vector((-0.70, 0.39, 0.12)), 0.028, 0.010),
-        (Vector((-0.75, 0.43, 0.03)), 0.004, 0.003),
+        (p_hand + u_dir * 0.64, 0.034, 0.015),
+        (p_hand + u_dir * 0.78 + ref_v * 0.018, 0.058, 0.017),
+        (p_hand + u_dir * 0.94 + ref_v * 0.022, 0.054, 0.015),
+        (p_hand + u_dir * 1.08 + ref_v * 0.012, 0.032, 0.011),
+        (p_hand + u_dir * 1.18, 0.004, 0.003),
     ]
     bl_rings = []
     for bp, bw, bt in blade_spine:
-        # 4-point diamond blade cross-section (sharp edge front, blunt spine back, ridge left/right)
         bl_rings.append([
-            bm_bl.verts.new(bp + Vector((-bw, bw * 0.5, 0.0))),
-            bm_bl.verts.new(bp + Vector((0.0, 0.0, bt))),
-            bm_bl.verts.new(bp + Vector((bw * 0.45, -bw * 0.25, 0.0))),
-            bm_bl.verts.new(bp + Vector((0.0, 0.0, -bt))),
+            bm_bl.verts.new(bp + ref_v * bw),
+            bm_bl.verts.new(bp + ref_u * bt),
+            bm_bl.verts.new(bp - ref_v * (bw * 0.48)),
+            bm_bl.verts.new(bp - ref_u * bt),
         ])
     for ri in range(len(bl_rings) - 1):
         for s in range(4):
@@ -654,6 +725,36 @@ def build_battlewitch(pal: dict) -> list:
     bm_bl.faces.new(tuple(reversed(bl_rings[0])))
     bm_bl.faces.new(tuple(bl_rings[-1]))
     objs.append(finalize("BW_GlaiveBlade", bm_bl, pal["steel"], smooth=False, subsurf=1))
+
+    # Glowing inlaid rune etchings along the steel glaive blade flat
+    for r_idx, t_pos in enumerate([0.74, 0.86, 0.98]):
+        rp = p_hand + u_dir * t_pos + ref_v * 0.006
+        objs.append(box(f"BW_GlaiveRune_{r_idx}", rp, (0.036, 0.022, 0.034), rot=(math.radians(14), math.radians(45 * (r_idx % 2)), 0.0), mat=pal["glow_amber"], bevel=0.003, smooth=True))
+
+    # Ember-Wrapped Broom Bristles at lower butt end (-u_dir, safely above ground z > 0.13)
+    p_broom = p_hand - u_dir * 0.36
+    b_dir = -u_dir
+    objs.append(swept("BW_BroomCore", [p_broom, p_broom + b_dir * 0.20, p_broom + b_dir * 0.40], [0.040, 0.088, 0.115], 20, pal["straw"], subsurf=1))
+    for ti in range(28):
+        ang = 2.0 * math.pi * ti / 28.0
+        ring_r = 0.042 if ti % 2 == 0 else 0.026
+        fan_r = 0.155 if ti % 2 == 0 else 0.115
+        rad_dir = ref_u * math.cos(ang) + ref_v * math.sin(ang)
+        t0 = p_broom + b_dir * 0.03 + rad_dir * ring_r
+        t1 = p_broom + b_dir * 0.24 + rad_dir * (fan_r * 0.85)
+        t2 = p_broom + b_dir * (0.44 + 0.03 * math.sin(ti * 2.3)) + rad_dir * fan_r
+        objs.append(swept(f"BW_BroomTuft_{ti:02d}", [t0, t1, t2], [0.019, 0.022, 0.007], 8, pal["straw"], subsurf=0))
+        if ti % 5 == 0:
+            objs.append(sphere(f"BW_BroomEmberTip_{ti:02d}", t2, 0.011, mat=pal["glow_amber"], segs=8, rings=6))
+    objs.append(torus("BW_BroomTie1", p_broom + b_dir * 0.06, 0.070, 0.015, rot=(math.radians(14), 0.0, 0.0), mat=pal["leather"]))
+    objs.append(torus("BW_BroomTie2", p_broom + b_dir * 0.12, 0.082, 0.014, rot=(math.radians(14), 0.0, 0.0), mat=pal["brass"]))
+    ember_pts = []
+    for ei in range(20):
+        tf = ei / 19.0
+        ang = tf * math.pi * 4.0
+        rad = 0.072 + tf * 0.035
+        ember_pts.append(p_broom + b_dir * (0.04 + tf * 0.14) + (ref_u * math.cos(ang) + ref_v * math.sin(ang)) * rad)
+    objs.append(swept("BW_BroomEmberWrap", ember_pts, [0.010] * len(ember_pts), 8, pal["glow_amber"], subsurf=0))
 
     return objs
 
@@ -830,30 +931,38 @@ def export_glb(objs: list, out_path: Path, archetype: str = "tall") -> None:
         export_nla_strips=True,
         export_vertex_color="ACTIVE",
     )
-    print(f"[storybook-lineages-hp] Exported RIGGED {out_path.name} ({archetype}, ~{tris} tris, 8 NLA anims)")
+    nla_count = len(arm_obj.animation_data.nla_tracks) if arm_obj.animation_data else 0
+    print(f"[storybook-lineages-hp] Exported RIGGED {out_path.name} ({archetype}, ~{tris} tris, {nla_count} NLA anims)")
 
 
 def main() -> int:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(description="Export v4.5 High-Poly Inked-Storybook Fantasy Lineages.")
     parser.add_argument("--out-dir", required=True)
+    parser.add_argument(
+        "--only",
+        choices=["sporekin", "battlewitch", "owlkin", "clockwork"],
+        default=None,
+        help="Optional single lineage key to export (leaves other lineages untouched).",
+    )
     args = parser.parse_args(argv)
     out_dir = Path(args.out_dir)
 
-    lineages = [
-        ("lineage_sporekin_v4.glb", build_sporekin, "stout"),
-        ("lineage_battlewitch_v4.glb", build_battlewitch, "tall"),
-        ("lineage_owlkin_v4.glb", build_owlkin, "tall"),
-        ("lineage_clockwork_v4.glb", build_clockwork, "tall"),
+    all_lineages = [
+        ("sporekin", "lineage_sporekin_v4.glb", build_sporekin, "stout"),
+        ("battlewitch", "lineage_battlewitch_v4.glb", build_battlewitch, "battlewitch"),
+        ("owlkin", "lineage_owlkin_v4.glb", build_owlkin, "tall"),
+        ("clockwork", "lineage_clockwork_v4.glb", build_clockwork, "tall"),
     ]
+    lineages = [entry for entry in all_lineages if args.only is None or entry[0] == args.only]
 
-    for fn, builder, arch in lineages:
+    for _key, fn, builder, arch in lineages:
         clear_scene()
         pal = init_palette()
         objs = builder(pal)
         export_glb(objs, out_dir / fn, archetype=arch)
 
-    print(f"[storybook-lineages-hp] All {len(lineages)} high-poly lineages exported successfully.")
+    print(f"[storybook-lineages-hp] Exported {len(lineages)} high-poly lineage(s) successfully.")
     return 0
 
 

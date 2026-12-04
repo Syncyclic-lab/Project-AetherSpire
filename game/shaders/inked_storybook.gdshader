@@ -65,17 +65,22 @@ void fragment() {
 	if (use_vertex_color) {
 		base_col *= COLOR.rgb;
 	} else if (use_vertex_ao) {
-		vec3 ao_tint = mix(vec3(0.52, 0.46, 0.50), vec3(1.04, 1.03, 1.00), COLOR.rgb);
+		vec3 ao_tint = mix(vec3(0.48, 0.44, 0.56), vec3(1.04, 1.03, 0.99), COLOR.rgb);
 		base_col *= ao_tint;
 	}
+
+	// Directional sky/ground bounce for storybook warmth vs cool underside depth
+	float sky_up = clamp(world_norm.y * 0.5 + 0.5, 0.0, 1.0);
+	base_col *= mix(vec3(0.94, 0.93, 1.03), vec3(1.03, 1.02, 0.97), sky_up);
 
 	// Subtle cold-press watercolor paper grain
 	float grain = hash21(floor(FRAGCOORD.xy * 0.5)) * 2.0 - 1.0;
 	base_col *= (1.0 + grain * paper_grain_strength);
 
-	// Crisp storybook rim glow on silhouettes
-	float fres = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.2);
-	vec3 rim_emit = rim_color.rgb * smoothstep(0.32, 0.72, fres) * rim_strength * 0.35;
+	// Crisp storybook rim glow weighted toward sky-facing silhouettes
+	float fres = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.1);
+	float up_mask = 0.45 + 0.55 * clamp(world_norm.y, 0.0, 1.0);
+	vec3 rim_emit = rim_color.rgb * smoothstep(0.30, 0.74, fres) * rim_strength * 0.38 * up_mask;
 
 	ALBEDO = base_col;
 	ROUGHNESS = roughness_val;
@@ -84,30 +89,36 @@ void fragment() {
 
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
-	// Crisp 2-step gouache cel ramp with warm lit side and cool-violet shadow
-	float lit_band = smoothstep(-0.08, 0.12, ndl) * 0.74 + smoothstep(0.42, 0.58, ndl) * 0.26;
-	vec3 pigment = mix(shadow_color.rgb * 1.20, vec3(1.03, 1.01, 0.96), lit_band);
+	// 3-zone painterly cel ramp: cool indigo shadow -> warm midtone -> golden sunlit highlight
+	float key_mid = smoothstep(-0.08, 0.14, ndl);
+	float key_hi = smoothstep(0.44, 0.64, ndl);
+	float lit_band = key_mid * 0.72 + key_hi * 0.28;
 
-	// Refined screen-space diagonal pen cross-hatching in deep shadows
+	vec3 cool_shadow = shadow_color.rgb * vec3(1.04, 1.02, 1.24);
+	vec3 warm_sun = vec3(1.07, 1.03, 0.94);
+	vec3 pigment = mix(cool_shadow, warm_sun, lit_band);
+
+	// Refined screen-space diagonal pen cross-hatching confined to shadow bands
 	float d1 = abs(sin((FRAGCOORD.x + FRAGCOORD.y) * hatch_density));
 	float d2 = abs(sin((FRAGCOORD.x - FRAGCOORD.y) * hatch_density));
-	float pen1 = smoothstep(0.18, 0.36, d1);
-	float pen2 = smoothstep(0.20, 0.38, d2);
+	float pen1 = smoothstep(0.16, 0.34, d1);
+	float pen2 = smoothstep(0.18, 0.36, d2);
 
-	float mid_shadow = 1.0 - smoothstep(-0.06, 0.18, ndl);
-	float core_shadow = 1.0 - smoothstep(-0.32, -0.06, ndl);
-	float hatch_mask = mix(1.0, pen1, mid_shadow * hatch_strength);
-	hatch_mask = mix(hatch_mask, pen1 * pen2, core_shadow * hatch_strength * 0.85);
+	float mid_shadow = 1.0 - smoothstep(-0.08, 0.16, ndl);
+	float core_shadow = 1.0 - smoothstep(-0.34, -0.06, ndl);
+	float hatch_mask = mix(1.0, pen1, mid_shadow * hatch_strength * 0.85);
+	hatch_mask = mix(hatch_mask, pen1 * pen2, core_shadow * hatch_strength * 0.80);
 
-	vec3 shaded = ALBEDO * pigment * LIGHT_COLOR * ATTENUATION * 0.88;
-	shaded = mix(ink_color.rgb * 0.72, shaded, hatch_mask);
+	vec3 shaded = ALBEDO * pigment * LIGHT_COLOR * ATTENUATION * 0.90;
+	vec3 ink_wash = shaded * mix(vec3(0.55), ink_color.rgb * 1.65, 0.50);
+	shaded = mix(ink_wash, shaded, hatch_mask);
 	DIFFUSE_LIGHT += shaded;
 
-	// Crisp brushed-steel gouache specular streak when metallic_sheen > 0
+	// Crisp brushed-steel / burnished-brass gouache specular streak
 	if (metallic_sheen > 0.05) {
 		vec3 half_vec = normalize(LIGHT + VIEW);
 		float spec = pow(max(dot(NORMAL, half_vec), 0.0), 28.0);
-		float crisp_spec = smoothstep(0.48, 0.54, spec) * metallic_sheen;
-		SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * crisp_spec * 0.55;
+		float crisp_spec = smoothstep(0.46, 0.54, spec) * metallic_sheen;
+		SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * crisp_spec * 0.62;
 	}
 }

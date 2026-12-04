@@ -163,7 +163,7 @@ func _spawn_ground_sigil(caster: Node3D, spell: SpellData) -> void:
 	root_scene.add_child(sigil)
 	sigil.global_position = caster.global_position + Vector3(0.0, 0.04, 0.0)
 	if sigil.has_method("configure"):
-		sigil.call("configure", SpellData.get_school_color(spell.school), 1.35)
+		sigil.call("configure", SpellData.get_school_color(spell.school), 1.48, int(spell.school))
 
 
 func _execute_delivery(
