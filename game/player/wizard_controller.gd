@@ -19,6 +19,7 @@ var _dash_cd_timer: float = 0.0
 var _dash_dir: Vector3 = Vector3.ZERO
 var _locked_target: DamageableTarget = null
 var _ui_modal_open: bool = false
+var _last_safe_pos: Vector3 = Vector3(0.0, 0.5, 4.0)
 
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
@@ -124,6 +125,11 @@ func _physics_process(delta: float) -> void:
 		_visual_pivot.rotation.y = lerp_angle(_visual_pivot.rotation.y, look_yaw, delta * 16.0)
 
 	move_and_slide()
+	if is_on_floor() and global_position.y > -2.0:
+		_last_safe_pos = global_position
+	elif global_position.y < -10.0:
+		recover_from_void_fall()
+
 	if _equipment_rig != null and _equipment_rig.animator != null:
 		var flat_spd: float = Vector2(velocity.x, velocity.z).length()
 		_equipment_rig.animator.set_locomotion(
@@ -134,6 +140,11 @@ func _physics_process(delta: float) -> void:
 		)
 	if _ik_rig != null:
 		_ik_rig.set_aim_world_target(_resolve_aim_point(), _is_aiming)
+
+
+func recover_from_void_fall() -> void:
+	global_position = _last_safe_pos + Vector3(0.0, 0.5, 0.0)
+	velocity = Vector3.ZERO
 
 
 func _start_dash() -> void:

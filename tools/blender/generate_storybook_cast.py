@@ -453,24 +453,31 @@ def build_void_wraith(pal: dict) -> list:
     return objs
 
 
-def export_glb(objs: list, out_path: Path) -> None:
+def export_glb(objs: list, out_path: Path, archetype: str = "tall") -> None:
+    script_dir = str(Path(__file__).resolve().parent)
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    from storybook_rig_and_anim import rig_and_animate_scene
+
+    arm_obj, char_mesh_obj = rig_and_animate_scene(objs, archetype=archetype)
     bpy.ops.object.select_all(action="DESELECT")
-    tris = 0
-    for obj in objs:
-        obj.select_set(True)
-        if obj.type == "MESH":
-            tris += sum(max(1, len(p.vertices) - 2) for p in obj.data.polygons)
-    bpy.context.view_layer.objects.active = objs[0]
+    arm_obj.select_set(True)
+    char_mesh_obj.select_set(True)
+    bpy.context.view_layer.objects.active = arm_obj
+    tris = sum(max(1, len(p.vertices) - 2) for p in char_mesh_obj.data.polygons)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(
         filepath=str(out_path),
         use_selection=True,
         export_format="GLB",
         export_yup=True,
-        export_apply=True,
+        export_apply=False,
+        export_skins=True,
+        export_animations=True,
+        export_nla_strips=True,
         export_vertex_color="ACTIVE",
     )
-    print(f"[storybook-cast] Exported {out_path.name} ({len(objs)} meshes, ~{tris} tris)")
+    print(f"[storybook-cast] Exported RIGGED {out_path.name} ({archetype}, ~{tris} tris, 8 NLA anims)")
 
 
 def main() -> int:
@@ -481,17 +488,17 @@ def main() -> int:
     out_dir = Path(args.out_dir)
 
     cast = [
-        ("npc_merchant_pip_v4.glb", build_merchant_pip),
-        ("npc_runesmith_korr_v4.glb", build_runesmith_korr),
-        ("enemy_briar_stalker_v4.glb", build_briar_stalker),
-        ("enemy_cinder_sentinel_v4.glb", build_cinder_sentinel),
-        ("enemy_void_wraith_v4.glb", build_void_wraith),
+        ("npc_merchant_pip_v4.glb", build_merchant_pip, "stout"),
+        ("npc_runesmith_korr_v4.glb", build_runesmith_korr, "stout"),
+        ("enemy_briar_stalker_v4.glb", build_briar_stalker, "tall"),
+        ("enemy_cinder_sentinel_v4.glb", build_cinder_sentinel, "tall"),
+        ("enemy_void_wraith_v4.glb", build_void_wraith, "floating"),
     ]
-    for fn, builder in cast:
+    for fn, builder, arch in cast:
         clear_scene()
         pal = init_palette()
         objs = builder(pal)
-        export_glb(objs, out_dir / fn)
+        export_glb(objs, out_dir / fn, archetype=arch)
 
     print(f"[storybook-cast] All {len(cast)} supporting NPC & enemy models exported successfully.")
     return 0

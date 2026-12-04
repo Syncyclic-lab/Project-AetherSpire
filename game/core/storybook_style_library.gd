@@ -117,12 +117,13 @@ static func _upgrade_std_material(
 		col = col * tint_override
 
 	mat.set_shader_parameter(&"albedo_color", col)
-	mat.set_shader_parameter(&"shadow_color", Color(0.30, 0.25, 0.27, 1.0))
-	mat.set_shader_parameter(&"ink_color", Color(0.11, 0.08, 0.08, 1.0))
+	mat.set_shader_parameter(&"shadow_color", Color(0.28, 0.24, 0.30, 1.0))
+	mat.set_shader_parameter(&"ink_color", Color(0.13, 0.10, 0.10, 1.0))
 	mat.set_shader_parameter(&"roughness_val", std.roughness)
-	mat.set_shader_parameter(&"hatch_density", 0.44)
-	mat.set_shader_parameter(&"hatch_strength", 0.50 if not is_glow else 0.0)
-	mat.set_shader_parameter(&"paper_grain_strength", 0.06)
+	mat.set_shader_parameter(&"hatch_density", 0.52)
+	mat.set_shader_parameter(&"hatch_strength", (0.36 if is_character else 0.30) if not is_glow else 0.0)
+	mat.set_shader_parameter(&"paper_grain_strength", 0.05)
+	mat.set_shader_parameter(&"rim_strength", (0.28 if is_character else 0.12) if not is_glow else 0.0)
 	mat.set_shader_parameter(&"use_vertex_ao", not is_glow)
 
 	if mname.contains("steel") or mname.contains("brass"):
@@ -164,6 +165,10 @@ static func _upgrade_std_material(
 		mat.set_shader_parameter(&"albedo_color", Color(0.46, 0.50, 0.64, 1.0))
 	elif mname.contains("planks") or mname.contains("wood"):
 		_bind_tex(mat, base2 + "timber_planks_albedo.png", 0.55, true)
+	elif mname.contains("naturalrock"):
+		_bind_tex(mat, base4 + "gouache_cliff_rock.png", 0.36, true)
+	elif mname.contains("foliagebright"):
+		_bind_tex(mat, base4 + "gouache_grass_meadow.png", 0.52, true)
 	elif mname.contains("stone") or mname.contains("basalt"):
 		_bind_tex(mat, base2 + "carved_stone_albedo.png", 0.40, true)
 	elif mname.contains("plaster"):

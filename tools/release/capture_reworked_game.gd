@@ -213,7 +213,61 @@ func _run_capture() -> void:
 	await _wait_frames(10)
 	await _save_shot(abs_out + "05_cast_and_supporting_npcs.png")
 
-	print("[capture_reworked_game] Saved 6 screenshots to " + abs_out)
+	# --- SHOT 7: Skeletal Animation Pose Verification Sheet (Idle / Run / Jump / Cast) ---
+	studio.queue_free()
+	await _wait_frames(4)
+
+	var anim_studio: Node3D = Node3D.new()
+	anim_studio.name = "AnimPoseStudio"
+	root.add_child(anim_studio)
+
+	var a_env_node: WorldEnvironment = WorldEnvironment.new()
+	a_env_node.environment = env
+	anim_studio.add_child(a_env_node)
+
+	var a_sun: DirectionalLight3D = DirectionalLight3D.new()
+	a_sun.light_color = Color(1.0, 0.96, 0.88)
+	a_sun.light_energy = 1.45
+	a_sun.shadow_enabled = true
+	a_sun.rotation_degrees = Vector3(-36.0, 32.0, 0.0)
+	anim_studio.add_child(a_sun)
+
+	var a_floor: MeshInstance3D = MeshInstance3D.new()
+	a_floor.mesh = plane
+	a_floor.material_override = floor_mat
+	anim_studio.add_child(a_floor)
+
+	var pose_specs: Array = [
+		["res://assets/prototypes/v4/lineage_battlewitch_v4.glb", "Idle", 0.4, -3.6, 0.0, PI + 0.30],
+		["res://assets/prototypes/v4/lineage_battlewitch_v4.glb", "Run", 0.05, -1.2, 0.0, PI + 0.72],
+		["res://assets/prototypes/v4/lineage_battlewitch_v4.glb", "Cast", 0.30, 1.2, 0.0, PI + 0.42],
+		["res://assets/prototypes/v4/lineage_sporekin_v4.glb", "Run", 0.05, 3.6, 0.0, PI - 0.65],
+	]
+	for spec: Array in pose_specs:
+		var ps: PackedScene = load(str(spec[0])) as PackedScene
+		if ps != null:
+			var inst: Node3D = ps.instantiate() as Node3D
+			inst.position = Vector3(float(spec[3]), float(spec[4]), 0.0)
+			inst.rotation.y = float(spec[5])
+			anim_studio.add_child(inst)
+			if style_script != null:
+				style_script.call("apply_inked_style", inst, true, Color.WHITE)
+			var ap: AnimationPlayer = inst.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if ap != null and ap.has_animation(StringName(str(spec[1]))):
+				ap.play(StringName(str(spec[1])))
+				ap.seek(float(spec[2]), true)
+				ap.pause()
+
+	var anim_cam: Camera3D = Camera3D.new()
+	anim_cam.fov = 38.0
+	anim_studio.add_child(anim_cam)
+	anim_cam.current = true
+	anim_cam.look_at_from_position(Vector3(0.0, 1.75, 9.2), Vector3(0.0, 1.15, 0.0), Vector3.UP)
+
+	await _wait_frames(10)
+	await _save_shot(abs_out + "07_animation_poses_sheet.png")
+
+	print("[capture_reworked_game] Saved 7 screenshots to " + abs_out)
 	quit(0)
 
 

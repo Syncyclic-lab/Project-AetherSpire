@@ -44,13 +44,14 @@ def make_mat(name: str, rgba: tuple[float, float, float, float], roughness: floa
 def init_palette() -> dict[str, object]:
     return {
         "bark": make_mat("Mat_V4_Wood", (0.34, 0.24, 0.16, 1.0), 0.90),
-        "foliage_sage": make_mat("Mat_V4_MushroomCap", (0.82, 0.92, 0.72, 1.0), 0.90),
-        "foliage_deep": make_mat("Mat_V4_FabricTeal", (0.76, 0.90, 0.78, 1.0), 0.90),
+        "foliage_sage": make_mat("Mat_V4_FoliageBright", (0.76, 0.88, 0.56, 1.0), 0.90),
+        "foliage_deep": make_mat("Mat_V4_FoliageBright", (0.58, 0.76, 0.48, 1.0), 0.90),
         "mush_cap": make_mat("Mat_V4_MushroomCap", (0.98, 0.98, 0.92, 1.0), 0.86),
         "mush_stalk": make_mat("Mat_V4_FurCream", (0.86, 0.82, 0.70, 1.0), 0.88),
         "mush_gill": make_mat("Mat_V4_MushroomGill", (0.26, 0.18, 0.14, 1.0), 0.92),
         "stone": make_mat("Mat_V4_Stone", (0.76, 0.74, 0.70, 1.0), 0.86),
-        "cliff_dark": make_mat("Mat_V4_StoneDark", (0.50, 0.48, 0.52, 1.0), 0.88),
+        "natural_rock": make_mat("Mat_V4_NaturalRock", (0.84, 0.82, 0.78, 1.0), 0.90),
+        "cliff_dark": make_mat("Mat_V4_NaturalRock", (0.64, 0.62, 0.64, 1.0), 0.90),
         "iron": make_mat("Mat_V4_Steel", (0.32, 0.34, 0.38, 1.0), 0.42),
         "brass": make_mat("Mat_V4_Brass", (0.78, 0.62, 0.30, 1.0), 0.36),
         "glow_amber": make_mat("Mat_V4_GlowAmber", (1.0, 0.80, 0.38, 1.0), 0.2, emission=(1.0, 0.78, 0.34, 1.0), emission_strength=2.4),
@@ -169,52 +170,82 @@ def box(name: str, loc, size, rot=(0.0, 0.0, 0.0), mat=None, bevel: float = 0.04
     return obj
 
 
-# 1. GNARLED FANTASY TREE
+def faceted_crag(name: str, loc, radius: float, scale=(1.0, 1.0, 1.0), mat=None, seed_off: float = 0.0):
+    """Angular faceted storybook rock crag with flat-ish planes & stratified steps (NOT a round sphere)."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=radius)
+    for v in bm.verts:
+        nx, ny, nz = v.co.x / max(radius, 0.01), v.co.y / max(radius, 0.01), v.co.z / max(radius, 0.01)
+        # Flatten top slightly for terraced cliff feel and chisel angular ledges
+        strata = 0.18 * math.sin(nz * 7.5 + seed_off) + 0.14 * math.cos(nx * 4.2 - ny * 3.8 + seed_off)
+        step_z = min(v.co.z, radius * 0.72)
+        d = 1.0 + strata
+        v.co = Vector((v.co.x * scale[0] * d, v.co.y * scale[1] * d, step_z * scale[2] * (0.94 + 0.10 * strata))) + Vector(loc)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    for p in obj.data.polygons:
+        p.use_smooth = False  # Crisp painterly rock facets!
+    bake_vertex_ao(obj)
+    return obj
+
+
+# 1. GNARLED FANTASY TREE (Multi-cluster ruffled storybook foliage, NOT 3 smooth balloons!)
 def build_gnarled_tree(pal: dict) -> list:
     objs = []
-    # Twisted trunk + 4 flaring roots
-    objs.append(swept("Tree_Trunk", [(0.0, 0.0, 0.0), (0.18, 0.08, 1.4), (-0.12, 0.16, 2.8), (0.08, -0.05, 4.2)], [0.68, 0.44, 0.34, 0.22], 16, pal["bark"], ridges=0.16, subsurf=1))
-    for ri in range(4):
-        ang = ri * math.pi * 0.5 + 0.3
-        objs.append(swept(f"Tree_Root_{ri}", [(math.cos(ang) * 0.3, math.sin(ang) * 0.3, 0.65), (math.cos(ang) * 0.95, math.sin(ang) * 0.95, 0.22), (math.cos(ang) * 1.45, math.sin(ang) * 1.45, -0.05)], [0.24, 0.16, 0.06], 10, pal["bark"], subsurf=1))
-    # 4 Branching Boughs + Clustered Painterly Foliage Canopy Puffs
+    objs.append(swept("Tree_Trunk", [(0.0, 0.0, -0.2), (0.20, 0.08, 1.4), (-0.14, 0.16, 2.8), (0.08, -0.05, 4.3)], [0.74, 0.44, 0.32, 0.20], 16, pal["bark"], ridges=0.18, subsurf=1))
+    for ri in range(5):
+        ang = ri * (2.0 * math.pi / 5.0) + 0.25
+        objs.append(swept(f"Tree_Root_{ri}", [(math.cos(ang) * 0.32, math.sin(ang) * 0.32, 0.72), (math.cos(ang) * 1.05, math.sin(ang) * 1.05, 0.20), (math.cos(ang) * 1.60, math.sin(ang) * 1.60, -0.18)], [0.24, 0.15, 0.06], 10, pal["bark"], subsurf=1))
     boughs = [
-        ((0.0, 0.0, 3.4), (1.4, 0.8, 4.8), (2.2, 1.1, 5.4), 1.45),
-        ((0.0, 0.0, 3.6), (-1.5, 0.6, 5.0), (-2.1, 0.9, 5.6), 1.40),
-        ((0.0, 0.0, 3.8), (0.3, -1.5, 5.1), (0.5, -2.1, 5.7), 1.35),
-        ((0.0, 0.0, 4.0), (-0.4, -0.3, 5.4), (0.1, 0.2, 6.2), 1.70),
+        ((0.0, 0.0, 3.3), (1.45, 0.85, 4.7), (2.35, 1.15, 5.25), 1.05),
+        ((0.0, 0.0, 3.5), (-1.55, 0.65, 4.9), (-2.25, 0.95, 5.45), 1.02),
+        ((0.0, 0.0, 3.7), (0.35, -1.55, 5.0), (0.55, -2.25, 5.55), 0.98),
+        ((0.0, 0.0, 3.8), (-0.75, -1.25, 4.8), (-1.45, -1.65, 5.15), 0.92),
+        ((0.0, 0.0, 4.0), (-0.30, 0.20, 5.4), (0.12, 0.22, 6.25), 1.18),
     ]
     for bi, (p0, p1, p2, r_leaf) in enumerate(boughs):
-        objs.append(swept(f"Tree_Bough_{bi}", [p0, p1, p2], [0.20, 0.14, 0.07], 10, pal["bark"], subsurf=1))
-        mat_l = pal["foliage_sage"] if bi % 2 == 0 else pal["foliage_deep"]
-        objs.append(sculpted_blob(f"Tree_Canopy_{bi}_A", p2, r_leaf, scale=(1.15, 1.08, 0.78), wobble=0.18, mat=mat_l, subsurf=1))
-        objs.append(sculpted_blob(f"Tree_Canopy_{bi}_B", (p2[0] * 0.7, p2[1] * 0.7, p2[2] + 0.55), r_leaf * 0.76, scale=(1.05, 1.0, 0.82), wobble=0.16, mat=pal["foliage_sage"], subsurf=1))
+        objs.append(swept(f"Tree_Bough_{bi}", [p0, p1, p2], [0.20, 0.13, 0.06], 10, pal["bark"], subsurf=1))
+        # 4 overlapping ruffled foliage tufts per bough (20 clusters total!)
+        offsets = [
+            (0.0, 0.0, 0.15, 1.0, pal["foliage_sage"]),
+            (0.62, 0.38, -0.10, 0.74, pal["foliage_deep"]),
+            (-0.56, 0.42, 0.22, 0.68, pal["foliage_sage"]),
+            (0.10, -0.58, 0.32, 0.72, pal["foliage_deep"]),
+        ]
+        for oi, (ox, oy, oz, sc, mat_l) in enumerate(offsets):
+            objs.append(sculpted_blob(f"Tree_Canopy_{bi}_{oi}", (p2[0] + ox, p2[1] + oy, p2[2] + oz), r_leaf * sc, scale=(1.18, 1.08, 0.76), wobble=0.22, mat=mat_l, subsurf=1))
     return objs
 
 
 # 2. GIANT GLOW MUSHROOM CLUSTER
 def build_giant_mushroom_cluster(pal: dict) -> list:
     objs = []
-    objs.append(sculpted_blob("Mush_BaseRock", (0.0, 0.0, 0.35), 1.35, scale=(1.3, 1.1, 0.45), wobble=0.18, mat=pal["cliff_dark"], subsurf=1))
-    # Tall curving giant toadstool
-    objs.append(swept("Mush_MainStalk", [(0.0, 0.0, 0.2), (0.25, 0.10, 1.8), (-0.10, 0.22, 3.5)], [0.42, 0.30, 0.24], 16, pal["mush_stalk"], subsurf=1))
-    objs.append(sculpted_blob("Mush_MainCap", (-0.10, 0.22, 3.75), 1.75, scale=(1.15, 1.05, 0.42), wobble=0.12, mat=pal["mush_cap"], subsurf=1))
+    objs.append(faceted_crag("Mush_BaseRock", (0.0, 0.0, 0.25), 1.35, scale=(1.3, 1.1, 0.45), mat=pal["natural_rock"], seed_off=1.2))
+    objs.append(swept("Mush_MainStalk", [(0.0, 0.0, 0.15), (0.25, 0.10, 1.8), (-0.10, 0.22, 3.5)], [0.42, 0.30, 0.24], 16, pal["mush_stalk"], subsurf=1))
+    objs.append(sculpted_blob("Mush_MainCap", (-0.10, 0.22, 3.75), 1.75, scale=(1.15, 1.05, 0.42), wobble=0.14, mat=pal["mush_cap"], subsurf=1))
     objs.append(sculpted_blob("Mush_MainGill", (-0.10, 0.22, 3.48), 1.42, scale=(1.08, 1.0, 0.16), wobble=0.06, mat=pal["mush_gill"], subsurf=0))
-    # 3 Smaller Glowing Forest Caps around base
     for si, (sx, sy, sh, sr, gm) in enumerate([(1.05, 0.55, 1.35, 0.58, pal["glow_teal"]), (-0.95, 0.65, 1.15, 0.48, pal["glow_amber"]), (0.35, -0.95, 0.95, 0.42, pal["glow_teal"])]):
-        objs.append(swept(f"Mush_SubStalk_{si}", [(sx * 0.6, sy * 0.6, 0.2), (sx, sy, sh)], [0.14, 0.09], 12, pal["mush_stalk"], subsurf=1))
+        objs.append(swept(f"Mush_SubStalk_{si}", [(sx * 0.6, sy * 0.6, 0.15), (sx, sy, sh)], [0.14, 0.09], 12, pal["mush_stalk"], subsurf=1))
         objs.append(sculpted_blob(f"Mush_SubCap_{si}", (sx, sy, sh + 0.12), sr, scale=(1.1, 1.05, 0.48), wobble=0.10, mat=gm, subsurf=1))
     return objs
 
 
-# 3. MOSSY BOULDER CLIFF OUTCROP
+# 3. MOSSY BOULDER CLIFF OUTCROP (Angular faceted natural rock crags, NO brick spheres!)
 def build_mossy_boulder_cliff(pal: dict) -> list:
     objs = []
-    objs.append(sculpted_blob("Cliff_Core", (0.0, 0.0, 1.6), 2.4, scale=(1.35, 0.95, 0.92), wobble=0.22, mat=pal["cliff_dark"], subsurf=1))
-    objs.append(sculpted_blob("Cliff_ShoulderL", (-2.1, 0.4, 0.95), 1.45, scale=(1.15, 1.0, 0.78), wobble=0.20, mat=pal["stone"], subsurf=1))
-    objs.append(sculpted_blob("Cliff_ShoulderR", (2.0, -0.3, 1.10), 1.55, scale=(1.1, 0.95, 0.85), wobble=0.20, mat=pal["stone"], subsurf=1))
-    # Lush mossy grassy cap on top of cliff
-    objs.append(sculpted_blob("Cliff_MossTop", (0.0, 0.0, 3.25), 1.85, scale=(1.30, 0.90, 0.28), wobble=0.16, mat=pal["foliage_sage"], subsurf=1))
+    objs.append(faceted_crag("Cliff_Core", (0.0, 0.0, 1.6), 2.55, scale=(1.35, 0.95, 1.15), mat=pal["cliff_dark"], seed_off=0.4))
+    objs.append(faceted_crag("Cliff_ShoulderL", (-2.25, 0.45, 0.95), 1.65, scale=(1.20, 1.05, 0.88), mat=pal["natural_rock"], seed_off=2.1))
+    objs.append(faceted_crag("Cliff_ShoulderR", (2.15, -0.35, 1.15), 1.75, scale=(1.15, 0.95, 0.96), mat=pal["natural_rock"], seed_off=3.8))
+    objs.append(faceted_crag("Cliff_BaseSpur", (0.45, 1.45, 0.55), 1.15, scale=(1.25, 0.90, 0.62), mat=pal["natural_rock"], seed_off=5.1))
+    # Overhanging terraced mossy turf & foliage shrubs on top
+    objs.append(sculpted_blob("Cliff_MossTop", (0.0, 0.0, 3.65), 1.95, scale=(1.32, 0.94, 0.24), wobble=0.18, mat=pal["foliage_sage"], subsurf=1))
+    objs.append(sculpted_blob("Cliff_ShrubL", (-1.65, 0.35, 2.25), 0.92, scale=(1.15, 1.0, 0.52), wobble=0.22, mat=pal["foliage_deep"], subsurf=1))
+    objs.append(sculpted_blob("Cliff_ShrubR", (1.60, -0.20, 2.55), 0.85, scale=(1.10, 0.95, 0.50), wobble=0.22, mat=pal["foliage_sage"], subsurf=1))
     return objs
 
 
@@ -230,19 +261,24 @@ def build_storybook_lamp_post(pal: dict) -> list:
     return objs
 
 
-# 5. FLOATING SKY ISLAND (Iconic AetherSpire Horizon Vista!)
+# 5. FLOATING SKY ISLAND (Craggy natural rock spire + crystal + meadow + miniature trees & ruin arch)
 def build_floating_sky_island(pal: dict) -> list:
     objs = []
-    # Craggy inverted conical rock underside
-    objs.append(swept("Island_RockCone", [(0.0, 0.0, -5.8), (0.4, -0.3, -3.2), (-0.2, 0.2, -1.2), (0.0, 0.0, 0.0)], [0.45, 1.85, 3.4, 4.4], 14, pal["cliff_dark"], ridges=0.22, subsurf=1))
-    # Lush grassy top meadow plateau
-    objs.append(sculpted_blob("Island_GrassTop", (0.0, 0.0, 0.45), 4.2, scale=(1.12, 1.02, 0.28), wobble=0.10, mat=pal["foliage_sage"], subsurf=1))
-    # Glowing arcane anchor crystal underneath
-    objs.append(sculpted_blob("Island_CrystalCore", (0.0, 0.0, -6.2), 0.72, scale=(0.65, 0.65, 1.65), wobble=0.05, mat=pal["glow_teal"], subsurf=0))
-    # 3 Miniature Gnarled Trees perched on top of the sky island!
-    for ti, (tx, ty, ts) in enumerate([(-1.4, 0.8, 1.0), (1.6, -0.6, 0.85), (0.2, 1.5, 0.72)]):
-        objs.append(swept(f"Island_TreeTrunk_{ti}", [(tx, ty, 0.8), (tx + 0.15, ty, 2.2 * ts + 0.8)], [0.24 * ts, 0.12 * ts], 10, pal["bark"], subsurf=1))
-        objs.append(sculpted_blob(f"Island_TreeCanopy_{ti}", (tx + 0.15, ty, 2.5 * ts + 0.9), 1.15 * ts, scale=(1.1, 1.0, 0.85), wobble=0.16, mat=pal["foliage_deep"] if ti == 1 else pal["foliage_sage"], subsurf=1))
+    # Jagged tapered natural rock spire underside (NOT bricks!)
+    objs.append(swept("Island_RockCone", [(0.0, 0.0, -6.2), (0.45, -0.35, -3.4), (-0.25, 0.25, -1.2), (0.0, 0.0, 0.0)], [0.35, 1.75, 3.35, 4.55], 10, pal["natural_rock"], ridges=0.28, subsurf=0))
+    objs.append(faceted_crag("Island_SideCragL", (-2.6, 0.5, -1.4), 1.65, scale=(1.1, 1.0, 1.2), mat=pal["cliff_dark"], seed_off=1.7))
+    objs.append(faceted_crag("Island_SideCragR", (2.4, -0.7, -1.8), 1.50, scale=(1.0, 1.1, 1.3), mat=pal["cliff_dark"], seed_off=4.2))
+    objs.append(sculpted_blob("Island_GrassTop", (0.0, 0.0, 0.45), 4.35, scale=(1.12, 1.04, 0.26), wobble=0.14, mat=pal["foliage_sage"], subsurf=1))
+    objs.append(sculpted_blob("Island_CrystalCore", (0.0, 0.0, -6.6), 0.72, scale=(0.65, 0.65, 1.65), wobble=0.05, mat=pal["glow_teal"], subsurf=0))
+    # Tiny stone ruin arch perched on the island
+    objs.append(box("Island_RuinPillarL", (-0.85, -0.9, 1.55), (0.42, 0.42, 1.8), mat=pal["stone"], bevel=0.04))
+    objs.append(box("Island_RuinPillarR", (0.85, -0.9, 1.55), (0.42, 0.42, 1.8), mat=pal["stone"], bevel=0.04))
+    objs.append(box("Island_RuinLintel", (0.0, -0.9, 2.55), (2.25, 0.48, 0.36), mat=pal["stone"], bevel=0.04))
+    # 3 Miniature multi-puff gnarled trees
+    for ti, (tx, ty, ts) in enumerate([(-1.55, 0.95, 1.0), (1.75, -0.35, 0.88), (0.25, 1.65, 0.74)]):
+        objs.append(swept(f"Island_TreeTrunk_{ti}", [(tx, ty, 0.75), (tx + 0.18, ty, 2.2 * ts + 0.75)], [0.22 * ts, 0.11 * ts], 10, pal["bark"], subsurf=1))
+        objs.append(sculpted_blob(f"Island_TreeCanopy_{ti}_A", (tx + 0.18, ty, 2.4 * ts + 0.85), 1.05 * ts, scale=(1.15, 1.05, 0.82), wobble=0.20, mat=pal["foliage_deep"] if ti == 1 else pal["foliage_sage"], subsurf=1))
+        objs.append(sculpted_blob(f"Island_TreeCanopy_{ti}_B", (tx - 0.25, ty + 0.25, 2.7 * ts + 0.95), 0.75 * ts, scale=(1.1, 1.0, 0.85), wobble=0.20, mat=pal["foliage_sage"], subsurf=1))
     return objs
 
 

@@ -12,6 +12,7 @@ var is_defeated: bool = false
 var _knockback_velocity: Vector3 = Vector3.ZERO
 var _respawn_timer: float = 0.0
 var _flash_timer: float = 0.0
+var _target_animator: StorybookAnimator = null
 
 @onready var status_component: StatusComponent = _ensure_status_component()
 @onready var _mesh_root: Node3D = get_node_or_null("VisualRoot") as Node3D
@@ -23,7 +24,35 @@ func _ready() -> void:
 	collision_layer = 4 # Layer 3: Enemy
 	collision_mask = 1 | 2 | 4 | 16 | 32
 	add_to_group(&"damageable_targets")
+	_mount_default_storybook_construct()
 	_update_label()
+
+
+func _mount_default_storybook_construct() -> void:
+	# Subclasses (EnemyActor/BossActor) mount their own tailored storybook models
+	if get_script() != preload("res://combat/damageable_target.gd"):
+		return
+	if _mesh_root == null:
+		return
+	for child: Node in _mesh_root.get_children():
+		if child is Node3D and child.name != "StorybookConstructModel":
+			(child as Node3D).visible = false
+	var glb_path: String = "res://assets/characters/enemy_cinder_sentinel_v4.glb"
+	if display_name.to_lower().contains("bramble") or display_name.to_lower().contains("briar"):
+		glb_path = "res://assets/characters/enemy_briar_stalker_v4.glb"
+	var packed: PackedScene = load(glb_path) as PackedScene
+	if packed == null:
+		return
+	var model: Node3D = packed.instantiate() as Node3D
+	if model == null:
+		return
+	model.name = "StorybookConstructModel"
+	_mesh_root.add_child(model)
+	StorybookStyleLibrary.apply_inked_style(model, true, Color.WHITE)
+	_target_animator = StorybookAnimator.new()
+	_target_animator.name = "TargetStorybookAnimator"
+	add_child(_target_animator)
+	_target_animator.bind_model(model)
 
 
 func _physics_process(delta: float) -> void:
@@ -92,6 +121,8 @@ func _apply_damage(
 	_flash_timer = 0.12
 	if _mesh_root != null:
 		_mesh_root.scale = Vector3(1.08, 0.92, 1.08)
+	if _target_animator != null:
+		_target_animator.trigger_hit_react()
 
 	if is_inside_tree():
 		EventBus.entity_damaged.emit(self, amount, school, is_crit)
@@ -106,6 +137,8 @@ func _on_defeated() -> void:
 	is_defeated = true
 	_respawn_timer = respawn_delay_sec
 	status_component.clear_statuses()
+	if _target_animator != null:
+		_target_animator.set_defeated(true)
 	if is_inside_tree():
 		GameState.add_xp(xp_reward)
 	if _mesh_root != null:
@@ -119,6 +152,8 @@ func _respawn() -> void:
 	current_hp = max_hp
 	_knockback_velocity = Vector3.ZERO
 	collision_layer = 4
+	if _target_animator != null:
+		_target_animator.set_defeated(false)
 	if _mesh_root != null:
 		_mesh_root.visible = true
 		_mesh_root.scale = Vector3.ONE

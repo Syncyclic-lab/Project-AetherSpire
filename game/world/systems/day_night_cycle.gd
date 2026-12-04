@@ -47,6 +47,8 @@ func apply_atmosphere(hour_24: float) -> void:
 
 	var sun: DirectionalLight3D = get_node_or_null(sun_light_path) as DirectionalLight3D
 	if sun != null:
+		sun.shadow_normal_bias = 1.4
+		sun.directional_shadow_blend_splits = true
 		var sun_angle: float = ((hour_24 - 6.0) / 24.0) * TAU
 		sun.rotation.x = -sin(sun_angle) * 1.15 - 0.28
 		sun.rotation.y = cos(sun_angle) * 0.65
@@ -91,12 +93,12 @@ func apply_atmosphere(hour_24: float) -> void:
 				ambient_col = Color(0.84, 0.74, 0.66)
 				ambient_energy = 0.68
 			&"day":
-				top_col = Color(0.24, 0.48, 0.78)
-				horizon_col = Color(0.84, 0.86, 0.82)
-				ground_col = Color(0.36, 0.38, 0.30)
-				fog_density = 0.0032
-				ambient_col = Color(0.86, 0.84, 0.78)
-				ambient_energy = 0.74
+				top_col = Color(0.20, 0.48, 0.84)
+				horizon_col = Color(0.86, 0.87, 0.80)
+				ground_col = Color(0.36, 0.40, 0.30)
+				fog_density = 0.0028
+				ambient_col = Color(0.86, 0.85, 0.80)
+				ambient_energy = 0.76
 			&"twilight":
 				top_col = Color(0.22, 0.22, 0.46)
 				horizon_col = Color(0.86, 0.62, 0.54)

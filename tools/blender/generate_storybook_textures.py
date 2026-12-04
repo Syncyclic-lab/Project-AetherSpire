@@ -148,30 +148,105 @@ def make_leather_worn(out_path: Path) -> None:
 
 
 def make_cobble_storybook(out_path: Path) -> None:
+    """Muted warm parchment-sandstone & dove-grey storybook flagstones (no loud rainbow bricks)."""
     rng = random.Random(123)
-    img = Image.new("RGB", (SIZE, SIZE), (108, 104, 92))  # Warm dusty mortar
+    img = gouache_wash((122, 114, 102), seed=124, blotch_amp=8)  # Soft warm sepia mortar
     draw = ImageDraw.Draw(img)
-    rows = 8
+    palette = [
+        (184, 174, 154),  # Warm sandstone
+        (172, 166, 154),  # Parchment stone
+        (164, 160, 152),  # Dove-grey flagstone
+        (188, 176, 150),  # Soft ochre-tan
+        (152, 160, 140),  # Subtle mossy stone
+    ]
+    rows = 7
     rh = SIZE // rows
     for r in range(rows):
         y0 = r * rh
-        cols = 6 if r % 2 == 0 else 5
+        cols = 5 if r % 2 == 0 else 4
         cw = SIZE / cols
         off = (cw * 0.5) if r % 2 == 1 else 0.0
         for c in range(-1, cols + 1):
-            x0 = int(c * cw + off) + rng.randint(-6, 6)
-            x1 = int((c + 1) * cw + off) + rng.randint(-6, 6)
-            if x1 - x0 < 28:
+            x0 = int(c * cw + off) + rng.randint(-8, 8)
+            x1 = int((c + 1) * cw + off) + rng.randint(-8, 8)
+            if x1 - x0 < 36:
                 continue
-            # Muted warm parchment-stone & mossy-sage storybook palette (ZERO neon!)
-            mossy = rng.random() < 0.22
-            br = (146 if mossy else 174) + rng.randint(-14, 14)
-            bg = (160 if mossy else 166) + rng.randint(-12, 12)
-            bb = (122 if mossy else 150) + rng.randint(-12, 12)
-            rect = [x0 + 7, y0 + 7, x1 - 7, y0 + rh - 7]
-            draw.rounded_rectangle(rect, radius=18, fill=(br - 24, bg - 24, bb - 24), outline=(58, 50, 48), width=4)
-            draw.rounded_rectangle([rect[0] + 6, rect[1] + 5, rect[2] - 8, rect[3] - 9], radius=14, fill=(br, bg, bb))
+            base = palette[rng.randint(0, len(palette) - 1)]
+            d = rng.randint(-8, 8)
+            br = max(0, min(255, base[0] + d))
+            bg = max(0, min(255, base[1] + d))
+            bb = max(0, min(255, base[2] + d))
+            rect = [x0 + 6, y0 + 6, x1 - 6, y0 + rh - 6]
+            draw.rounded_rectangle(rect, radius=20, fill=(br - 16, bg - 16, bb - 16), outline=(96, 86, 78), width=3)
+            draw.rounded_rectangle([rect[0] + 6, rect[1] + 5, rect[2] - 7, rect[3] - 8], radius=16, fill=(br, bg, bb))
+            # Subtle mossy corner tuft on occasional stones
+            if rng.random() < 0.18:
+                mx = rect[0] + rng.randint(4, 18)
+                my = rect[3] - rng.randint(6, 18)
+                draw.ellipse([mx - 10, my - 7, mx + 10, my + 7], fill=(124, 144, 98))
+    img = img.filter(ImageFilter.GaussianBlur(radius=1.0))
+    arr = np.asarray(img, dtype=np.float32)
+    np_rng = np.random.default_rng(125)
+    arr = np.clip(arr + np_rng.normal(0.0, 3.8, arr.shape), 0, 255).astype(np.uint8)
+    Image.fromarray(arr, mode="RGB").save(out_path)
+
+
+def make_grass_meadow(out_path: Path) -> None:
+    """Lush hand-painted gouache meadow grass with soft brush strokes & subtle wildflowers."""
+    img = gouache_wash((116, 144, 88), seed=211, blotch_amp=16)
+    draw = ImageDraw.Draw(img)
+    rng = random.Random(212)
+    # Soft curved gouache grass tufts
+    for _ in range(720):
+        x = rng.randint(0, SIZE)
+        y = rng.randint(0, SIZE)
+        h = rng.randint(18, 44)
+        lean = rng.randint(-12, 12)
+        col = rng.choice([(92, 124, 70), (132, 160, 96), (106, 136, 78), (146, 170, 104)])
+        draw.line([(x, y), (x + lean, y - h)], fill=col, width=rng.randint(3, 6))
+    # Subtle tiny cream & golden wildflower flecks
+    for _ in range(95):
+        fx = rng.randint(12, SIZE - 12)
+        fy = rng.randint(12, SIZE - 12)
+        fcol = rng.choice([(236, 228, 194), (228, 198, 118), (218, 226, 206)])
+        r = rng.randint(3, 6)
+        draw.ellipse([fx - r, fy - r, fx + r, fy + r], fill=fcol)
     img = img.filter(ImageFilter.GaussianBlur(radius=0.8))
+    img.save(out_path)
+
+
+def make_cliff_rock(out_path: Path) -> None:
+    """Stratified natural storybook cliff rock with lichen & sepia fracture lines (NO brick grid)."""
+    img = gouache_wash((128, 124, 118), seed=311, blotch_amp=16)
+    draw = ImageDraw.Draw(img)
+    rng = random.Random(312)
+    # Organic stratified rock bands
+    for _ in range(42):
+        y = rng.randint(0, SIZE)
+        pts = []
+        for x in range(0, SIZE + 64, 64):
+            pts.append((x, y + rng.randint(-22, 22)))
+        col = rng.choice([(104, 100, 96), (146, 140, 132), (114, 112, 108)])
+        draw.line(pts, fill=col, width=rng.randint(10, 26))
+    # Soft lichen & moss patches
+    for _ in range(38):
+        cx = rng.randint(0, SIZE)
+        cy = rng.randint(0, SIZE)
+        rx = rng.randint(24, 72)
+        ry = rng.randint(14, 42)
+        draw.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(118, 134, 96))
+    img = img.filter(ImageFilter.GaussianBlur(radius=2.4))
+    draw = ImageDraw.Draw(img)
+    # Delicate hand-inked rock fracture creases
+    for _ in range(28):
+        x = rng.randint(0, SIZE)
+        y = rng.randint(0, SIZE)
+        pts = [(x, y)]
+        for _seg in range(4):
+            x += rng.randint(-70, 90)
+            y += rng.randint(-35, 35)
+            pts.append((x, y))
+        draw.line(pts, fill=(76, 70, 66), width=3)
     img.save(out_path)
 
 
@@ -190,7 +265,9 @@ def main() -> int:
     make_linen_wraps(out_dir / "gouache_linen_wraps.png")
     make_leather_worn(out_dir / "gouache_leather_worn.png")
     make_cobble_storybook(out_dir / "gouache_cobble_storybook.png")
-    print(f"[storybook-textures] Generated 10 1024x1024 gouache textures in {out_dir}")
+    make_grass_meadow(out_dir / "gouache_grass_meadow.png")
+    make_cliff_rock(out_dir / "gouache_cliff_rock.png")
+    print(f"[storybook-textures] Generated 12 1024x1024 gouache textures in {out_dir}")
     return 0
 
 

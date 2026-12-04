@@ -73,6 +73,8 @@ Customize your wizard live in-game across **4 high-poly storybook lineages** (**
 
 ![Supporting NPCs and Enemies Storybook Cast](docs/screenshots/rework_05_cast_and_npcs.png)
 
+![Skeletal Animation Poses — Idle, Run, Cast & Sporekin Stride](docs/screenshots/rework_07_animation_poses.png)
+
 ---
 
 ### 4. Level 1–40 Progression, 126 Visible Gear Pieces, Mastery Trees & Boss Hunts
@@ -112,7 +114,7 @@ powershell -ExecutionPolicy Bypass -File tools\release\build_release.ps1
 
 ### Open in Godot 4.7.2 & Run Automated Verification
 - **Play in Editor:** Open `game/project.godot` in Godot 4.7.2 and press **F5**.
-- **Godot Import & GUT Unit Tests (34 tests / 650 assertions):**
+- **Godot Import & GUT Unit Tests (35 tests / 755 assertions):**
   ```powershell
   .\.agents\skills\godot-verify\scripts\verify.ps1
   ```
