@@ -15,6 +15,10 @@ func _ready() -> void:
 	respawn_delay_sec = -1.0 # Bosses do not auto-respawn immediately
 	super._ready()
 	add_to_group(&"bosses")
+	var vis: Node3D = get_node_or_null("VisualRoot") as Node3D
+	if vis != null:
+		var boss_scale: float = maxf(vis.scale.x, 1.55)
+		vis.scale = Vector3.ONE * boss_scale
 
 
 func get_effective_attack_damage() -> float:

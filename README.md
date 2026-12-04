@@ -1,6 +1,6 @@
 # Project AetherSpire
 
-**A third-person open-world wizard action-RPG** set across six floating sky-districts, combining multi-school elemental spellcasting, physics-driven environment destruction, and a branching 3-Act story campaign — built with Godot 4.7.2 & JoltPhysics3D and playable as a standalone single-file `.exe`.
+**A third-person open-world wizard action-RPG** rendered in a **hand-inked cross-hatched storybook gouache** art style across six sculpted, vertically layered floating sky-districts — featuring **4 playable wizard lineages** (`Ironclad Battle-Witch`, `Sporekin Mage-Knight`, `Owlfolk Lantern Arcanist`, `Clockwork Alchemist`) with live **Gouache Dye** customization, multi-school elemental spellcasting, physics-driven environment destruction, and a branching 3-Act story campaign — built with Godot 4.7.2 & JoltPhysics3D and playable as a standalone single-file `.exe`.
 
 ![Project AetherSpire Title Screen](docs/screenshots/01_title_screen.png)
 
@@ -54,7 +54,13 @@ Roam a seamless sky-realm featuring a live **day/night cycle**, scheduled NPCs w
 5. **Cinder Foundry (Lv 26)** — Volcanic rune-forges, towering chimneys, magma hazards, and destructible kiln arches.
 6. **The Shattered Observatory (Lv 34)** — High-altitude astral ruins and the endgame Grand Conduit sanctum.
 
-![Exploring Sunspire Academy](docs/screenshots/03_open_world_exploration.png)
+![Exploring Sunspire Academy](docs/screenshots/rework_01_sunspire_academy.png)
+
+![Bramble Market Mushroom Grove and Apothecary Pip](docs/screenshots/rework_02_bramble_market.png)
+
+![Cinder Foundry Twilight Embers and Runesmith Korr](docs/screenshots/rework_03_cinder_foundry.png)
+
+![The Shattered Observatory Floating Sky-Islands](docs/screenshots/rework_04_shattered_observatory.png)
 
 Attune to district **Waystones** and open the **Waystone Fast-Travel Map (`M`)** to jump between discovered districts at any time.
 
@@ -62,10 +68,17 @@ Attune to district **Waystones** and open the **Waystone Fast-Travel Map (`M`)**
 
 ---
 
-### 3. Level 1–40 Progression, 126 Visible Gear Pieces, Mastery Trees & Boss Hunts
-Collect and equip **126 gear pieces** across **5 visible wizard slots** (`Hat`, `Robe`, `Staff`, `Boots`, `Mantle`) and **5 rarities** (`Common` → `Mythic`) that dynamically update your wizard's silhouette and stats. Invest level-up points into **4 School Mastery Trees** inside the **Character Sheet (`C`)**, hunt **12 enemy families** with elemental affinities, and defeat **5 multi-phase bosses** with destructible arenas and guaranteed Mythic drops.
+### 3. Playable Lineages, Supporting Cast & Storybook Art Style
+Customize your wizard live in-game across **4 high-poly storybook lineages** (**Ironclad Battle-Witch**, **Sporekin Mage-Knight**, **Owlfolk Lantern Arcanist**, and **Clockwork Alchemist**) paired with **5 matte Gouache Dye palettes**, procedural multi-part animations (`StorybookAnimator`), and a full cast of hand-inked supporting NPCs, enemies, and bosses (**Apothecary Pip**, **Runesmith Korr**, **Briar Stalker**, **Cinder Sentinel**, and **Void Wraith / Archon Malakor**).
 
-![Wizard Character Sheet, Loot Inventory, and Mastery Trees](docs/screenshots/05_character_sheet_gear.png)
+![Supporting NPCs and Enemies Storybook Cast](docs/screenshots/rework_05_cast_and_npcs.png)
+
+---
+
+### 4. Level 1–40 Progression, 126 Visible Gear Pieces, Mastery Trees & Boss Hunts
+Collect and equip **126 gear pieces** across **5 visible wizard slots** (`Hat`, `Robe`, `Staff`, `Boots`, `Mantle`) and **5 rarities** (`Common` → `Mythic`) that dynamically update your wizard's silhouette and stats. Switch lineages, cycle gouache dyes, and invest level-up points into **4 School Mastery Trees** inside the **Character Sheet (`C`)**, hunt **12 enemy families** with elemental affinities, and defeat **5 multi-phase bosses** with destructible arenas and guaranteed Mythic drops.
+
+![Wizard Character Sheet, Lineages, Gouache Dyes & Mastery Trees](docs/screenshots/rework_06_customization_ui.png)
 
 ---
 
@@ -99,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File tools\release\build_release.ps1
 
 ### Open in Godot 4.7.2 & Run Automated Verification
 - **Play in Editor:** Open `game/project.godot` in Godot 4.7.2 and press **F5**.
-- **Godot Import & GUT Unit Tests (30 tests / 625 assertions):**
+- **Godot Import & GUT Unit Tests (34 tests / 650 assertions):**
   ```powershell
   .\.agents\skills\godot-verify\scripts\verify.ps1
   ```
@@ -109,9 +122,10 @@ powershell -ExecutionPolicy Bypass -File tools\release\build_release.ps1
   python tools/balance/validate_dialogues.py
   python tools/balance/simulate_progression.py --ci
   ```
-- **Regenerate Live README Screenshots:**
+- **Regenerate Live README & Reworked Screenshots:**
   ```powershell
   godot --path game --script ..\tools\release\capture_readme_screenshots.gd
+  godot --path game --script ..\tools\release\capture_reworked_game.gd
   ```
 
 ---

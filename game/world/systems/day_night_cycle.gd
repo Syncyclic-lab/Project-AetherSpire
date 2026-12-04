@@ -48,36 +48,78 @@ func apply_atmosphere(hour_24: float) -> void:
 	var sun: DirectionalLight3D = get_node_or_null(sun_light_path) as DirectionalLight3D
 	if sun != null:
 		var sun_angle: float = ((hour_24 - 6.0) / 24.0) * TAU
-		sun.rotation.x = -sin(sun_angle) * 1.15 - 0.25
+		sun.rotation.x = -sin(sun_angle) * 1.15 - 0.28
 		sun.rotation.y = cos(sun_angle) * 0.65
 		match phase:
 			&"dawn":
-				sun.light_color = Color(1.0, 0.78, 0.58)
-				sun.light_energy = 1.2
+				sun.light_color = Color(1.0, 0.84, 0.66)
+				sun.light_energy = 1.25
 			&"day":
-				sun.light_color = Color(1.0, 0.96, 0.86)
-				sun.light_energy = 1.6
+				sun.light_color = Color(1.0, 0.95, 0.86)
+				sun.light_energy = 1.50
 			&"twilight":
-				sun.light_color = Color(1.0, 0.82, 0.65)
-				sun.light_energy = 1.35
+				sun.light_color = Color(1.0, 0.82, 0.62)
+				sun.light_energy = 1.32
 			_:
-				sun.light_color = Color(0.55, 0.68, 1.0)
-				sun.light_energy = 0.65
+				sun.light_color = Color(0.68, 0.76, 0.94)
+				sun.light_energy = 0.78
 
 	var env_node: WorldEnvironment = get_node_or_null(world_env_path) as WorldEnvironment
-	if env_node != null and env_node.environment != null and env_node.environment.sky != null:
-		var sky_mat: ProceduralSkyMaterial = env_node.environment.sky.sky_material as ProceduralSkyMaterial
-		if sky_mat != null:
-			match phase:
-				&"dawn":
-					sky_mat.sky_top_color = Color(0.24, 0.28, 0.58)
-					sky_mat.sky_horizon_color = Color(0.95, 0.64, 0.52)
-				&"day":
-					sky_mat.sky_top_color = Color(0.24, 0.48, 0.88)
-					sky_mat.sky_horizon_color = Color(0.68, 0.84, 0.98)
-				&"twilight":
-					sky_mat.sky_top_color = Color(0.18, 0.16, 0.42)
-					sky_mat.sky_horizon_color = Color(0.76, 0.56, 0.72)
-				_:
-					sky_mat.sky_top_color = Color(0.05, 0.06, 0.16)
-					sky_mat.sky_horizon_color = Color(0.16, 0.14, 0.34)
+	if env_node != null and env_node.environment != null:
+		var env: Environment = env_node.environment
+		env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+		env.tonemap_exposure = 0.96
+		env.glow_enabled = true
+		env.glow_hdr_threshold = 1.75
+		env.glow_intensity = 0.55
+		env.glow_bloom = 0.14
+		env.fog_enabled = true
+
+		var horizon_col: Color = Color(0.86, 0.72, 0.64)
+		var top_col: Color = Color(0.32, 0.36, 0.52)
+		var ground_col: Color = Color(0.28, 0.25, 0.24)
+		var fog_density: float = 0.0052
+		var ambient_col: Color = Color(0.76, 0.72, 0.68)
+		var ambient_energy: float = 0.68
+
+		match phase:
+			&"dawn":
+				top_col = Color(0.34, 0.40, 0.58)
+				horizon_col = Color(0.94, 0.74, 0.58)
+				ground_col = Color(0.32, 0.28, 0.26)
+				fog_density = 0.0055
+				ambient_col = Color(0.84, 0.74, 0.66)
+				ambient_energy = 0.68
+			&"day":
+				top_col = Color(0.24, 0.48, 0.78)
+				horizon_col = Color(0.84, 0.86, 0.82)
+				ground_col = Color(0.36, 0.38, 0.30)
+				fog_density = 0.0032
+				ambient_col = Color(0.86, 0.84, 0.78)
+				ambient_energy = 0.74
+			&"twilight":
+				top_col = Color(0.22, 0.22, 0.46)
+				horizon_col = Color(0.86, 0.62, 0.54)
+				ground_col = Color(0.24, 0.20, 0.24)
+				fog_density = 0.0040
+				ambient_col = Color(0.74, 0.64, 0.66)
+				ambient_energy = 0.64
+			_:
+				top_col = Color(0.10, 0.12, 0.24)
+				horizon_col = Color(0.26, 0.24, 0.38)
+				ground_col = Color(0.12, 0.11, 0.16)
+				fog_density = 0.0065
+				ambient_col = Color(0.46, 0.50, 0.68)
+				ambient_energy = 0.54
+
+		env.fog_light_color = horizon_col
+		env.fog_density = fog_density
+		env.ambient_light_color = ambient_col
+		env.ambient_light_energy = ambient_energy
+
+		if env.sky != null and env.sky.sky_material is ProceduralSkyMaterial:
+			var sky_mat: ProceduralSkyMaterial = env.sky.sky_material as ProceduralSkyMaterial
+			sky_mat.sky_top_color = top_col
+			sky_mat.sky_horizon_color = horizon_col
+			sky_mat.ground_horizon_color = horizon_col.lerp(ground_col, 0.45)
+			sky_mat.ground_bottom_color = ground_col

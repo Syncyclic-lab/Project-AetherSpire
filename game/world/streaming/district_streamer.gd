@@ -93,6 +93,7 @@ func _mount_district_scene(district_id: StringName, packed: PackedScene) -> Node
 	add_child(instance)
 	active_district_node = instance
 	active_district_id = district_id
+	DistrictAmbianceDecorator.decorate_district(instance, district_id)
 
 	var data: DistrictData = get_district_data(district_id)
 	GameState.current_district = district_id

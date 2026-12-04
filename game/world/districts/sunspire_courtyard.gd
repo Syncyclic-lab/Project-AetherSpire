@@ -9,6 +9,7 @@ const STARTER_ITEM_PATHS: Array[String] = [
 
 func _ready() -> void:
 	GameState.current_district = &"sunspire_academy"
+	DistrictAmbianceDecorator.decorate_district(self, &"sunspire_academy")
 	EventBus.district_entered.emit(&"sunspire_academy")
 	for path: String in STARTER_ITEM_PATHS:
 		var item: ItemData = load(path) as ItemData

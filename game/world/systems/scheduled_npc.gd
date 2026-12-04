@@ -15,6 +15,7 @@ var current_activity: StringName = &"studying"
 var _home_origin: Vector3 = Vector3.ZERO
 var _target_position: Vector3 = Vector3.ZERO
 var _player_in_range: bool = false
+var _animator: StorybookAnimator = null
 
 @onready var _label: Label3D = get_node_or_null("NameLabel3D") as Label3D
 @onready var _robe_mesh: MeshInstance3D = get_node_or_null("RobeMesh") as MeshInstance3D
@@ -27,6 +28,7 @@ func _ready() -> void:
 	_home_origin = global_position
 	_target_position = _home_origin
 	_apply_robe_color()
+	_mount_storybook_npc_model()
 	if _talk_area != null:
 		_talk_area.body_entered.connect(_on_talk_entered)
 		_talk_area.body_exited.connect(_on_talk_exited)
@@ -35,6 +37,40 @@ func _ready() -> void:
 		GameState.world_time_hour,
 		DayNightCycle.get_phase_name(GameState.world_time_hour)
 	)
+
+
+func _mount_storybook_npc_model() -> void:
+	for legacy_name: String in ["RobeMesh", "HeadMesh", "HatMesh", "BodyMesh"]:
+		var legacy: Node3D = get_node_or_null(legacy_name) as Node3D
+		if legacy != null:
+			legacy.visible = false
+
+	var nid: String = String(npc_id).to_lower()
+	var model_path: String = "res://assets/prototypes/v4/lineage_owlkin_v4.glb"
+	if nid.contains("merchant") or nid.contains("pip") or nid.contains("tessa"):
+		model_path = "res://assets/characters/npc_merchant_pip_v4.glb"
+	elif nid.contains("korr") or nid.contains("cog") or nid.contains("smith") or nid.contains("artificer"):
+		model_path = "res://assets/characters/npc_runesmith_korr_v4.glb"
+	elif nid.contains("orin") or nid.contains("vael") or nid.contains("astronomer"):
+		model_path = "res://assets/prototypes/v4/lineage_clockwork_v4.glb"
+	elif nid.contains("keeper") or nid.contains("lyra") or nid.contains("bramble"):
+		model_path = "res://assets/prototypes/v4/lineage_sporekin_v4.glb"
+
+	var packed: PackedScene = load(model_path) as PackedScene
+	if packed == null:
+		return
+	var inst: Node3D = packed.instantiate() as Node3D
+	if inst == null:
+		return
+	inst.name = "StorybookModelRoot"
+	add_child(inst)
+	var subtle_tint: Color = Color.WHITE.lerp(robe_color.lightened(0.45), 0.25)
+	StorybookStyleLibrary.apply_inked_style(inst, true, subtle_tint)
+
+	_animator = StorybookAnimator.new()
+	_animator.name = "StorybookAnimator"
+	add_child(_animator)
+	_animator.bind_model(inst)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -70,6 +106,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+	if _animator != null:
+		var spd: float = Vector2(velocity.x, velocity.z).length()
+		_animator.set_locomotion(spd, false, is_on_floor(), false)
+		_animator.set_npc_activity(current_activity)
 
 
 func _on_time_of_day_changed(_hour_24: float, phase_name: StringName) -> void:

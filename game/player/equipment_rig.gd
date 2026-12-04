@@ -8,6 +8,9 @@ extends Node3D
 @export var mantle_slot_path: NodePath = ^"VisualPivot/MantleSlot"
 @export var staff_tip_path: NodePath = ^"VisualPivot/StaffSlot/StaffTip"
 
+var animator: StorybookAnimator = null
+var _model_root: Node3D = null
+
 var _hat_mat: StandardMaterial3D
 var _robe_mat: StandardMaterial3D
 var _staff_mat: StandardMaterial3D
@@ -17,16 +20,56 @@ var _crystal_mat: StandardMaterial3D
 
 
 func _ready() -> void:
-	_setup_materials()
+	_setup_legacy_materials()
+	animator = StorybookAnimator.new()
+	animator.name = "StorybookAnimator"
+	add_child(animator)
 	EventBus.equipment_changed.connect(_on_equipment_changed)
+	EventBus.appearance_changed.connect(_on_appearance_changed)
+	rebuild_character_model()
 	refresh_all_slots()
 
 
 func get_staff_tip_position() -> Vector3:
+	var pivot: Node3D = get_node_or_null("VisualPivot") as Node3D
+	if pivot != null:
+		return pivot.to_global(Vector3(0.45, 1.55, -0.55))
 	var tip: Marker3D = get_node_or_null(staff_tip_path) as Marker3D
 	if tip != null:
 		return tip.global_position
-	return global_position + Vector3(0.45, 1.35, -0.5)
+	return global_position + Vector3(0.45, 1.45, -0.5)
+
+
+func rebuild_character_model() -> void:
+	var pivot: Node3D = get_node_or_null("VisualPivot") as Node3D
+	if pivot == null:
+		return
+
+	# Hide legacy primitive meshes while keeping node paths intact for WizardIKRig/tests
+	for path: NodePath in [hat_slot_path, robe_slot_path, staff_slot_path, boots_slot_path, mantle_slot_path]:
+		var legacy: Node3D = get_node_or_null(path) as Node3D
+		if legacy != null:
+			legacy.visible = false
+
+	if _model_root != null and is_instance_valid(_model_root):
+		_model_root.queue_free()
+		_model_root = null
+
+	var glb_path: String = StorybookStyleLibrary.get_lineage_model_path(GameState.selected_lineage)
+	var packed: PackedScene = load(glb_path) as PackedScene
+	if packed == null:
+		return
+
+	var inst: Node3D = packed.instantiate() as Node3D
+	if inst == null:
+		return
+	inst.name = "CharacterModelRoot"
+	pivot.add_child(inst)
+	_model_root = inst
+
+	StorybookStyleLibrary.apply_inked_style(_model_root, true, _compute_combined_tint())
+	if animator != null:
+		animator.bind_model(_model_root)
 
 
 func refresh_all_slots() -> void:
@@ -42,8 +85,22 @@ func refresh_all_slots() -> void:
 			_apply_slot_item(slot_val, item)
 
 
+func _on_appearance_changed(_lineage_id: StringName, _dye_index: int) -> void:
+	rebuild_character_model()
+
+
 func _on_equipment_changed(slot: int, item: ItemData) -> void:
 	_apply_slot_item(slot, item)
+	if _model_root != null and is_instance_valid(_model_root):
+		StorybookStyleLibrary.apply_inked_style(_model_root, true, _compute_combined_tint())
+
+
+func _compute_combined_tint() -> Color:
+	var base_tint: Color = StorybookStyleLibrary.get_dye_tint(GameState.dye_palette_index)
+	var robe_item: ItemData = GameState.equipped_items.get(ItemData.Slot.ROBE, null) as ItemData
+	if robe_item != null and GameState.dye_palette_index == 0:
+		return base_tint.lerp(robe_item.primary_color.lightened(0.35), 0.22)
+	return base_tint
 
 
 func _apply_slot_item(slot: int, item: ItemData) -> void:
@@ -53,61 +110,43 @@ func _apply_slot_item(slot: int, item: ItemData) -> void:
 		ItemData.Slot.HAT:
 			if _hat_mat != null:
 				_hat_mat.albedo_color = item.primary_color
-				_hat_mat.emission = item.accent_color * (0.25 if item.rarity >= ItemData.Rarity.RARE else 0.05)
 		ItemData.Slot.ROBE:
 			if _robe_mat != null:
 				_robe_mat.albedo_color = item.primary_color
-				_robe_mat.emission = item.accent_color * (0.18 if item.rarity >= ItemData.Rarity.EPIC else 0.02)
 		ItemData.Slot.STAFF:
 			if _staff_mat != null:
 				_staff_mat.albedo_color = item.primary_color
 			if _crystal_mat != null:
 				_crystal_mat.albedo_color = item.accent_color
 				_crystal_mat.emission = item.accent_color
-				_crystal_mat.emission_energy_multiplier = 1.6 + float(item.rarity) * 0.45
 		ItemData.Slot.BOOTS:
 			if _boots_mat != null:
 				_boots_mat.albedo_color = item.primary_color
 		ItemData.Slot.MANTLE:
 			if _mantle_mat != null:
 				_mantle_mat.albedo_color = item.primary_color
-				_mantle_mat.emission = item.accent_color * 0.3
 
 
-func _setup_materials() -> void:
-	_hat_mat = _assign_slot_material(hat_slot_path, Color(0.45, 0.20, 0.62), Color(0.95, 0.78, 0.25), 0.1)
-	_robe_mat = _assign_slot_material(robe_slot_path, Color(0.42, 0.16, 0.56), Color(0.18, 0.66, 0.88), 0.05)
-	_staff_mat = _assign_slot_material(staff_slot_path, Color(0.36, 0.22, 0.14), Color(0.95, 0.78, 0.25), 0.08)
-	_boots_mat = _assign_slot_material(boots_slot_path, Color(0.28, 0.14, 0.36), Color(0.85, 0.65, 0.22), 0.0)
-	_mantle_mat = _assign_slot_material(mantle_slot_path, Color(0.18, 0.62, 0.85), Color(0.95, 0.78, 0.25), 0.15)
-
+func _setup_legacy_materials() -> void:
+	_hat_mat = _assign_slot_material(hat_slot_path, Color(0.45, 0.20, 0.62))
+	_robe_mat = _assign_slot_material(robe_slot_path, Color(0.42, 0.16, 0.56))
+	_staff_mat = _assign_slot_material(staff_slot_path, Color(0.36, 0.22, 0.14))
+	_boots_mat = _assign_slot_material(boots_slot_path, Color(0.28, 0.14, 0.36))
+	_mantle_mat = _assign_slot_material(mantle_slot_path, Color(0.18, 0.62, 0.85))
 	var orb: MeshInstance3D = get_node_or_null("VisualPivot/StaffSlot/StaffOrb") as MeshInstance3D
 	if orb != null:
 		_crystal_mat = StandardMaterial3D.new()
 		_crystal_mat.albedo_color = Color(0.85, 0.48, 1.0)
 		_crystal_mat.emission_enabled = true
 		_crystal_mat.emission = Color(0.85, 0.48, 1.0)
-		_crystal_mat.emission_energy_multiplier = 2.2
-		_crystal_mat.roughness = 0.2
 		orb.material_override = _crystal_mat
 
 
-func _assign_slot_material(
-	slot_path: NodePath,
-	albedo: Color,
-	emission_col: Color,
-	emission_strength: float
-) -> StandardMaterial3D:
-	var slot_node: Node3D = get_node_or_null(slot_path) as Node3D
+func _assign_slot_material(slot_path: NodePath, albedo: Color) -> StandardMaterial3D:
+	var node: MeshInstance3D = get_node_or_null(slot_path) as MeshInstance3D
+	if node == null:
+		return null
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.albedo_color = albedo
-	mat.roughness = 0.55
-	mat.metallic = 0.12
-	mat.emission_enabled = true
-	mat.emission = emission_col
-	mat.emission_energy_multiplier = emission_strength
-	if slot_node != null:
-		for child: Node in slot_node.get_children():
-			if child is MeshInstance3D and child.name != "StaffOrb":
-				(child as MeshInstance3D).material_override = mat
+	node.material_override = mat
 	return mat

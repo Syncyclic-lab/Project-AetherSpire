@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/character_hd_showcase.gd" id="1_hd"]
+
+[node name="CharacterHDShowcase" type="Node3D"]
+script = ExtResource("1_hd")

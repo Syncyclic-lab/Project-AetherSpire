@@ -89,8 +89,10 @@ func _physics_process(delta: float) -> void:
 		_dash_timer -= delta
 		velocity = _dash_dir * dash_speed
 		move_and_slide()
-	if _ik_rig != null:
-		_ik_rig.set_aim_world_target(_resolve_aim_point(), _is_aiming)
+		if _equipment_rig != null and _equipment_rig.animator != null:
+			_equipment_rig.animator.set_locomotion(dash_speed, true, is_on_floor(), true)
+		if _ik_rig != null:
+			_ik_rig.set_aim_world_target(_resolve_aim_point(), _is_aiming)
 		return
 
 	if not is_on_floor():
@@ -122,6 +124,14 @@ func _physics_process(delta: float) -> void:
 		_visual_pivot.rotation.y = lerp_angle(_visual_pivot.rotation.y, look_yaw, delta * 16.0)
 
 	move_and_slide()
+	if _equipment_rig != null and _equipment_rig.animator != null:
+		var flat_spd: float = Vector2(velocity.x, velocity.z).length()
+		_equipment_rig.animator.set_locomotion(
+			flat_spd,
+			Input.is_action_pressed(&"sprint"),
+			is_on_floor(),
+			false
+		)
 	if _ik_rig != null:
 		_ik_rig.set_aim_world_target(_resolve_aim_point(), _is_aiming)
 
@@ -218,6 +228,8 @@ func _cast(use_secondary: bool) -> void:
 	var origin: Vector3 = _equipment_rig.get_staff_tip_position()
 	var aim_point: Vector3 = _resolve_aim_point()
 	if _spell_caster.try_cast_active(self, origin, aim_point, use_secondary):
+		if _equipment_rig != null and _equipment_rig.animator != null:
+			_equipment_rig.animator.trigger_cast_or_attack()
 		if _ik_rig != null:
 			_ik_rig.trigger_cast_recoil()
 

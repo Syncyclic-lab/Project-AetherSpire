@@ -13,6 +13,9 @@ var _selected_item: ItemData = null
 @onready var _inv_list: ItemList = $CenterPanel/MainMargin/MainVBox/BodyHBox/RightVBox/InventoryList
 @onready var _equip_btn: Button = $CenterPanel/MainMargin/MainVBox/BodyHBox/RightVBox/EquipBtn
 
+var _appearance_label: Label = null
+var _dye_btn: Button = null
+
 
 func _ready() -> void:
 	visible = false
@@ -25,6 +28,45 @@ func _ready() -> void:
 	mbox.get_node("FrostRow/PlusBtn").pressed.connect(_on_invest.bind(SpellData.School.FROST))
 	mbox.get_node("TempestRow/PlusBtn").pressed.connect(_on_invest.bind(SpellData.School.TEMPEST))
 	mbox.get_node("AstralRow/PlusBtn").pressed.connect(_on_invest.bind(SpellData.School.ASTRAL))
+	_build_appearance_bar()
+
+
+func _build_appearance_bar() -> void:
+	var left_vbox: VBoxContainer = $CenterPanel/MainMargin/MainVBox/BodyHBox/LeftVBox as VBoxContainer
+	if left_vbox == null:
+		return
+	_appearance_label = Label.new()
+	_appearance_label.text = "Lineage & Gouache Dye:"
+	left_vbox.add_child(_appearance_label)
+
+	var lineage_row: HBoxContainer = HBoxContainer.new()
+	lineage_row.add_theme_constant_override("separation", 6)
+	var options: Array[Array] = [
+		[&"battlewitch", "Battle-Witch"],
+		[&"sporekin", "Sporekin"],
+		[&"owlkin", "Owlfolk"],
+		[&"clockwork", "Clockwork"],
+	]
+	for opt: Array in options:
+		var btn: Button = Button.new()
+		btn.text = str(opt[1])
+		btn.pressed.connect(_on_select_lineage.bind(opt[0] as StringName))
+		lineage_row.add_child(btn)
+	left_vbox.add_child(lineage_row)
+
+	_dye_btn = Button.new()
+	_dye_btn.pressed.connect(_on_cycle_dye)
+	left_vbox.add_child(_dye_btn)
+
+
+func _on_select_lineage(lineage_id: StringName) -> void:
+	GameState.set_lineage(lineage_id)
+	_refresh_ui()
+
+
+func _on_cycle_dye() -> void:
+	GameState.set_dye_palette(GameState.dye_palette_index + 1)
+	_refresh_ui()
 
 
 func toggle_sheet() -> void:
@@ -73,6 +115,11 @@ func _refresh_ui() -> void:
 	_equipped_label.text = "\n".join(eq_lines)
 
 	_mastery_pts_label.text = "School Mastery Trees (Points Available: %d)" % GameState.mastery_points
+	if _appearance_label != null:
+		var lin_name: String = str(StorybookStyleLibrary.LINEAGE_LABELS.get(GameState.selected_lineage, "Battle-Witch"))
+		_appearance_label.text = "Lineage: %s" % lin_name
+	if _dye_btn != null:
+		_dye_btn.text = "Cycle Gouache Dye: %s" % StorybookStyleLibrary.get_dye_name(GameState.dye_palette_index)
 	var mbox: VBoxContainer = $CenterPanel/MainMargin/MainVBox/BodyHBox/LeftVBox/MasteryVBox
 	var rows: Array[Array] = [
 		["PyreRow", "Pyre", SpellData.School.PYRE],

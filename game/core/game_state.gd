@@ -18,6 +18,8 @@ var current_mana: float = BASE_MANA
 var current_district: StringName = &"sunspire_academy"
 var world_time_hour: float = 17.5
 var discovered_waystones: Array[StringName] = [&"sunspire_academy"]
+var selected_lineage: StringName = &"battlewitch"
+var dye_palette_index: int = 0
 
 var equipped_items: Dictionary = {} # int (ItemData.Slot) -> ItemData
 var inventory: Array[ItemData] = []
@@ -320,6 +322,8 @@ func to_save_dict() -> Dictionary:
 		"current_district": String(current_district),
 		"world_time_hour": world_time_hour,
 		"discovered_waystones": waystone_strs,
+		"selected_lineage": String(selected_lineage),
+		"dye_palette_index": dye_palette_index,
 		"mastery_points": mastery_points,
 		"school_mastery_ranks": mastery_dict,
 		"inventory_item_ids": inv_strs,
@@ -329,12 +333,29 @@ func to_save_dict() -> Dictionary:
 	}
 
 
+func set_lineage(lineage_id: StringName) -> void:
+	if not StorybookStyleLibrary.LINEAGE_MODELS.has(lineage_id):
+		return
+	selected_lineage = lineage_id
+	if is_inside_tree():
+		EventBus.appearance_changed.emit(selected_lineage, dye_palette_index)
+
+
+func set_dye_palette(index: int) -> void:
+	dye_palette_index = posmod(index, StorybookStyleLibrary.DYE_PALETTES.size())
+	if is_inside_tree():
+		EventBus.appearance_changed.emit(selected_lineage, dye_palette_index)
+
+
 func from_save_dict(data: Dictionary, item_lookup: Dictionary = {}) -> void:
 	level = clampi(int(data.get("level", 1)), 1, MAX_LEVEL)
 	xp = maxi(int(data.get("xp", 0)), 0)
 	gold = maxi(int(data.get("gold", 0)), 0)
 	current_district = StringName(str(data.get("current_district", "sunspire_academy")))
 	world_time_hour = fposmod(float(data.get("world_time_hour", 17.5)), 24.0)
+	var saved_lin: StringName = StringName(str(data.get("selected_lineage", "battlewitch")))
+	selected_lineage = saved_lin if StorybookStyleLibrary.LINEAGE_MODELS.has(saved_lin) else &"battlewitch"
+	dye_palette_index = posmod(int(data.get("dye_palette_index", 0)), StorybookStyleLibrary.DYE_PALETTES.size())
 	mastery_points = maxi(int(data.get("mastery_points", 1)), 0)
 
 	school_mastery_ranks = { 0: 0, 1: 0, 2: 0, 3: 0 }
